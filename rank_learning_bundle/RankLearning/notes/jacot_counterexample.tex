@@ -1,0 +1,176 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Bibliography is embedded.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25.5mm,bottom=25.5mm,headheight=16pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,xcolor,fancyhdr,fontspec,booktabs,array,titlesec}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC},ItalicFeatures={FakeSlant=0.16}]
+  \IfFontExistsTF{Noto Sans CJK SC}{\newfontfamily\headfont{Noto Sans CJK SC}}{\newfontfamily\headfont{Noto Serif CJK SC}}
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+  \newfontfamily\headfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\newfontfamily\latin{Latin Modern Roman}
+\newfontfamily\latinhead{Latin Modern Sans}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.7pt
+\definecolor{ink}{HTML}{183447}
+\definecolor{accent}{HTML}{006F67}
+\definecolor{slate}{HTML}{475D6A}
+\usepackage[unicode,colorlinks,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered=true]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\headfont\small\color{ink}\runtitle}
+\fancyhead[R]{\headfont\small\color{slate}\runright}
+\fancyfoot[C]{\latinhead\small\color{slate}\thepage}
+\renewcommand{\headrule}{\color{accent}\hrule height .5pt}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2.4pt plus .8pt}
+\renewcommand{\baselinestretch}{1.16}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=8500 \widowpenalty=8500
+\allowdisplaybreaks[2]
+\titleformat{\section}{\headfont\bfseries\large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\headfont\bfseries\normalsize\color{ink}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .4ex minus .2ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .3ex}{.6ex}
+\newcommand{\sect}[1]{\section{#1}}
+\newcommand{\step}[1]{\par\medskip\noindent{\headfont\bfseries\color{accent}#1}\quad}
+\newcommand{\R}{\mathbb R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\ang}[2]{\langle #1,#2\rangle}
+\newcommand{\nr}[1]{\lVert #1\rVert}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\Proj}{\mathsf P}
+\newtheoremstyle{zhplain}{8pt}{6pt}{\normalfont}{}{\headfont\bfseries\color{ink}}{}{.6em}{\thmname{#1}\thmnumber{ #2}\thmnote{（#3）}}
+\theoremstyle{zhplain}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\newtheorem{corollary}{推论}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\newcommand{\doctitle}[2]{\begin{center}\vspace*{-2mm}{\headfont\bfseries\LARGE\color{ink}#1}\par\vspace{3pt}{\headfont\color{accent}#2}\end{center}}
+\newcommand{\refsec}[1]{第~\ref{#1}~节}
+
+\newcommand{\runtitle}{一般强凸损失的反例}
+\newcommand{\runright}{独立证明　/　II}
+\hypersetup{pdftitle={一般强凸损失的反例}}
+\begin{document}
+\doctitle{逐秩鞍点连接猜想的一个反例}{任意深度 $L\ge3$ 的三维强凸二次损失}
+\noindent 记 $W=(W_1,\ldots,W_L)$，$\M(W)=W_L\cdots W_1$。所讨论的梯度流采用参数空间的欧氏度量。
+\sect{一般强凸损失下的连接轨道反例}\label{sec:cx}
+\step{所检验的命题}
+Jacot 等人~\cite[第 2.1、5.2 节]{Jacot} 的模型允许一般可微凸矩阵损失。
+先考虑有限终点。设连接链由临界点 $\vartheta^0=0,\ldots,\vartheta^K$ 和 $K$ 条定义在 $\R$ 上的梯度流轨道组成，
+第 $k$ 条的负、正时间极限分别为 $\vartheta^{k-1}$ 和 $\vartheta^k$。
+猜想 3 要求每个 $1\le k<K$ 的中间点来自宽度 $k$ 网络的局部极小点，经补零嵌入和隐藏层正交旋转得到。
+这些操作保持端到端矩阵不变。本文按原文引言（第 2 页）对完整轨道的描述，
+要求最后到达全局极小点，也允许末段改为趋于无穷远。以下只检验这些必要条件。
+
+\begin{theorem}[第一段的终点可以是宽度一鞍点]\label{thm:counter}
+任取 $L\ge3$，每层均为三阶方阵。记乘积为 $A$，对角元依次为 $a,b,c$。
+令 $E=e_1e_1\trp$，$P=I-E$。定义矩阵损失
+\begin{equation}\label{costcx}
+ C(A)=\tfrac12\left[(a-1)^2+(b-2a)^2+(c-3a)^2+\sum_{i\ne j}A_{ij}^2\right].
+\end{equation}
+则 $C$ 强凸，唯一极小点为 $A_*=\diag(1,2,3)$，$-\nabla C(0)=E$ 的最大奇异值单重。
+对损失 $C(\M(W))$，每条满足 $W(t)\to0$（$t\to-\infty$）的非恒定完整梯度流轨道都满足
+\[
+ A(t)=a(t)E,\qquad a(t)\uparrow 1/14 \quad(t\to+\infty).
+\]
+乘积为 $E/14$ 的任意宽度一分解都是该宽度下的鞍点。因此不存在上文所述的完整连接链。
+\end{theorem}
+
+\step{证明}
+映射 $(a,b,c)\mapsto(a,b-2a,c-3a)$ 可逆，故 \eqref{costcx} 的 Hessian 正定，令各个平方项为零即得 $A_*$。
+下文用 $B=-\nabla C(A)$ 表示负矩阵梯度，有
+\[
+ B_{11}=1-14a+2b+3c,\quad B_{22}=2a-b,\quad B_{33}=3a-c,\quad B_{ij}=-A_{ij}\ (i\ne j).
+\]
+梯度流为 $\dot W_i=W_{>i}\trp B W_{<i}\trp$，其中 $W_{>i}=W_L\cdots W_{i+1}$，
+$W_{<i}=W_{i-1}\cdots W_1$，空乘积为单位阵。
+沿非恒定解损失严格下降，故 $C(A(t))<C(0)=1/2$。由 \eqref{costcx} 可知 $a(t)>0$。
+对任意固定正交投影 $Q$，首末两层的方程给出
+\begin{equation}\label{project}
+ \tfrac12\tfrac{\dd}{\dd t}\nr{QW_L}_F^2=\ang{B}{QA}_F,\qquad
+ \tfrac12\tfrac{\dd}{\dd t}\nr{W_1Q}_F^2=\ang{B}{AQ}_F .
+\end{equation}
+\step{负半轴上的可积性}
+令 $g=\nr{EW_L}_F^2-\nr{W_1P}_F^2$。由 \eqref{project} 得
+\[
+ \tfrac12\dot g=\ang{B}{EA-AP}_F=aB_{11}-\ang{PBP}{PAP}_F
+ =a(1-14a)+\nr{PAP}_F^2 .
+\]
+其中 $a(2b+3c)$ 精确抵消。取 $t_0$ 充分负，使 $t\le t_0$ 时 $a(t)\le1/28$。
+于是 $\dot g\ge a$，而 $g(-\infty)=0$，所以 $\int_{-\infty}^{t_0}a(t)\,\dd t\le g(t_0)<\infty$。
+
+\step{消去其余方向}
+令 $R=\nr{PW_L}_F^2+\nr{W_1P}_F^2$。再次使用 \eqref{project} 得
+\[
+ \tfrac12\dot R=-\nr{PA}_F^2-\nr{AP}_F^2+2a(2b+3c)
+ \le 2\sqrt{13}\,a\,\nr{PAP}_F .
+\]
+固定任意有限时刻 $T$。因所有参数在负无穷远处趋于零，
+$M_T=\sup_{t\le T}\nr{W_{L-1}\cdots W_2}_{\mathrm{op}}$ 有限。因此
+\[
+ \nr{PAP}_F\le M_T\nr{PW_L}_F\nr{W_1P}_F\le\tfrac12 M_T R .
+\]
+对 $s<T$ 使用 Gronwall 不等式得到
+\[
+ 0\le R(T)\le R(s)\exp\left(2\sqrt{13}\,M_T\int_s^T a(t)\,\dd t\right).
+\]
+令 $s\to-\infty$，因 $R(s)\to0$ 且指数因子有界，得 $R(T)=0$。
+由于 $T$ 任意，$PW_L=W_1P=0$，从而 $A(t)=a(t)E$。
+
+\step{求出终点}
+直接求导可知 $W_iW_i\trp-W_{i+1}\trp W_{i+1}$ 守恒，由负时间极限它恒为零。
+于是 $W_i=U_i S U_{i-1}\trp$，其中各 $U_i$ 正交、$S$ 为同一非负对角阵，且
+$A=U_L S^L U_0\trp$。因为 $A=aE$ 且 $a>0$，各层唯一正奇异值为 $z=a^{1/L}$。
+用 \eqref{project} 取 $Q=I$ 得
+\[
+ z\dot z=\ang BA_F=a(1-14a),\qquad
+ \dot a=L a^{2-2/L}(1-14a).
+\]
+由 $a(-\infty)=0$、正性和标量方程的唯一性，$a(t)\uparrow h=1/14$。
+首末向量位于第一轴，代入原方程可见每层的导数均与该层成比例，故各层方向固定。
+反过来，从 $0<a(0)<h$ 出发，标量方程的解正反两向都留在 $(0,h)$ 内，
+由单调性和方程知其负、正时间极限分别为 $0,h$。取 $W_i(t)=a(t)^{1/L}E$ 即得一条非恒定连接。
+
+\step{检验局部极小性}
+取秩一曲线 $A_s=h(e_1+se_2)(e_1+se_2)\trp$。直接代入 \eqref{costcx} 得
+\begin{equation}\label{neg}
+ \boxed{C(A_s)-C(hE)=h^2(-s^2+\tfrac12s^4)<0\qquad (0<|s|<\sqrt2).}
+\end{equation}
+对任意乘积为 $hE$ 的宽度一分解，首、末层分别是 $e_1\trp,e_1$ 的非零倍数。
+保留倍数和中间标量，把两端的 $e_1$ 同时换成 $e_1+se_2$，就得到上述连续扰动。
+在 $hE$ 处，$Be_1=B\trp e_1=0$，故每个这样的分解都是临界点。
+沿第一轴改变幅值则使损失增加，因此该点在宽度一模型中已是鞍点。
+
+若 $K\ge2$，第一段的终点违反宽度一局部极小条件。取常值首段也不行，因为宽度一零参数可沿第一轴下降。
+若 $K=1$，第一段终点的乘积为 $0$ 或 $hE$，且各层有界，故不能达到 $A_*$ 或趋于无穷远。\hfill$\square$
+
+\step{量词说明}
+原文猜想 3 正文的平移收敛和局部极小两项均写作 $k<K$。若舍去引言中的终点要求而允许 $K=1$，
+这两项就没有适用指标，单条通往鞍点的路径即可满足字面条件。
+定理~\ref{thm:counter} 排除了所有 $K\ge2$ 的上述连接链，并排除了直接到达全局极小点或无穷远的第一段。
+
+\phantomsection
+\addcontentsline{toc}{section}{参考文献}
+\begin{thebibliography}{99}
+\latin\small\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}
+\bibitem{Jacot} Arthur Jacot, François Ged, Berfin Şimşek, Clément Hongler, and Franck Gabriel. \textit{Saddle-to-Saddle Dynamics in Deep Linear Networks: Small Initialization Training, Symmetry, and Sparsity}. Preprint, 2021, revised 2022. \href{https://arxiv.org/abs/2106.15933v2}{arXiv:2106.15933v2}.
+\end{thebibliography}
+
+\end{document}
