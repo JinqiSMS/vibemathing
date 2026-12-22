@@ -1,0 +1,918 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,geometry,fontspec,xcolor,fancyhdr,booktabs,array,longtable,calc}
+\geometry{top=25mm,bottom=23mm,left=22mm,right=22mm,headheight=16pt,headsep=7mm}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}[Scale=.85]
+\definecolor{ink}{HTML}{162E44}
+\definecolor{navy}{HTML}{123D60}
+\definecolor{sea}{HTML}{006F6A}
+\definecolor{muted}{HTML}{46637C}
+\definecolor{pale}{HTML}{EAF4F3}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}算法博弈论 \quad / \quad 三人标准式博弈}
+\fancyhead[R]{\sffamily\small\color{muted}加性近似纳什均衡}
+\fancyfoot[L]{\sffamily\small\color{muted}独立混合策略 \quad / \quad 有理数证书}
+\fancyfoot[R]{\sffamily\small\color{muted}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\baselinestretch}{1.19}
+\renewcommand{\arraystretch}{1.23}
+\newcommand{\titleLine}[1]{{\color{navy}\sffamily\bfseries\LARGE #1\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\color{sea}\sffamily\bfseries\large #1\par}}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{navy}#1}}
+\newcommand{\keybox}[1]{\par\vspace{4pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{5pt}\leftskip=7pt\rightskip=7pt #1\par\vspace{5pt}}}\par\vspace{3pt}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\texorpdfstring}[2]{#1}
+\providecommand{\hypertarget}[2]{#2}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.6pt
+\sloppy\raggedbottom
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+
+\titleLine{三人标准式博弈的加性近似纳什均衡}
+\keybox{\lead{定理}\quad 对任意显式给出的有限三人标准式博弈，若收益为 $[0,1]$ 内的有理数，则有确定性算法输出有理独立混合策略剖面 $x$，满足
+\[
+\Reg(x)\le 0.398956201 < 0.399 < \frac25 .
+\]
+最坏位操作数和总输出位长均为输入位长 $L$ 的多项式。}
+\hd{怎样同时控制三个遗憾}
+记 $U_i$ 也表示收益表的多线性延拓。以下按策略下标把参数放回相应玩家的位置。每个剖面均为三个边际分布的乘积。记 $r_i$ 为最佳纯偏离收益减去实际收益，$\Reg=\max_i r_i$。
+
+先为各玩家建立一张有限策略表。让每名玩家按时间从表的凸包中选择策略，得到第一个候选剖面。如果它的最大遗憾过高，一个不动点条件会使三名玩家的遗憾同时偏高。由此可得两名较晚行动者的收益损失的加权上界。
+
+在第一个候选未达标的分支，选定一组时刻和一个玩家排列。每名玩家独立地在至多两个时刻之间随机化。利用六种角色排列共同失败时的限制，可以证明某一组时刻与排列允许三人的收益同时达到 $1-R-2\delta$。时刻只用来给混合策略编号，玩家无法观察对手的选择。
+
+\hd{算法实际做什么}
+\lead{第一步}\quad 令 $T=10^{14}$，将 $[0,1]$ 等分为 $T$ 层，端点按固定规则归属。再添一个晚于所有普通层的特殊层 $H$。取 $\delta=10^{-11}$，按第 2 节逐层求解有理线性规划，生成各玩家的表 $S_i^t$。
+
+\lead{第二步}\quad 令 $S_i$ 为玩家 $i$ 的全部表项并集，$M=\max_i |S_i|$，取 $Q=10^{10} M$。对每名玩家枚举其表上所有分母为 $Q$ 的概率权重，用这些权重混合表项。取三张候选表的笛卡尔积。
+
+\lead{第三步}\quad 用输入的收益表精确算出每个剖面的三个遗憾。返回最大遗憾最小的一个剖面，平局按枚举顺序处理。最终输出的是每名玩家在原行动集上的边际概率。
+
+\hd{本次改进}
+令 $R=0.3989562$。此前的 $0.3999$ 界使用单个排列的充分条件。这里对六种排列联合使用非线性不等式，又允许中间玩家混合两个时刻。固定证书仅用于证明，独立的有理数程序能复核所用数值。算法无需计算不动点，规模常数极大。
+
+\hd{阅读顺序}
+第 2 至 4 节构造第一个候选，并说明它失败时可得到哪些收益约束。第 5 至 6 节把这些约束化为有限个关于时刻对的不等式。第 7 节与附录 A 至 F 共同构造第二个候选。第 8 节证明算法实际输出的同时遗憾界，以及位操作数和总输出位长上界。
+
+
+\newpage
+\fontsize{10.1}{12.2}\selectfont
+\titleLine{2　有限策略表与同时比较}
+\lead{引理。} 上标 \(t\) 表示时刻所在的层，同层共用一组策略。可以逐层构造上述有理表，使得对任意给定的三人策略 \(y=(y_1,y_2,y_3)\)，存在 \(x_i^t\in\operatorname{conv}(S_i^t)\)，对任意互不相同的玩家 \(i,j,k\) 及任何三层 \(s<t<u\)（允许 \(u=H\)），同时满足
+
+\[
+\begin{aligned}
+U_i(x_i^u,x_j^t,x_k^s)&\ge U_i(y_i,x_j^t,x_k^s)-2\delta,\\
+U_i(x_i^t,x_j^u,x_k^s)&\ge U_i(y_i,x_j^t,x_k^s)-2\delta.
+\end{aligned}\tag{1}
+\]
+
+还可以使给定 \(y\) 时的可选 \(x\) 集合非空、紧、凸，且这个集合值映射有闭图。
+
+\lead{证明。} 在第 \(t\) 层，只使用已构造的较早层的表项。我们要求本层变量 \(X=(X_1,X_2,X_3)\) 满足以下两个条件。
+
+\begin{itemize}
+\tightlist
+\item
+  对每个位置 \(i\)，将另两个位置固定为任意两个较早层的对应表项，允许这两项来自同层。把位置 \(i\) 的 \(X_i\) 换成 \(y_i\) 时，任一玩家的期望收益变化绝对值不超过 \(\delta\)。
+\item
+  对每个有序排列 \(i,j,k\) 及玩家 \(k\) 的每个较早表项 \(v_k\)，要求 \[
+  U_i(X_i,y_j,v_k)-U_i(y_i,X_j,v_k)\ge-\delta.
+  \tag{1a}
+  \]
+\end{itemize}
+
+第一类条件涉及有限个线性函数的值。把 \([0,1]\) 划为长度 \(\delta\) 的有理闭区间，允许端点重合。枚举每个函数值所在的区间，用变量 \(Z=(Z_1,Z_2,Z_3)\) 表示三个概率向量，约束上述函数值都在指定区间内，得到有理多面体 \(P\)。空集跳过。若 \(y,X\) 在同一 \(P\) 中，第一类条件自动成立。
+
+对第二类条件，用 \(d=1,\ldots,m\) 枚举所有比较项，令
+
+\[
+B_d(X,Z)=U_i(X_i,Z_j,v_k)-U_i(Z_i,X_j,v_k).
+\]
+
+这是关于 \(X,Z\) 的反对称双线性形式。若 \(m=0\)，取 \(P\) 的任一个有理可行点，将其三个分量分别放入三张本层表。否则在 \(m\) 维概率单纯形上取一个 \(\ell_1\) 覆盖半径至多 \(\delta\) 的有限有理网格，例如用分母 \(\lceil 2m/\delta\rceil\) 的所有概率向量。对每个网格点 \(\lambda\)，由双线性极小极大定理和反对称性，
+
+\[
+\max_{X\in P}\min_{Z\in P}\sum_d\lambda_d B_d(X,Z)=0.
+\]
+
+确实，左右两种极小极大次序的值相同，而选 \(Z=X\) 或 \(X=Z\) 分别给出上界零和下界零。将内层有理线性规划对偶化，即能用一次有理线性规划求出使内层值非负的 \(X^\lambda\)。具体地，若 \(P=\{Z:GZ\le h\}\) 已把所有等式、非负约束都写成不等式，且目标为 \(c(X)^\top Z\)，只需联立 \(X\in P\) 与 \(w\ge0,\ G^\top w=-c(X),\ h^\top w\le0\)。把 \(X^\lambda\) 的各分量放入对应的本层表。
+
+现在给定实际 \(y\)，选一个包含它的 \(P\)。对任意概率向量 \(\mu\)，取距它至多 \(\delta\) 的网格点 \(\lambda\)。因 \(|B_d(X,y)|\le1\)，有 \(\sum_d\mu_d B_d(X^\lambda,y)\ge-\delta\)。对行下标为网格点、列下标为 \(d\)、元素为 \(B_d(X^\lambda,y)\) 的有限矩阵再用一次极小极大定理，可取这些 \(X^\lambda\) 的一个凸组合 \(X\)，使每个 \(B_d(X,y)\ge-\delta\)。同一组凸组合权重用于三个分量，故 \(X\in P\)，两类条件同时成立。
+
+这两类条件只针对固定的早层表项，所以对给定 \(y\) 都是对本层变量的线性约束。把全部层的这些约束与各自表项凸包联立，所得对应非空、紧、凸，并由不等式的连续性具有闭图。这里没有要求把未知的实际早层策略当作构表时的输入。
+
+由多线性，两个条件对较早表项的任意独立凸组合仍然成立。给定 \(s<t<u\)，在层 \(u\) 用第一类条件直接把 \(x_i^u\) 换成 \(y_i\)，就得到式 (1) 的第一行，误差至多 \(\delta\)。对第二行，先在层 \(u\) 把 \(x_j^u\) 换成 \(y_j\)，再在层 \(t\) 用式 (1a) 并取 \(v_k=x_k^s\)，总误差至多 \(2\delta\)。引理得证。
+
+\newpage
+\fontsize{10.35}{12.4}\selectfont
+\titleLine{3　不动点与第一个候选剖面}
+令 \(p\in\Delta(\{1,2,3\})\)，并设
+
+\[
+ a_i=.07-.21p_i,\qquad
+ f_i(t)=1+a_i(2t-1),\qquad
+ F_i(t)=t+a_i(t^2-t).
+\]
+
+于是 \(\sum_i a_i=0\)，\(-.14\le a_i\le .07\)，\(F_i\) 是正密度 \(f_i\) 在 \([0,1]\) 上的分布函数。定义
+
+\[
+ z_i=\int_0^1 f_i(t)x_i^t\,dt.
+\]
+
+有一组 \(p,y,(x^t)\) 同时满足下列条件。
+
+\begin{itemize}
+\tightlist
+\item
+  \(x^t\) 取自第 2 节给定 \(y\) 的可选集。
+\item
+  \(y_i\) 是对 \(z_{-i}\) 的最优回应。
+\item
+  \(p\) 只在 \(r_i(z)\) \lead{最小}的玩家上取正值。
+\end{itemize}
+
+在每一层的三个策略表凸包、三个回应单纯形和权重单纯形组成的乘积上，对当前 $p,y,(x^t)$ 取满足右侧要求的所有新分量，组成一个集合值映射。各值非空、紧、凸，图闭，因为积分是有限个层的和，最优回应和最小遗憾玩家的混合选择均有闭图。由 Kakutani 不动点定理即得结论。
+
+令 \(R=0.3989562\)。若 \(\operatorname{Reg}(z)\le R\)，第 8 节会给出舍入方法。以下假设 \(\operatorname{Reg}(z)>R\)。定义
+
+\[
+ d_{i,k}(s,t)=1-U_i(y_i,x_j^t,x_k^s),\qquad
+ d_k(s,t)=\sum_{i\ne k}d_{i,k}(s,t).
+\]
+
+这里 \(0\le s<t<1\)，\(j\) 总是 \(i,k\) 之外的第三名玩家。对任意有序三元组 \(s<t<u\)，让 \(i,j\) 以任一次序占据中间和最晚两个时刻，\(k\) 在最早的时刻 \(s\)。三者位于不同层时，(1) 保证当玩家 \(k\) 最早时，其余每个玩家 \(i\) 的实际收益至少为 \(1-d_{i,k}(s,t)-2\delta\)。
+
+\hd{遗憾与有序时刻对的关系}
+
+以下用 \([w]_+=\max(w,0)\)。写
+
+\[
+ B_{ij}(t)=f_j(t)F_i(t)-f_i(t)(1-F_j(t)),\qquad
+ D_i=\sum_{k\ne i}\int_0^1 F_k(t)[B_{ij}(t)]_+\,dt.
+\]
+
+按玩家 \(k\) 较早、玩家 \(j\) 较晚的两名对手的时刻顺序展开最优回应收益，其密度系数是 \(f_k(s)f_j(t)\)。在实际收益的下界中，最早的玩家只用下界零。玩家 \(i\) 最晚时的下界系数是 \(f_k(s)f_j(t)(1-F_i(t))\)，居中时的下界系数是 \(f_k(s)f_i(t)(1-F_j(t))\)。这两个系数乘的是同一项 \(1-d_{i,k}(s,t)\)。用偏离收益的系数减去两者，结果恰好为 \(f_k(s)B_{ij}(t)\)。三次独立的时刻抽样中，同层概率至多为 \(3(1.14)/T\)。因此以 \(\epsilon_0=10^{-10}\) 计入同层和 (1) 的误差，有
+
+\[
+ r_i(z)\le D_i-
+ \sum_{k\ne i}\int_{0\le s<t\le1}
+ f_k(s)[B_{ij}(t)]_+ d_{i,k}(s,t)\,ds\,dt+\epsilon_0.
+ \tag{2}
+\]
+
+这一步去掉了负系数乘非负收益的项。
+
+直观地说，若三个遗憾都接近上界 \(D_i\)，式 (2) 便迫使很多时刻对上的损失很小。下一节先说明为什么第一个候选失败时，可以同时利用三条这样的不等式。
+
+\newpage
+\fontsize{10.2}{12.3}\selectfont
+\titleLine{4　若第一个候选失败，三人遗憾相同}
+置 \(v=2t-1\)，\(g=t^2-t=(v^2-1)/4\)，\(h=3t^2-2t=(3v^2+2v-1)/4\)。暂写 \(a=a_i,b=a_j,c=a_k\)。直接展开得
+
+\[
+ B_{ij}(t)=(1-a)v-ch+2abgv.
+\]
+
+作为 \(v\) 的函数，其导数至少为 \(.93-.28-.0196>.63\)，在 \(v=0\) 时取值 \(c/4\)。因此用 \(\int_{1/2}^1 F_k B_{ij}\) 代替 \(\int_0^1F_k[B_{ij}]_+\)，少算的部分只在 \(|v|\le .14/(4\cdot.63)\) 内，那里 \(F_k\le .57\)。由三角形面积以及 \(dt=dv/2\)，差至多为 \(.57c^2/(64\cdot.63)\le.015c^2\)。这是因为 \(B_{ij}\) 严格递增，符号与 \(v\) 不同的区间只有一段。其绝对值被底为 \(|c|/(4\cdot .63)\)、高为 \(|c|/4\) 的三角形覆盖。
+
+\hd{逐项积分}
+
+展开多项式后，
+
+\[
+ \int_{1/2}^1 F_k B_{ij}\,dt
+ =\frac5{24}-\frac{5a}{24}-\frac{29c}{192}
+ -\frac{23ab}{480}+\frac{ac}{32}+\frac{7c^2}{960}+\frac{abc}{96}.
+\]
+
+交换 \(j,k\) 再相加，利用 \(b+c=-a\) 得
+
+\[
+ D_i-.4\le\frac1{60}-\frac{17a}{64}
+ +\frac{a^2}{60}+\left(\frac7{960}+.015\right)(b^2+c^2)+\frac{abc}{48}.
+ \tag{3}
+\]
+
+\hd{何时三个遗憾必定相等}
+
+若 \(p_i=0\)，则 \(a_i=.07\)，将 \(b^2+c^2\le .14^2+.07^2\)、\(abc\le .14(.07)^2\) 代入 (3)，得 \(D_i<.3988\)。如果三个遗憾不全相等，任一遗憾最大的玩家必有 \(p_i=0\)，由 (2) 矛盾。因此在当前分支，\lead{三个遗憾全部大于 \(R\)}。
+
+\hd{汇总损失}
+记 \(S=\sum_i a_i^2\)，\(J=\sum_i a_i^2/(1-a_i)\)，\(d_0=5/12-R+\epsilon_0\)，\(K=7/960+.015\)。下文使用范围 \(-.14\le a_i\le .07\)，\(R\ge .3989\)。由 \(\sum_i a_i=0\)，有 \(\sum_i(1-a_i)^{-1}=3+J\)。取两项同为非负或同为非正，设其绝对值为 \(x,y\)，则 \(6xy\le x^2+y^2+(x+y)^2=S\)，故 \(|3abc|\le .07 S\)。又 \(S\le6(.07)^2\) （在原来的 \(p\) 单纯形上由凸性只需查顶点）。柯西不等式给出 \(S^2\le J(S-3abc)\)，从而 \(S/1.07\le J\le6(.07)^2/.93\)。
+
+式 (3) 逐项除以 \(1-a_i\) 后求和，有
+\[
+\begin{aligned}
+\sum_i \frac{D_i-R+\epsilon_0}{1-a_i}
+&\le 3d_0-\left(\frac{17}{64}-d_0-\frac1{60}+K\right)J
+ +\left(K+\frac{.07}{144}\right)S(3+J)
+\\&\le 3d_0-.1678 S.
+\end{aligned}
+\]
+由 (2) 只保留 \(t\ge1/2\) 的积分，得到
+\[
+ \sum_{i\ne k}\int_{1/2}^1\!\int_0^t
+ \frac{f_k(s)[B_{ij}(t)]_+}{1-a_i}d_{i,k}(s,t)\,ds\,dt
+ \le 3d_0-.1678 S.
+ \tag{4}
+\]
+% --- SECTION 5 ---
+\newpage
+\fontsize{10.1}{12.2}\selectfont
+\titleLine{5　把系数化为最早玩家参数的仿射函数}
+对于 \(s<1/2\)，将 \(d_{i,k}(s,t)\) 替换为其关于 \(s\) 的条件平均，所用密度为 \(f_k(s)/F_k(1/2)\)。记替换后的函数为 \(\bar d_{i,k}(s,t)\)，在 \(s\ge1/2\) 时保持原值。令 \(u=-1/2\)（\(s<1/2\)），\(u=2s-1\)（\(s\ge1/2\)）。在式 (4) 中用 \(\bar d\) 替换 \(d\)，并将 \(f_k(s)\) 换为 \(1+cu\)，不改变积分。设
+\[
+ L_k(s,t)=v+c(uv-h).
+\]
+将新系数换成 \(L_k\) 时，积分增加量至多为 \(.098 S\)。为证明这点，由 \(0\le\bar d_{i,k}\le1\)，只需积分系数差的正部。原系数去掉正部符号后，差为
+\[
+ L_k-\frac{(1+cu)B_{ij}(t)}{1-a}
+ =\frac{ch(a+cu)-2ab(1+cu)gv}{1-a}.
+\]
+\hd{六个排列的合计误差}
+若 \(S=0\) 则差为零。否则记 \(T_0(u)=\sum[ac+c^2u]_+/S\)，和取遍六个排列。因 \(\sum ac=-S\)，负部之和除以 \(S\) 等于 \(T_0(u)+1-2u\)。将三个参数除以同一个非零数并排序，可写成 \((1,x,-1-x)\)，其中 \(0\le x\le1\)。令 \(S'=2(1+x+x^2)\)。逐项代入可得
+\[
+\begin{aligned}
+ T_0(-1/2)&=\frac{[x-1/2]_++x-x^2/2}{S'}\le\frac16,
+ & T_0(0)&=\frac{2x}{S'}\le\frac13,\\
+ T_0(1/2)&=\frac{1+2x}{S'}\le\frac7{12},
+ & T_0(1)&=1+T_0(0)\le\frac43.
+\end{aligned}
+\]
+对 \(0\le u\le1\)，函数 \(T_0\) 的凸性给出 \(T_0(u)\le1/3+u-\min(u,1-u)/2\)。因此
+\[
+ \int_0^t T_0(u)\,ds\le J_0(t)=\frac t3-\frac1{12}+\frac{v^2}4-\frac{H(v)}2,
+ \quad H(v)=\begin{cases}
+ v^2/4&v\le1/2,\\
+ 1/8-(1-v)^2/4&v\ge1/2 .
+ \end{cases}
+\]
+同时 \(\int_0^t (1-2u)\,ds=t+1/2-v^2/2\)。系数差分子的第二项只需计入 \(ab>0\)，利用 \(\sum [ab]_+\le S/3\) 和 \(\int_0^t(1+cu)\,ds=t+cg\le t-.15 g\) 即可。
+\hd{代入积分}
+用两个正部之和作上界，分母用 \(.93\) 作下界。故增加量除以 \(S\) 至多为
+\[
+\begin{aligned}
+&\frac1{.93}\int_{1/2}^1\left(
+ |h|J_0(t)+[-h]_+(t+1/2-v^2/2)
+ +\frac{-2gv}3(t-.15g)\right)dt\\
+&\quad=\frac1{.93}\left(\frac{185723}{2488320}+\frac{19}{1152}\right)<.098.
+\end{aligned}
+\]
+从而式 (4) 左端换为 \(\sum_{i\ne k}\iint L_k\bar d_{i,k}\) 后，右端可取 \(3d_0-.0698S\)。
+\newpage
+\fontsize{10.2}{12.4}\selectfont
+\titleLine{6　用顺序统计量把积分写成有限和}
+令 \(N=448\)。将 \(N\) 个独立均匀的 \([1/2,1)\) 时刻按升序记为 \(t_1,\ldots,t_N\)。第 \(0\) 个时刻 \(t_0\) 从 \([0,1/2)\) 独立抽取。当它所在的角色是玩家 \(k\) 时，抽样密度用 \(f_k(s)/F_k(1/2)\)。这个抽样只用于存在性证明。在任意时刻对 \(0\le l<r\le N\)，写
+
+\[
+ d_{i,k}^{lr}=\mathbb E[d_{i,k}(t_l,t_r)],\qquad d_k^{lr}=\sum_{i\ne k}d_{i,k}^{lr}.
+\]
+
+当 \(l=0\) 时，定义中 \(t_0\) 按玩家 \(k\) 的上述密度抽取。设
+
+\[
+ (m,b)=
+ \begin{cases}
+ (N-1,r-1)&l=0,\\
+ (N-2,r-2)&l>0,
+ \end{cases}
+ \quad V=\frac bm,\quad W=\frac{b(b-1)}{m(m-1)},\quad
+ U=\begin{cases}
+ -V/2&l=0,\\
+ \dfrac{(l-1)(b-1)}{m(m-1)}&l>0.
+ \end{cases}
+\]
+
+这些量都依赖 \(l,r\)。再定义
+
+\[
+ \Delta=U-\frac{3W+2V-1}{4},\quad \Delta'=\min(\Delta,7V),\qquad
+ w_{lr}=\begin{cases}1/(4N)&l=0,\\1/(4N(N-1))&l>0.\end{cases}
+\]
+
+则有精确恒等式
+
+\[
+ \sum_{l<r} w_{lr}(V+a_k\Delta)d_{i,k}^{lr}
+ =\int_{1/2}^1\!\int_0^t L_k(s,t)\bar d_{i,k}(s,t)\,ds\,dt.
+ \tag{5}
+\]
+
+为证明 (5)，先看 \(l=0\) 的和。给 \(N\) 个晚时刻之一加标记并固定其值 \(t\)。其余 \(m=N-1\) 个时刻中，小于 \(t\) 的个数为 \(b\)，故 \(V,W\) 的条件期望分别为 \(v,v^2\)。标记时刻的秩均匀，密度为 \(2\)，早时刻已经按条件分布求过平均，所以乘以 \(1/4\) 正好换成积分。
+
+再看 \(l>0\) 的和。给两个有序的不同样本加标记，固定其值为 \(s<t\)，仅保留第一个早于第二个的事件。此时 \(m=N-2\)，未标记样本中小于 \(s\) 和小于 \(t\) 的个数分别为 \(l-1\) 和 \(b\)。同样 \(V,W\) 的条件期望是 \(v,v^2\)。计数 \((l-1)(b-1)\) 枚举的是两个\lead{不同}未标记样本，前者小于 \(s\)，后者小于 \(t\)，所以 \(U\) 的条件期望为 \(uv\)。两个标记的秩均匀分布于 \(N(N-1)\) 种有序对，联合密度为 \(4\)，由此得到 (5)。
+
+\hd{截断后的上界}
+
+对每个下标对有 $-2V\le\Delta'\le7V$，所以系数 $V+a_k\Delta'$ 非负。按上述有理式直接求和可得
+\[
+ B_*:=\sum_{l<r}w_{lr}(\Delta-\Delta')<.001057 .
+\]
+随附程序逐项检查这两条界。截断只可能在 $a_k<0$ 时增加左端。由 $d_k^{lr}\le2$，增加量至多 $2B_*\sum_{a_k<0}|a_k|$。由于三个参数和为零，负项绝对值之和等于最大绝对值，不超过 $\sqrt{2S/3}$。综合式 (4)、式 (5) 和第 5 节，可得
+\[
+\begin{aligned}
+ \sum_{k=1}^3\sum_{l<r} w_{lr}(V+a_k\Delta')d_k^{lr}
+ &\le 3d_0-.0698S+2 B_*\sqrt{2S/3}\\
+ &< 3(5/12-R+\epsilon_0)+\frac{2(.001057)^2}{3\cdot .0698}=:W_* .
+\end{aligned}\tag{6}
+\]
+末步对 $\sqrt S$ 配方即可。
+
+\lead{第 0 个位置的等价解释。} 在该位置为每名玩家 $k$ 固定一个边际策略，即对 $x_k^s$ 在早半段按 $f_k(s)/F_k(1/2)$ 求平均。由多线性，这给出同样的 $d_{i,k}^{0r}$，而且式 (1) 的收益下界仍成立。使用这种解释，后文的六种排列可以共享同一个第 0 位置，每名玩家都有自己的早段策略。
+
+\newpage
+\fontsize{10.4}{12.45}\selectfont
+\titleLine{7.1　用有理数证书选取时刻和角色}
+取第 6 节的 $0,\ldots,N$ 共 $N+1$ 个位置，再使用特殊层 $H$。所有候选都由表内边际分布独立混合得到。对于每名玩家，把其最早行动的概率与其余情形下损失 $d_{i,k}$ 的无条件加权和相加，称为\lead{名义损失}。当用到的各位置位于不同层时，由式 (1) 及收益非负，
+\[
+ u_i\ge1-\text{名义损失}_i-2\delta .
+\]
+只要存在一种选择使三人名义损失同时不超过 $R$，就得到了最大遗憾至多 $R+2\delta$ 的第二个候选。
+
+\hd{记录的格式和含义}
+每条记录依次给出整数代码 $2j+q$（$q\in\{0,1\}$）、四至六个严格递增的位置下标、正整数 $10^{15}\omega$。局部下标从 0 开始，例如局部对 $(0,1)$ 指所列的前两个位置。下列规则给记录中每对 $e$ 指定权重 $w_e$ 及参数 $\rho_e$。若同一对出现多次，其贡献相加。
+
+\lead{普通记录。} 让三人分任 $B,A,C$。附录 A 列出时刻对及最早角色。$\theta=0$ 使用四个位置，对应 $b,c,m,h$。$\theta>0$ 使用五个位置，对应 $b,c,d,m,h$。以下 $w_e$ 等于两个非最早玩家的系数 $\beta_{ie}$ 的算术平均。附录 B 证明，若三人无法同时达标，则每个排列的加权损失和均至少为 $3R-1$。
+
+{\small\begin{center}\begin{tabular}{@{}lll@{}}\toprule
+$j$ & 采用的系数 & 对应的 $100\theta$，按 $j$ 递增排列\\\midrule
+$0,1,2,3$ & 依次为 I、II、I、I & $0,0,50,70$\\
+$5,\ldots,11$ & III & $30,45,60,65,75,80,85$\\
+$23,\ldots,32$ & 全部取 $M_e$ & $0,20,30,40,45,50,60,70,80,90$\\\bottomrule
+\end{tabular}\end{center}}
+前两行中，最早角色为 $B$ 时 $\rho_e=1-q$，其余时 $\rho_e=q/2$。最后一行中，$q=0$ 指定角色 $C$，$q=1$ 指定角色 $A$。最早角色为指定角色时 $\rho_e=1$，否则为零。全部取 $M_e$ 时附录 B 的 $z_i\ge1$，故同一结论成立。
+
+\lead{可变概率记录。} $33\le j\le47$，$q=0$。使用附录 C 的第 $j-33$ 组数据和五个位置，仍以两系数均值为 $w_e$，置 $\rho_e=1/3$。每个排列的损失和下界同样为 $3R-1$。
+
+\lead{多组时刻共用的记录。} $12\le j\le22$，$q=0$，所有 $\rho_e=1/3$。第一个位置记为 $b$，其余依次为 $t_1,t_2,\ldots$。用附录 D 定义的 $\bar D$，记 $Z_{uv}=\bar D(t_u,t_v)+\mu\kappa\bar D(b,t_u)$。若所有候选失败，附录 E、F 分别给出了四个或五个晚时刻之间的下界。每项 $wZ_{uv}$ 拆成权重 $w$ 的对 $(u,v)$ 和权重 $\mu\kappa w$ 的对 $(0,u)$。
+\begin{itemize}\tightlist
+\item $j=22$ 用四个晚时刻。对 $12,23,34,13,24$ 取权重向量
+$\frac{R}{2+B_0/2}(1,B_0,1,1-B_0/2,1-B_0/2)$，其中 $B_0=4\tau/(4+\tau)$。
+\item $12\le j\le21$ 用五个晚时刻。按附录 F 第 $j-12$ 行的七对各取 $R(2-\tau/2)/7$。
+\end{itemize}
+两类记录均满足 $\sum_e w_e\bar D(e)\ge3R-1$，这是因为两条归一化不等式乘回尺度后，右端均为 $R\tau=3R-1$。
+
+\newpage
+\fontsize{10.6}{12.9}\selectfont
+\titleLine{7.2　从加权平均得到一个共同达标的剖面}
+\hd{证书的两个不等式}
+证书总权重 $P=\sum\omega\ge 0.43189893$。对每个全局位置对 $0\le l<r\le N$，在所有记录中，只对落在 $(l,r)$ 的局部对求和。证书满足
+\[
+ \begin{aligned}
+ \sum\omega w_e\,3\rho_e &\le 4.8w_{lr}(V-.14\Delta'),\\
+ \sum\omega w_e\,\tfrac32(1-\rho_e)&\le 4.8w_{lr}(V+.07\Delta').
+ \end{aligned}\tag{7}
+\]
+其中 $w_{lr},V,\Delta'$ 来自第 6 节。随附的 \texttt{verify\_rank.py} 对 \texttt{rank\_packing.txt.xz} 逐行复核，检查全部 $201152$ 条不等式。左右两侧都是有理数。复核时将左侧乘以公分母及 $10^{15}$，每项都可以直接用整数累加。
+
+\hd{不同记录怎样选角色}
+以概率 $\omega/P$ 选一条记录。对普通记录，先按第 3 节的不动点权重 $p$ 选一名玩家 $K$。
+\begin{itemize}\tightlist
+\item 对 I 至 III 组系数，若 $q=0$ 则令 $K$ 担任 $B$。若 $q=1$，从 $K$ 之外的两人中等概率选 $B$。再将其余两人等概率分配到 $A,C$。
+\item 对全部取 $M_e$ 的记录，令 $K$ 担任指定角色，等概率交换其余二人。
+\item 可变概率记录对全部六种排列取均值。附录 E、F 的记录已使用 $\bar D$，无需再选排列。
+\end{itemize}
+这里 $K$ 是分析中的辅助变量。对于 I 至 III 组，只有 $B$ 最早的行可能含不同系数，交换 $A,C$ 会把这些系数平均。其余各行两人系数相同。可变概率记录中，条件于最早角色的实际玩家，另两名玩家的角色也等概率交换。因此每条记录的平均损失和为
+\[
+ \sum_e w_e\sum_k\left[p_k\rho_e+(1-p_k)(1-\rho_e)/2\right]d_k(e).
+\]
+确实，条件于 $K=k$，该对最早角色由 $k$ 担任的概率为 $\rho_e$。条件于 $K\ne k$，概率为 $(1-\rho_e)/2$。当 $\rho_e=1/3$，方括号恒为 $1/3$。
+
+\hd{上界与矛盾}
+再对抽样时刻取期望。由式 (7)，给 $d_k^{lr}$ 的系数至多为
+\[
+ \frac{4.8w_{lr}}{3P}
+ \big[p_k(V-.14\Delta')+(1-p_k)(V+.07\Delta')\big]
+ =\frac{1.6}{P} w_{lr}(V+a_k\Delta').
+\]
+由式 (6)，平均损失和小于 $1.6W_*/P$。至少两个晚时刻落在同一层的概率至多为 $\binom{N}{2}2/T<10^{-8}$。损失非负，故条件于无碰撞的平均值小于
+\[
+ \frac{1.6W_*}{0.43189893(1-10^{-8})}<3R-1 .
+\]
+最后一步可由 \texttt{verify\_estimates.py} 精确复查。若所有无碰撞的候选都失败，按上页每条记录的下界，平均值必至少为 $3R-1$，矛盾。因此存在一组固定的时刻与角色，并有三个独立混合策略同时达标。每人的边际分布仍属于其表项的凸包。
+
+\newpage
+\fontsize{11}{13.5}\selectfont
+\titleLine{8　实际输出与位复杂度}
+对每名玩家 \(i\)，把第 2 节所有层的表合并为一个列表 \(S_i\)，令 \(M=\max_i |S_i|\)。现在给出实际算法的最后一步。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  对每个 \(i\) 枚举 \(S_i\) 上所有分母为 \(Q=10^{10} M\) 的概率向量，取相应凸组合，得到有理混合策略。
+\item
+  对三张列表所得候选的笛卡尔积，按原博弈枚举所有纯偏离，用有理数精确计算每一组的最大遗憾，输出最大遗憾最小的一组。平局时按固定枚举顺序选第一个。
+\end{enumerate}
+
+\hd{实际搜索不会丢掉保证}
+
+第 3 节中，\(z_i\) 是各层策略的凸组合，属于 \(\operatorname{conv} S_i\)。因此两种分支均证明存在三人的边际分布分别属于各自凸包的剖面，最大遗憾至多为 \(R+2\delta\)。把每个凸组合的权重乘以 \(Q\) 后向下取整，剩余单位分给不同的分量，再除以 \(Q\)，每名玩家策略的 \(\ell_1\) 误差至多 \(M/Q=10^{-10}\)。通过逐个替换边际分布，任意纯偏离的收益变化至多 \(2\cdot10^{-10}\)，实际收益变化至多 \(3\cdot10^{-10}\)。有限个数的最大值也满足同样的一致误差界。故有同一个被枚举的剖面满足
+
+\[
+ \max_i r_i\le 0.3989562+2\cdot10^{-11}+5\cdot10^{-10}<0.398956201.
+\]
+
+精确比较保证实际输出的最大遗憾至多为这一数。这里三人使用各自的边际分布独立抽样，分析时选取的记录、角色和时刻都没有作为公共随机信号保留。
+
+\hd{最坏位操作数}
+
+首先区分输入规模和固定常数。每一层的线性函数个数和比较项个数只依赖已有表的长度及玩家数。每个线性函数的值域划分数固定，每一组可行区间和权重网格点至多添加一个策略组。对固定的 \(T+1\) 层归纳，可知表长和线性规划的次数都被一个与 \(L\) 无关的常数控制。因此 \(M,Q\) 以及最终枚举个数也都有这样的上界。
+
+另一方面，单个策略的坐标个数随输入增长。显式收益表保证行动数之和与行动组合数均为 \(O(L)\)。构造每一个线性约束的有理系数，只需对显式表中的有理数与已有策略分量作常数次相乘，再把至多 \(O(L)\) 项相加。若较早层表项的位长是 \(L\) 的多项式，则这些系数的位长也为多项式，通分时用全部分母的乘积已足够。第 2 节对偶化前后的线性规划变量和约束数均为多项式，使用有理线性规划的标准多项式位复杂度算法可判定可行性，并在可行时返回多项式位长的有理解。层数是固定常数，故重复这个归纳得到的仍是 \(L\) 的多项式。最终枚举时的凸组合、原表求和及分数交叉相乘比较也具有多项式位复杂度。
+
+\hd{总输出位长}
+
+每人只输出其在原行动集上的边际概率。共有 \(O(L)\) 个坐标，每个坐标是有理网格权重与多项式位长表项的有限加权和，故总位长仍为 \(L\) 的多项式。证毕。
+
+\newpage
+\fontsize{10.5}{12.6}\selectfont
+\titleLine{附录 A　有序时刻与独立随机化}
+以下各附录中的 $p$ 表示三名玩家最早行动的概率，与第 3 节中用于调整密度的权重无关。给三名玩家指定角色 $B,A,C$，取
+\[
+ b<c<d<m<h<H,\qquad 0\le\theta<1,\qquad
+ 1-2R\le p_i\le R,\qquad\sum_i p_i=1.
+\]
+每人按下表独立选择时刻 $t$，然后按自己的边际分布 $x_i^t$ 选择行动。表中没有列出的概率全部分给该玩家较晚的时刻。记
+$S=p_A+p_C=1-p_B$，$T'=p_C+(1-\theta)p_A$。
+
+\begin{center}\begin{tabular}{@{}llll@{}}\toprule
+玩家 & 较早时刻 & 较早时刻的概率 & 较晚时刻\\\midrule
+$B$&$b$&$p_B$&$H$\\
+$A$&$c$&$\theta p_A/S$&$m$\\
+$C$&$d$&$p_C/T'$&$h$\\\bottomrule
+\end{tabular}\end{center}
+所有概率都在 $[0,1]$。玩家 $B$ 最早的概率是 $p_B$，玩家 $C$ 最早的概率为 $S(1-\theta p_A/S)p_C/T'=p_C$，所以 $A$ 最早的概率为 $p_A$。
+\hd{最早和次早的时刻对}
+令 $e$ 为这两个时刻，$k(e)$ 为最早角色，$m_e$ 为事件概率。记 $\ell=1-2R$，$u=R^2/(1-R)$。独立选择直接给出下表。
+\begin{center}
+\renewcommand{\arraystretch}{1.62}
+\begin{tabular}{@{}llll@{}}\toprule
+$e$ & $k(e)$ & $m_e$ & 共同上界 $M_e$\\\midrule
+$bc$ & $B$ & $\theta p_Bp_A/S$ & $\theta u$\\
+$bd$ & $B$ & $p_Bp_C/S$ & $u$\\
+$bm$ & $B$ & $(1-\theta)p_Bp_A/S$ & $(1-\theta)u$\\
+$cd$ & $A$ & $\theta p_Ap_C/T'$ & $R\theta/(2-\theta)$\\
+$ch$ & $A$ & $\theta(1-\theta)p_A^2/T'$ & $R\theta(1-\theta)/(1-\theta+\ell/R)$\\
+$dm$ & $C$ & $p_C$ & $R$\\
+$mh$ & $A$ & $(1-\theta)p_A$ & $R(1-\theta)$\\\bottomrule
+\end{tabular}
+\end{center}
+前三行用 $p_B/S\le R/(1-R)$。第四行用 $p_Ap_C/T'$ 关于 $p_A,p_C$ 分别递增。第五行用 $p_C/p_A\ge\ell/R$。当 $\theta=0$ 时删除概率为零的 $bc,cd,ch$ 和时刻 $c$，再将原来的 $d$ 改名为 $c$。四行按顺序成为 $bc,bm,cm,mh$。
+
+\hd{为何只看前两个时刻}
+在事件 $e=(s,t)$ 上，若玩家 $i$ 并非最早，式 (1) 给出相同下界 $1-d_{i,k(e)}(s,t)-2\delta$，无论其是第二还是第三。故对固定时刻和玩家排列，每名玩家的收益均至少为
+\[
+ 1-\left(p_i+\sum_{e:\,i\ne k(e)}m_e\,d_{i,k(e)}(e)\right)-2\delta .
+\]
+括号内即名义损失。附录 B、C 直接给出三人的共同充分条件。附录 D 至 F 考察若干组时刻上的所有排列，推导它们全部失败时的必要条件。
+\newpage
+\fontsize{10.4}{12.6}\selectfont
+\titleLine{附录 B.1　同一组独立混合概率控制三个遗憾}
+固定时刻和角色排列。记 $\ell=1-2R$，$u=R^2/(1-R)$，本附录对 $.3989\le R\le .4$ 成立。下面给出三组系数。每组中未特别指定的非最早玩家均取 $\beta_{ie}=M_e$。为避免歧义，先沿用附录 A 的六个时刻名称，$\theta=0$ 时的 $bd$ 在删去零概率行后才改名为 $bc$。
+
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+组别 & 适用情形 & $\beta_{A,bc}$ & $\beta_{C,bd}$ & $\beta_{A,bm}$ \\
+\midrule
+I & 所有 $\theta$ & $\theta R/2$ & $R/2$ & $(1-\theta)R/2$ \\
+II & $\theta=0$ & 删除 & $.1359$ & $uR/\ell$ \\
+III & $\theta>0$ & $.1607\theta$ & $u$ & $.1607(1-\theta)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{引理。} 对任意上述一组系数，若
+\[
+\sum_e\sum_{i\ne k(e)}\beta_{ie}d_{i,k(e)}(e)<3R-1,
+\tag{1}
+\]
+则存在 $p_i\in[\ell,R]$，$\sum_i p_i=1$，使下列三式同时成立。
+\[
+p_i+E_i(p)\le R,\qquad E_i(p)=\sum_{e:\ i\ne k(e)}m_e(p)d_{i,k(e)}(e).
+\]
+
+\lead{证明。} 在单纯形 $q_i\ge0$，$\sum_i q_i=3R-1$ 上令 $p_i=R-q_i$。删去零概率行后，所有剩余事件的概率在该单纯形上恒正。若用到的损失全为零，结论显然。否则由布劳威尔不动点定理，连续自映射
+\[
+q\longmapsto (3R-1)\frac{(E_i(p))_{i=1}^3}{\sum_i E_i(p)}
+\]
+有不动点。若该点满足 $\sum_i E_i(p)\le3R-1$，则 $E_i(p)\le q_i$，结论成立。反之有 $q_i\le E_i(p)$。令 $z_i=\min_{e:\ i\ne k(e),\ m_e>0}\beta_{ie}/m_e$，只需证明
+\[
+\sum_i q_i(z_i-1)\ge0.
+\tag{2}
+\]
+因为这会推出 $3R-1\le\sum_i z_i E_i(p)\le\sum_e\sum_{i\ne k(e)}\beta_{ie}d_{i,k(e)}(e)$，与式 (1) 矛盾。
+
+\hd{从事件概率得到比值下界}
+记 $x=p_A$，$y=p_C$，$b_0=p_B$，$S=x+y=1-b_0$，$P=\max(x,y)$。设 $\alpha,\gamma$ 是表中 $\beta_{A,bm}/(1-\theta)$ 与 $\beta_{C,bd}$。由附录 A 的概率表得
+\[
+z_B\ge1,\qquad z_A\ge\min\left\{\frac{\alpha S}{b_0 x},\frac R y\right\},\qquad
+z_C\ge\min\left\{\frac{\gamma S}{b_0 y},\frac R P\right\}.
+\tag{3}
+\]
+这里 $uS/b_0\ge R$。对玩家 $C$，$cd$ 行的比值为 $[R/x+(1-\theta)R/y]/(2-\theta)$，$ch$ 行的比值至少为 $R/x$，因为 $y/x\ge\ell/R$。其余各行直接相除即得。
+
+\newpage
+\fontsize{10.4}{12.6}\selectfont
+\titleLine{附录 B.2　三组系数的逐项证明}
+\hd{I 组}
+设 $Q=\min(x,y)$，$a=RS/(2b_0)\ge S/2$，$v=R-P$，$w=R-Q$。在式 (3) 中，与 $P$ 对应的比值若小于一，至少为 $a/P$，与 $Q$ 对应的比值至少为 $\min(a/Q,R/P)\ge1$。若后一最小值为 $a/Q$，由于 $w\ge v$ 且 $a\ge(P+Q)/2$，有
+\[
+v(a/P-1)+w(a/Q-1)
+\ge(v+w)\left[\frac a2(1/P+1/Q)-1\right]\ge0.
+\]
+若后一最小值为 $R/P$，则
+\[
+v(a/P-1)+w(R/P-1)=\frac vP(a+R-P-Q)\ge0,
+\]
+其中用到 $P+Q\le2R$。两种情形均得式 (2)。
+
+\hd{II 组}
+置 $h_0=S-R$，则 $h_0\le\min(x,y)$。下式在上述 $R$ 的范围内成立。
+\[
+\frac{b_0h_0}{S}=1+R-S-\frac R S
+\le (1-\sqrt R)^2<.1359.
+\tag{4}
+\]
+末步可由 $4\cdot.1359>(1+.1359-.3989)^2$ 直接验证。由 $u S/b_0\ge R$，$y\ge\ell$，$x\le R$，可知 $(uR/\ell) S/(b_0 x)\ge R/y$。于是式 (3) 给出 $z_A\ge R/y$，$z_C\ge h_0/y$。因 $y-h_0=q_A$，有
+\[
+q_A(z_A-1)+q_C(z_C-1)\ge(q_A q_C-q_C q_A)/y=0.
+\]
+
+\hd{III 组}
+现在 $z_C\ge R/P$。若 $x\ge y$，由式 (4) 得 $z_A\ge h_0/x$，与 II 组交换 $A,C$ 后的计算相同。若 $x\le y$，则 $q_A\ge q_C$。当 $q_A=0$ 时无需估计。否则令 $t=q_C/q_A\in[0,1]$，$g=2R-S\ge0$。由 $x=(h_0+Rt)/(1+t)$，$y=(R+h_0t)/(1+t)$ 得
+\[
+\frac{b_0 x}S\left[1-t(R/y-1)\right]
+=\frac{b_0}S\left[h_0+g\frac{t(1-t)}{1+h_0t/R}\right].
+\]
+因为 $h_0/R\ge\ell/R\ge1/2$，且 $t(1-t)\le.203(1+t/2)$（移项所得二次式判别式为负），右端至多为
+\[
+.797b_0-.594R\frac{b_0}{1-b_0}
+\le .797R-.594\frac{R^2}{1-R}<.1607 .
+\]
+第一步用左端对 $b_0$ 的导数至少为 $.797-.594\cdot.4/.6^2>0$。中间式对 $R$ 的导数为 $.797-.594[(1-R)^{-2}-1]<0$，代入 $R=.3989$ 即得末步。因此 $z_A\ge 1-t(R/y-1)$。结合 $z_C\ge R/y$ 得式 (2)，引理得证。
+\newpage
+\fontsize{10.65}{12.8}\selectfont
+\titleLine{附录 C　随最早概率变化的混合规则}
+这里仍用附录 A 的七行事件。将 $\theta$ 变为 $p$ 的连续函数
+\[
+ \theta(p)=\frac{h_0+g_0(p_A-p_C)}{100}.
+\]
+数据文件 \texttt{coeff.json} 按顺序列出 15 组 $(h_0,g_0,\beta)$，编号从 0 起。前两个字段为整数，末字段为七行整数对，每行除以 $10^6$ 得到两个系数。每行删去最早角色后，按 $B,A,C$ 的顺序读取。注意本附录用这一顺序编号，无需和第 7 节的角色指派次序相同。
+
+\hd{连续参数上的充分条件}
+每组数据均满足 $0<\theta(p)<1$。对单纯形 $q_i\ge0,\sum q_i=3R-1$ 上的每一点，令 $p_i=R-q_i$。下面验证存在三个非负数 $z_i$ 满足
+\[
+ \sum_i q_i z_i\ge 3R-1,\qquad
+ z_i m_e(p)\le\beta_{ie}\quad(i\ne k(e)).\tag{C1}
+\]
+这就足以复用附录 B.1 的论证。事实上，$\theta$ 的连续性保证该处的不动点映射仍然连续，所有七行的事件概率均为正。只在不动点处使用 (C1)，无需 $z_i$ 跨区域连续。故每个排列若失败，其加权损失和至少为 $3R-1$。
+
+\hd{用有限个多项式系数覆盖整个单纯形}
+将 $q$ 单纯形看成一个三角形。在一个待检查的三角形的三个顶点分别计算 $\min_{e:i\ne k(e)}\beta_{ie}/m_e$，乘 $9998/10000$ 后向下取整到 $10^{-8}$ 的倍数，再以 $10$ 截顶。以这三个顶点值的仿射插值定义该三角形内的 $z_i$。用三个非负重心坐标 $\lambda_1,\lambda_2,\lambda_3$ 表示三角形内的点，其和为 1。
+\begin{itemize}\tightlist
+\item 第一条不等式是二次式。将常数项写作 $(3R-1)(\sum\lambda_j)^2$，检查差的六个系数非负。
+\item 对其余各式，写 $m_e=N_e/D_e$，按附录 A 的公式展开，分母恒正。将 $p_i,\theta,1-\theta$ 和 $z_i$ 均写成重心坐标的一次齐次式。用 $\sum\lambda_j=1$ 补齐次数，将 $\beta_{ie}D_e-z_iN_e$ 写成最高五次的齐次式。检查全部系数非负。
+\end{itemize}
+系数非负就保证整块三角形上的不等式成立。若某项检查未通过，连接三边中点，将三角形等分为四个子三角形，对每个子三角形重新计算并验证。若到达深度 13 后仍未通过，核验器报告失败。所有三角形均已通过。
+
+\hd{复核实现}
+\texttt{verify\_adaptive.py} 用精确整数计算。重心坐标的齐次多项式按前两个指数存储，第三个指数由总次数确定。程序中的尺度 $10^{10}2^{13}$ 使每个细分顶点的坐标及对应的 $\theta$ 都能精确表示。通过这一检查的是每个完整的子三角形，因此包括所有实数参数和三角形的边界。
+\newpage
+\fontsize{10.45}{12.7}\selectfont
+\titleLine{附录 D.1　相邻时刻对的必要条件}
+取 $0.39\le R\le 0.4$，记
+\[
+ \tau=(3R-1)/R,\qquad a=1-\tau/2,\qquad \kappa=R/(1-R).
+\]
+这里 $0<\tau\le1/2$，$a\ge3/4$。在 $b<c<m<h<H$ 上用 $\theta=0$ 的随机化。令 $B$ 以概率 $p_B$ 选 $b$，否则选 $H$。令 $C$ 独立地以概率 $p_C/(1-p_B)$ 选 $c$，否则选 $h$。令 $A$ 总在 $m$ 行动。所取 $p$ 为概率向量，三个分量均不超过 $R$。三名玩家各自最早的概率恰为 $p_B,p_C,p_A$。
+
+\hd{一次排列下的损失}
+对每个下标 $l$ 仅在它不是最早玩家时定义相应的量。记
+\[
+ x_l=d_{l,C}(c,m),\quad y_l=d_{l,A}(m,h),\quad
+ g_l=d_{l,B}(b,c),\quad h_l=d_{l,B}(b,m).
+\]
+用最早的概率加上其余事件的加权损失作为名义损失。写 $v=p_B/(1-p_B)$，则
+\[
+ \begin{aligned}
+ L_B&=p_B+p_Cx_B+p_Ay_B,\\
+ L_A&=p_A+p_Cx_A+v(p_Cg_A+p_A h_A),\\
+ L_C&=p_C+p_Ay_C+v(p_Cg_C+p_A h_C).
+ \end{aligned}
+\]
+称一次排列失败，若不存在上述 $p$ 使 $L_B,L_A,L_C$ 同时不超过 $R$。为处理涉及 $b$ 的两项，设
+\[
+ (f,x'_B)=\frac{(x_A+\kappa g_A,\ x_B+\kappa g_C)}{1+\kappa g_C},
+ \qquad
+ (e,y'_B)=\frac{(y_C+\kappa h_C,\ y_B+\kappa h_A)}{1+\kappa h_A}.
+\]
+记 $x'=f+x'_B$、$y'=e+y'_B$。我们证明，若一次排列失败，则
+\[
+ (x'-\tau f)(y'-\tau e)\ \ge\ [\tau-x']_+[\tau-y']_+.\tag{D1}
+\]
+
+\hd{证明}
+任一正部为零时结论成立。否则 $e,f<\tau<1$。如果 (D1) 不成立，展开两边给出
+$x'(1-e)+y'(1-f)<\tau(1-ef)$。取
+\[
+ p'_C=\frac{R(1-e)}{1-ef},\qquad p'_A=\frac{R(1-f)}{1-ef},\qquad p'_B=1-p'_A-p'_C.
+\]
+前两数在 $[0,R]$ 内，故 $p'_B\ge 1-2R>0$。由
+$p'_A+f p'_C=p'_C+e p'_A=R$ 及 $p'_C x'+p'_A y'<R\tau=3R-1$ 得
+\[
+ p'_B+p'_C x'_B+p'_A y'_B=1-2R+p'_C x'+p'_A y'<R.
+\]
+令 $p_C=p'_C/(1+\kappa g_C)$、$p_A=p'_A/(1+\kappa h_A)$、$p_B=1-p_C-p_A$。此时 $L_B$ 恰为上式左端，所以 $p_B\le L_B<R$，进而 $v\le\kappa$。代入另两式得 $L_A\le p'_A+f p'_C=R$，$L_C\le p'_C+e p'_A=R$。这与失败矛盾，故 (D1) 成立。
+
+\newpage
+\fontsize{10.25}{12.35}\selectfont
+\titleLine{附录 D.2　六种角色排列的统一估计}
+以下取 $R=0.3989562$，$\mu=723/500$，$\gamma=1-\tau/4$，并记
+\[
+ D_i(u,w)=\sum_{j\ne i}d_{j,i}(u,w),\qquad
+ \bar D(u,w)=\tfrac13\sum_i D_i(u,w),\qquad
+ M_b(u,w)=\min\{\tau,\bar D(u,w)+\mu\kappa\bar D(b,u)\}.
+\]
+\lead{引理。} 若固定 $b<c<m<h<H$ 的六种排列全部失败，令
+$X=M_b(c,m)$，$Y=M_b(m,h)$，则
+\[
+ X+Y\ge\tau+\gamma XY.\tag{D2}
+\]
+下文用两类时刻对 $e=(c,m)$ 和 $e'=(m,h)$。固定其中一类 $(u,w)$，省略 $D_i$ 的参数，记 $u_{ji}=d_{j,i}(u,w)$，$G_{ik}=\kappa d_{i,k}(b,u)$。对每个 $i\ne j$，以 $k$ 表示第三名玩家，设
+\[
+ S_{ij}=D_i-\tau u_{ji}+G_{ik}+(1-\tau)G_{jk},\qquad
+ P_{ij}=[\tau-D_i-(1-\tau)G_{ik}-G_{jk}]_+.
+\]
+用撇号表示第二类时刻对。令 $C=i,A=j,B=k$，把式 (D1) 的两端同乘 $(1+\kappa g_C)(1+\kappa h_A)$，得到 $S_{ij}S'_{ji}\ge P_{ij}P'_{ji}$。对任一类都有 $S_{ij}+P_{ij}>0$。因此可选六个 $r_{ij}\in[0,\tau]$，使
+\[
+ r_{ij}\le\frac{\tau S_{ij}}{S_{ij}+P_{ij}},\qquad
+ r'_{ji}=\tau-r_{ij}\le\frac{\tau S'_{ji}}{S'_{ji}+P'_{ji}}.
+\]
+写 $s_{ij}=\tau-r_{ij}$，则 $s'_{ji}=\tau-s_{ij}$。去掉 $P_{ij}$ 的正部只会放宽条件，代入上式并整理得
+\[
+ D_i-s_{ij}u_{ji}+(1-\tau+s_{ij})G_{ik}+(1-s_{ij})G_{jk}
+ \ge\tau-s_{ij}.\tag{D3}
+\]
+\hd{每行的两个权重}
+令 $A_0=1/(2-\tau)$，$B_0=\mu-A_0$。对每个 $i$，把两列 $j,k$ 排成 $s=s_{ij}\le t=s_{ik}$。给式 (D3) 的两列分别赋权
+\[
+ z_s=\min\left\{\frac{t}{s+t-st},\frac{B_0}{1-s}\right\},\qquad
+ z_t=1-(1-s)z_s .
+\]
+$s=t=0$ 时第一项约定为 $1/2$。权重非负，且 $(1-s)z_s+z_t=1$，$z_s+(1-t)z_t\le1$。因而这一行两个 $u$ 项的系数都至多为 $1$。对 $v=s,t$，还有
+\[
+ (1-\tau+v)z_v\le A_0,\qquad (1-v)z_v\le B_0.
+\]
+确实，若 $z_s$ 取第一项，则 $z_t=s/(s+t-st)$（原点取 $1/2$），且 $z_t\le1/(2-t)$。若取第二项，则 $z_t=1-B_0$。两种情况下 $z_t$ 的两个界均成立。对 $z_s$ 的第一界，用 $z_s\le \tau/[\tau+(1-\tau)s]$，再用 $(1-\tau+s)\tau/[\tau+(1-\tau)s]$ 在 $[0,\tau]$ 递增，终点值为 $A_0$。这里用到 $.49\le\tau\le.5$ 和 $.75\le B_0\le.8$。
+
+\newpage
+\fontsize{10.25}{12.35}\selectfont
+\titleLine{附录 D.3　把两类权重排列成六边形}
+每个 $G_{ik}$ 在六条式 (D3) 中出现两次，总系数至多 $A_0+B_0=\mu$。加权后右端的一行是 $\tau-P(s,t)$，其中
+\[
+ P(s,t)=\max\{P_0,P_1\},\qquad
+ P_0=\frac{(2-\tau)st}{s+t-st},\qquad
+ P_1=(1-B_0)t+\frac{B_0(1-\tau)s}{1-s}.
+\]
+这是把 $z_s$ 的两个选择代入后取较小的右端，因 $t(1-s)-(1-\tau)s\ge0$。原点令 $P_0=0$。有 $0\le P\le\tau$。故 $X\ge\tau-\sum_i P(s_{ij},s_{ik})/3$，对 $Y$ 也成立，求值时均把两参数从小到大排序。
+
+\hd{局部不等式}
+令 $K=1/a$，$v(s)=\sqrt{(a+s/2)/(a(1-s/2))}$。它从 $1$ 增至 $K$，满足 $v(\tau-s)=K/v(s)$。一行中写 $r=v(s),\ l=v(t)$，以下量均在 $1\le r\le l\le K$ 上定义。
+\[
+ \begin{aligned}
+ U(s,t)&=1+\gamma P(s,t)/a^2,\\
+ F_1&=\frac{(l-r)^2(rl+K^2)^2}{2((rl)^2+2K(l-r)rl-2K^2(l-r)^2)},\\
+ F_2&=\frac{(l-r)^2(rl+K)^2}{2(rl)^2}.
+ \end{aligned}
+\]
+附录 D.5 以有理多项式验证下列两个不等式。
+\[
+ \frac{r^2+l^2}{2}-U(s,t)\ge F_1,\qquad
+ \frac{r^2+l^2}{2}-U(s,t)\ge F_2.\tag{D4}
+\]
+
+\hd{六个数和两种配对}
+把六个下标依次排为 $(1,2),(1,3),(2,3),(2,1),(3,1),(3,2)$ 并首尾相接。顶点 $(i,j)$ 的数为 $v(s_{ij})$。下文按环上的次序把这六个数重新编号为 $v_1,\ldots,v_6$。第一种配对把第一坐标相同的两点相连，第二种配对把第二坐标相同的两点相连。两组各三条边，恰组成整个六边形。第二类时刻对的三个行值，正好来自第二种配对，并把六个数换成 $v_i'=K/v_i$。
+
+置
+\[
+ H=\frac{\sum_i v_i}{\sum_i 1/v_i},\quad
+ H'=\frac{K^2}{H},\qquad q_i=\frac{v_i}{\sqrt H}-\frac{\sqrt H}{v_i}.
+\]
+则 $\sum_i q_i=0$，$1\le H,H'\le K^2$，换成第二类时 $q'_i=-q_i$。可交换两类的名称使 $H\ge K\ge H'$。以下用 $U_e$ 表示各边在相应类别中的 $U$ 值。
+
+\newpage
+\fontsize{10.5}{12.6}\selectfont
+\titleLine{附录 D.4　六边形上的平方和估计}
+在六边形上以下标模六计数，记 $J_i=q_i-q_{i-1}-q_{i+1}$。我们将证明第一种配对的每条边 $e=(i,j)$ 满足
+\[
+ \frac{(v_i^2+v_j^2)/2-U_e}{H}
+ \ge\frac{(q_i-q_j)^2}{2}-\frac{J_i^2+J_j^2}{6}.\tag{D5}
+\]
+第二种配对中的分子与分母都用带撇号的量，且可去掉右端减去的项。确实，第二种配对有 $H'\le K$，从而
+\[
+ H'(q_i-q_j)^2=(l-r)^2\left(1+\frac{H'}{rl}\right)^2\le 2F_2.
+\]
+这给出所需估计。
+
+对第一种配对，设 $v_i=r\le v_j=l$，令 $h=\sqrt H(q_j-q_i)$，$w=K-H/K\ge0$。六点均满足 $\sqrt H q_m\le w$，故由顶点 $j$ 的另一个相邻点得 $HJ_j^2\ge[h-w]_+^2$。又
+\[
+ h=(l-r)(1+H/(rl))=u-bw,\qquad
+ u=(l-r)(1+K^2/(rl)),\qquad b=K(l-r)/(rl).
+\]
+有 $0\le b\le K-1<1/2$。当 $h\ge w$ 时，配方给出
+\[
+ \frac{h^2}{2}-\frac{[h-w]_+^2}{6}
+ =\frac{2u^2+2u(1-2b)w-(1+2b-2b^2)w^2}{6}
+ \le\frac{u^2}{2(1+2b-2b^2)}=F_1 .
+\]
+当 $h<w$ 时，$h\le u/(1+b)$，同一上界仍成立。用式 (D4) 即证 (D5)。
+
+\hd{合并两组配对}
+设 $L$ 是六边形的图拉普拉斯矩阵，则 $(J_i)=(L-I)q$。由环上傅里叶基，$L$ 的六个特征值为 $2-2\cos(2\pi k/6)$，即 $0,1,1,3,3,4$。由于 $q$ 均值为零，$L-I$ 在涉及的子空间上特征值介于 $0$ 与 $3$ 之间，因此
+\[
+ \sum_{e=(i,j)}(q_i-q_j)^2-\sum_i q_i^2
+ = q^\top(L-I)q\ge\tfrac13\sum_i J_i^2 .
+\]
+将式 (D5) 在两组上相加，第一种配对的边互不相交。又 $v_i^2/H+(v_i')^2/H'=2+q_i^2$，故
+\[
+ \sum_{e\text{ 属第一组}} U_e/H+\sum_{e\text{ 属第二组}} U_e/H'\le 6.
+\]
+两组各三个 $U_e$ 的均值记为 $\bar U,\bar U'$。算术几何平均给出 $\bar U\bar U'\le HH'=K^2$。由 $1-\gamma\tau=a^2$ 及 D.3 的行估计，$1-\gamma X\le a^2\bar U$，$1-\gamma Y\le a^2\bar U'$。相乘得 $(1-\gamma X)(1-\gamma Y)\le a^2$，展开即为式 (D2)。
+
+\newpage
+\fontsize{10.8}{13.2}\selectfont
+\titleLine{附录 D.5　局部不等式的有限有理数核验}
+这里只需核验式 (D4)。为同时覆盖 $1\le r\le l<K$，用非负实变量 $x,y$ 作代换
+\[
+ d=1+x+y,\qquad r_0=1+Kx+y,\qquad l_0=1+Kx+Ky,
+ \qquad r=r_0/d,\quad l=l_0/d .
+\]
+确实 $x=(r-1)/(K-l)$，$y=(l-r)/(K-l)$。边界 $l=K$ 可由连续性得到。原点 $s=t=0$ 处的 $P_0$ 也按连续性定义。下文列出可独立复查的多项式计算。
+
+由 $v$ 的反函数，
+\[
+ s=\frac{s_n}{s_d}=\frac{2a(r_0^2-d^2)}{d^2+a r_0^2},\qquad
+ t=\frac{t_n}{t_d}=\frac{2a(l_0^2-d^2)}{d^2+a l_0^2}.
+\]
+把 $P_0,P_1$ 写成 $N_j/D_j$，得
+\[
+\begin{aligned}
+ N_0&=(2-\tau)s_nt_n,& D_0&=s_nt_d+t_ns_d-s_nt_n,\\
+ N_1&=(1-B_0)t_n(s_d-s_n)+B_0(1-\tau)s_nt_d,&
+ D_1&=t_d(s_d-s_n).
+\end{aligned}
+\]
+再把 $F_i$ 写成 $(l_0-r_0)^2 L_i/(2d^2 G_i)$，有
+\[
+\begin{aligned}
+ L_1&=(r_0l_0+K^2d^2)^2,&
+ G_1&=(r_0l_0)^2+2Kd(l_0-r_0)r_0l_0-2K^2d^2(l_0-r_0)^2,\\
+ L_2&=(r_0l_0+Kd^2)^2,&G_2&=(r_0l_0)^2.
+\end{aligned}
+\]
+除已单独处理的原点外，以上分母均为正，$G_1>0$ 也可由 D.4 的 $1+2b-2b^2>0$ 看出。对 $i=1,2$ 和 $j=0,1$，只需证明下面四个多项式在非负象限非负。
+\[
+ a^2\left((r_0^2+l_0^2-2d^2)G_i-(l_0-r_0)^2 L_i\right)D_j
+ -2\gamma d^2 G_i N_j .
+\]
+用有理数逐项相乘并合并同类项，四式均无负系数。按 $(i,j)=(1,0),(1,1),(2,0),(2,1)$ 排列，正系数个数依次为 $45,64,45,64$。由于 $x,y\ge0$，这就完成了式 (D4) 的证明。
+
+附带的 \texttt{verify\_sharp.py} 将有理数视为常数多项式，以指数对为键存储各项。两个单项式相乘时把指数逐坐标相加，再用有理数累加各系数。可运行以下命令重现上述四组检查。
+\begin{verbatim}
+python3 verify_sharp.py
+\end{verbatim}
+\newpage
+\fontsize{10.35}{12.5}\selectfont
+\titleLine{附录 E　四个晚时刻上的不等式}
+沿用附录 D 的记号。固定 $b<t_1<t_2<t_3<t_4<H$，各时刻分属不同层。对 $1\le i<j\le4$，定义未经截断的归一化损失
+\[
+ L_{ij}=\frac{\bar D(t_i,t_j)+\mu\kappa\bar D(b,t_i)}{\tau}.
+\]
+写 $x=L_{12},\ y=L_{23},\ z=L_{34},\ u=L_{13},\ v=L_{24}$，置
+$C_0=1-a^2$、$B_0=4(1-a)/(3-a)$。若以下所有选择均未使三名玩家的名义损失同时不超过 $R$，则
+\[
+ x+z+B_0y+(1-B_0/2)(u+v)\ge2+B_0/2.\tag{E1}
+\]
+
+\hd{允许中间时刻独立随机化}
+先在任意三个晚时刻上使用附录 D 的全部排列及参数。由 (D2)，任意 $i<j<k$ 都有
+\[
+ l+r\ge 1+C_0lr,\qquad l=\min(1,L_{ij}),\quad r=\min(1,L_{jk}).
+\]
+这里用到了 $C_0=\tau(1-\tau/4)$。特别地，$x+y,y+z,x+v,u+z$ 均至少为 1。
+
+再取 $c=t_1,h=t_4$，让角色 $A$ 独立地以概率 $\lambda$ 选 $t_2$、以概率 $1-\lambda$ 选 $t_3$，其中 $0\le\lambda\le1$。两种选择中 $A$ 都在 $c,h$ 之间，故附录 D.1 中 $p$ 和各事件概率保持不变。把含 $m$ 的每项损失换成相应的平均值，就精确得到新的名义损失。对这些平均损失应用附录 D.2，由 $L_{ij}$ 在截断前的线性，以上不等式也适用于
+\[
+ l=\min(1,L),\quad r=\min(1,M),\qquad
+ (L,M)=\lambda(x,v)+(1-\lambda)(u,z).
+\]
+
+\hd{整条线段的共同切线}
+在 $[0,1]$ 上令 $F(M)=(1-M)/(1-C_0M)$，向区间两侧均按端点切线作仿射延拓。它是可微凹函数。上式给出整条线段上 $L\ge F(M)$，因为 $M>1$ 时延拓值非正。在线段上取使 $L-F(M)$ 最小的点 $(L_*,M_*)$。由沿线段的一阶最优条件，处处有
+\[
+ L-F'(M_*)M\ge L_*-F'(M_*)M_*\ge F(M_*)-F'(M_*)M_* .
+\]
+令 $q=\sqrt{-F'(M_*)}\in[a,1/a]$。由 $F'(M)=-a^2/(1-C_0M)^2$ 在原区间内的公式，右端等于 $1+(q-a)^2/C_0$。当 $q>1$ 时将不等式除以 $q^2$ 并交换两坐标，把 $q$ 改为 $1/q$。这相当于互换 $x,z$ 及 $u,v$，保持 (E1) 与前述四个和不变。因此可取 $a\le q\le1$，记 $A_0=(q-a)^2/C_0$，有
+\[
+ x+q^2v\ge1+A_0,\qquad u+q^2z\ge1+A_0.
+\]
+
+\hd{消去切线参数}
+设 $S=x+z+u+v$，$d=|x-z|$，$D_0=2(1-a)/(1+a)$。当 $d<1$ 时，由 $v+z\ge1+A_0-d$ 得
+\[
+ S-2\ge2A_0+(1-q^2)(1+A_0-d)\ge D_0(1-d).
+\]
+最后一步对 $d$ 为仿射不等式。取 $d=1$ 显然成立，取 $d=0$ 时两边之差为
+$(1-q)^2[2a(q+2)-(q+1)^2]/C_0\ge0$，因为 $a\ge3/4$ 且 $a\le q\le1$。当 $d\ge1$ 时直接用 $S\ge2$。另外 $x+z+2y\ge2+d$，故将两条下界分别乘 $1-B_0/2$ 与 $B_0/2$ 后相加，利用 $B_0=2D_0/(1+D_0)$ 即得 (E1)。
+\newpage
+\fontsize{10.8}{13.0}\selectfont
+\titleLine{附录 F　五个晚时刻与七个时刻对}
+取 $b<t_1<\cdots<t_5<H$。沿用附录 E 的 $L_{ij}$。假设所有取自这五个晚时刻的三元组与全部角色排列，在附录 D.1 的规则下均失败。对下表每一行的七对位置，重复出现的对按出现次数计，有
+\[
+ \sum_{ij\text{ 在该行}} L_{ij}\ge \frac7{2-\tau/2}.
+ \tag{F1}
+\]
+\begin{center}
+\begin{tabular}{@{}c@{\qquad}rrrrrrr@{}}\toprule
+编号&\multicolumn{7}{c}{位置对}\\\midrule
+0&12&12&23&23&24&34&45\\
+1&12&12&23&24&24&34&45\\
+2&12&12&23&24&25&34&45\\
+3&12&13&23&24&34&34&45\\
+4&12&13&23&24&34&35&45\\
+5&12&14&23&24&34&45&45\\
+6&12&23&23&24&34&34&45\\
+7&12&23&23&24&34&35&45\\
+8&12&23&24&24&34&45&45\\
+9&12&23&24&34&34&45&45\\\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{把连续的损失化为三种标号}
+记 $x_{ij}=\min(1,L_{ij})$，$C_0=1-a^2$，$F(x)=(1-x)/(1-C_0 x)$，$c_*=1/(1+a)$。由式 (D2)，若 $i<j<k$，则 $x_{jk}\ge F(x_{ij})$。函数 $F$ 递减且凹，$F(F(x))=x$，$F(c_*)=c_*$。令 $h_j=\min_{i<j}x_{ij}$，空集取 1。由此
+\[
+ x_{ij}\ge\max\{F(h_i),h_j\}.
+\]
+从 $(0,c_*)$ 均匀抽取 $z$，对每个 $h$ 用同一规则量化。若 $h<z$ 则 $Q_z(h)=0$，若 $h>F(z)$ 则 $Q_z(h)=1$，其余取 $c_*$。该单调映射与 $F$ 以及取最大值运算可交换。对 $h\le c_*$，$\E Q_z(h)=h$。对 $h\ge c_*$，
+\[
+ \E Q_z(h)=1-(1-c_*)F(h)/c_*\le h ,
+\]
+其中利用了 $F$ 在 $[c_*,1]$ 上位于端点连线之上。因此只需对五个三值标号检查总和下界。
+
+以 $0,1,2$ 表示 $0,c_*,1$。令五个标号为 $b_i$，每对 $ij$ 取标号 $\max(2-b_i,b_j)$。以 $c_*/4$ 为单位，三种值依次至少是 $0,4,7$，因为 $4(1+a)\ge7$。枚举每行的 $3^5$ 组标号，七项整数之和均至少为 28。该计算见 \texttt{verify\_rank.py} 的 \texttt{check\_arcs}。取期望即得 (F1)。
+
+\newpage
+\fontsize{10.85}{13.0}\selectfont
+\titleLine{附录 G　证明范围与复核方法}
+\hd{这条证明路线的一处限制}
+以下例子只考察一种简化的推理方式，用以说明再降界时还需要哪些信息。它不构成原问题的复杂性下界，也不证明本文常数最优。
+
+设三个玩家的密度全相同，按其分布函数把时刻归一化为均匀分布。只保留如下抽象信息。三人时刻依次为 $s<t<u$，最早者的收益下界为零，另两人的收益下界均为 $g(s,t)$，忽略所有舍入误差。令
+\[
+ r=.39547,\quad l=.5313,\quad d=\frac{3r-1}{1+r},\qquad
+ g(s,t)=\begin{cases}
+ 0&t\le l,\\
+ 1&s\le l<t,\\
+ 1-d&l<s.
+ \end{cases}
+\]
+在这一对称模型下，即便保留第 3 节积分中的负系数，第一候选的遗憾估计仍为
+\[
+ 2\int_0^1\int_0^t(2t-1)g(s,t)\,ds\,dt
+ =\frac13+l^2-\frac43l^3-d\,\frac{(1-l)^2(1+2l)}3>r.
+\]
+若第二候选只用上述收益下界及偏离收益不超过 1，也无法证明严格小于 $r$ 的遗憾界。下面即使允许三人独立采用任意时刻分布，这一结论也不变。同一时刻可按固定顺序打破平局。
+
+称不晚于 $l$ 为早。记三人各自选早的概率为 $p_i$，无人选早的概率为 $A$，至少二人选早的概率为 $C$。三个可保证收益之和恰为 $2(1-dA-C)$，每人的可保证收益至多为 $1-p_i-dA$。若全部严格超过 $1-r$，则
+\[
+ dA+C<(3r-1)/2,\qquad p_i<M:=r-dA,\qquad M>r-(3r-1)/2>d.
+\]
+将 $M$ 固定在此数值。函数 $dA+(1-d)C$ 关于各 $p_i$ 分别为仿射函数，故在 $[0,M]^3$ 的某个顶点取最小值。按顶点中等于 $M$ 的分量个数分别为 $0,1,2,3$ 考察，最小值是 $d(1-M)$。从一个增加到两个时增量为 $M(M-d)$，从两个增加到三个时增量为 $M(1-M)(2M(1-d)-d(1-M))$，均非负。于是
+\[
+ (1-d)(dA+C)\ge d(1-r),\qquad
+ dA+C\ge\frac{d(1-r)}{1-d}=\frac{3r-1}{2},
+\]
+矛盾。要突破这个抽象模型的限制，可以尝试额外约束最佳偏离收益，或使用新的候选剖面。这里没有断言上述抽象收益一定来自某个博弈。
+
+\hd{独立复核}
+解开随文 ZIP，保留 \texttt{rank\_packing.txt.xz} 的压缩格式。在目录下用 Python 3.9 或更高版本运行
+\begin{verbatim}
+python3 verify_adaptive.py
+python3 verify_rank.py
+python3 verify_estimates.py
+\end{verbatim}
+第三个脚本还会调用 \texttt{tight.py} 和 \texttt{verify\_sharp.py}。这些程序只需标准库，核验的是证明所用的有限计算。实际求解博弈的算法见第 1、2、8 节。
+\end{document}
