@@ -1,0 +1,1090 @@
+% !TeX program = xelatex
+\IfFileExists{ctexart.cls}{\documentclass[UTF8,11pt]{ctexart}}{
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\setmainfont[ItalicFont={Noto Serif CJK SC},ItalicFeatures={FakeSlant=0.16}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\setlength{\parindent}{2em}
+\renewcommand{\refname}{参考文献}
+}
+\usepackage[a4paper,left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=17pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{164D62}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} 深线性网络与梯度下降}
+\fancyhead[R]{\small\sffamily\color{ink} 证明稿}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{2.1pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheoremstyle{cnthm}{7pt}{6pt}{\normalfont}{}{\color{ink}\bfseries}{.}{.5em}{}
+\theoremstyle{cnthm}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\newtheorem{proposition}{命题}
+\renewcommand{\proofname}{证明}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\R}{\mathbb R}
+
+\renewcommand{\paragraph}[1]{\par\medskip\noindent{\bfseries #1}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} 深线性网络中固定步长梯度下降的\\[3pt]几乎处处全局收敛}\\[8pt]
+{\small 一份证明稿 \quad 2026 年 12 月 16 日}
+\end{center}
+
+\noindent
+\textbf{问题的出处与证明思路。}
+Nguegnang、Rauhut 和 Terstiege 在文献 \cite{nrt} 定理 2.6 之后提出了这个问题。
+难点在于最优秩以下的临界点，其 Hessian 可能半正定。
+对收敛到这种点的慢轨道，本文由矩阵乘积的代数结构推出
+\[
+ -\lambda_{\min}\bigl(\eta\nabla^2 f(x_k)\bigr)\ \geq\ c/k .
+\]
+通过若干阶前向差分构造坐标，可以证明满足此下界的轨道只能从零测集出发。
+论证用到 Ding 的预印本 \cite{ding} 中关于解析梯度流的证明及 Valette 的一致拟凸分解 \cite{val}。
+第 2 节说明如何把前者用于离散迭代。本文的离散推广、差分论证和局部代数论证尚未经同行评审。
+
+\begin{theorem}\label{main}
+设 $L\ge3$，各 $d_i$ 和 $n$ 为正整数，
+$X\in\R^{d_0\times n}$，$Y\in\R^{d_L\times n}$，且 $XX^\top\succ0$。令
+\[
+ x=(W_1,\ldots,W_L)\in\prod_{i=1}^L\R^{d_i\times d_{i-1}},\quad
+ f(x)=\tfrac12\|W_L\cdots W_1X-Y\|_F^2,\quad
+ T(x)=x-\eta\nabla f(x).
+\]
+参数空间取各层 Frobenius 内积的直和。对任意 $R>0$ 存在 $\eta_0>0$，使每个固定的
+$0<\eta<\eta_0$ 都满足
+\[
+ \text{对几乎所有 }\|x_0\|\le R,\qquad
+ x_k=T^kx_0\longrightarrow p\in\argmin f.
+\]
+\end{theorem}
+
+
+
+\section{统一的紧集和临界点收敛}
+记 $G_i=\nabla_{W_i} f$，$D_i=W_{i+1}^{\top}W_{i+1}-W_iW_i^\top$。
+链式法则给出 $W_{i+1}^\top G_{i+1}=G_i W_i^\top$，从而
+\begin{equation}\label{balance}
+ D_i(Tx)-D_i(x)=\eta^2(G_{i+1}^\top G_{i+1}-G_iG_i^\top).
+\end{equation}
+令 $M=\max_{\|x\|\le R} f(x)$。集合
+\[
+ K=\{x:f(x)\le M,\ \max_i\|D_i(x)\|_F\le 2R^2+1\}
+\]
+紧。事实上，$XX^\top\succ0$ 使端到端乘积在此集合上有界。
+如有无界序列，除以参数范数后取极限，得到范数为 1 的层组 $A_i$，
+相邻 Gram 矩阵相等且乘积为零。但此时逐次代入可得
+$(A_L\cdots A_1)^\top(A_L\cdots A_1)=(A_1^\top A_1)^L$，
+故各层全零，矛盾。
+
+取含 $K$ 的闭 1 邻域的大闭球，球上梯度范数与 Hessian 算子范数上界分别记为 $B,H$。
+选 $\eta_0>0$ 使 $\eta_0 B<1,\ \eta_0H<1/4,\ 2\eta_0 M<1$。
+从 $K$ 出发的一步满足
+\begin{equation}\label{dec}
+ f(x)-f(Tx)\ge \tfrac\eta2\|\nabla f(x)\|^2 .
+\end{equation}
+将 \eqref{balance} 求和，直到假设的首次离开 $K$ 的那一步（含该步），
+每个 $D_i$ 的累计改变量至多 $2\eta M<1$。故从题设球出发永远留在 $K$。
+而且 $DT=I-\eta\nabla^2f$ 在上述大球上正定，局部逆映射定理保证有限步原像保持零测性。
+
+为说明后面需要的速率，令 $\ell=\lim f(x_k)$，$e_k=f(x_k)-\ell$。
+由 \eqref{dec} 每个聚点都是临界点。在聚点集上取有限覆盖并用实解析函数的
+{\fontspec{DejaVu Serif}Łojasiewicz} 梯度不等式，可取 $\sigma\in(1/2,1)$，使尾部 $\|\nabla f(x_k)\|\ge c e_k^\sigma$。
+若 $e_k=0$ 则此后不动。否则用 $s^{1-\sigma}$ 的凹性及 \eqref{dec} 得
+\[
+ \|x_{k+1}-x_k\|\le C(e_k^{1-\sigma}-e_{k+1}^{1-\sigma}),
+ \qquad e_k-e_{k+1}\ge c' e_k^{2\sigma}.
+\]
+第二式对 $s^{1-2\sigma}$ 用凸性给出 $e_k=O(k^{-1/(2\sigma-1)})$。
+因此每条轨道有有限长度，收敛到一点 $p$，且
+\begin{equation}\label{rate}
+ \|x_k-p\|=O(k^{-\alpha})\quad\text{对某个 }\alpha>0 .
+\end{equation}
+此后 $c,C$ 可随轨道而变。所有测度结论都在选定 $\eta$ 之后证明。
+
+
+\section{固定步长迭代的有限尺度不振荡性}
+
+本节中，可定义性均指含实参数的结构
+$\mathbb R_{\mathrm{an},\mathrm{pow}}$ 中的可定义性。
+我们使用 Ding \cite{ding} 关于解析梯度轨线的证明中的若干引理。
+其定理针对连续时间方程。下面先构造离散迭代的高阶插值，再验证
+\cite{ding} 中哪些估计允许插值误差。本文只需要在多项式尺度上作判断。
+
+\begin{lemma}\label{lem:observable}
+设 $f$ 为实多项式，$\eta>0$，
+$x_{k+1}=x_k-\eta\nabla f(x_k)$，
+$\|x_k-p\|=O(k^{-\alpha})$，其中 $\alpha>0$，
+且 $\eta\|\nabla^2 f(p)\|_{\mathrm{op}}<1$。
+附加一个坐标 $t_{k+1}=t_k-t_k^2$，$0<t_0<1$，记 $z_k=(x_k,t_k)$。
+若可定义开集 $O$ 对某个 $M>0$ 满足
+\[
+  \operatorname{dist}(z_k,O^c)\ge k^{-M}
+  \quad\text{对无穷多个 } k \text{ 成立},
+\]
+则 $z_k$ 最终恒属于 $O$。
+因此，若实值可定义函数 $F$ 在每个充分大的 $k$ 对应的球
+$B(z_k,k^{-M})$ 上有定义，且在该球上的 Lipschitz 常数至多为
+$k^M$，则 $F(z_k)$ 在扩展实数轴上有极限。
+\end{lemma}
+
+\begin{proof}
+由 $t_k\downarrow0$ 及
+$t_{k+1}^{-1}-t_k^{-1}=1/(1-t_k)$ 得 $t_k\sim 1/k$。
+平移 $p$ 到原点，并将时钟并入势函数，记
+\[
+  \phi(x,t)= f(p+x)+\frac{t^3}{3\eta},\qquad
+  v=\nabla\phi,\qquad H=Dv,\qquad T(z)=z-\eta v(z).
+\]
+下文 $z_k$ 与 $O$ 也作了相同的平移。由连续性 $v(0)=0$。
+令 $\gamma=\min(\alpha,1)$，则存在正常数 $c,C$ 使
+\begin{equation}\label{eq:clock-bds}
+ c k^{-1}\le |z_k|\le C k^{-\gamma},\qquad
+ |v(z_k)|\ge c k^{-2}.
+\end{equation}
+这里及下文的 $|\cdot|$ 表示欧氏范数。
+
+\paragraph{第一步，有限阶的梯度型插值。}
+给定任意大整数 $N$，我们证明存在解析对称正定矩阵场 $A(z)$，
+使得向量场 $V=-A v$ 的局部流 $\Phi_s$ 满足
+\begin{equation}\label{eq:finite-flow}
+  \Phi_1(z)=T(z)+O(|z|^{N+1}).
+\end{equation}
+为保留梯度结构，引入与 $z$ 等维的独立变量 $u$，考虑提升
+\[
+  \mathcal T(z,u)=
+  \bigl(z-\eta u,\,u+v(z-\eta u)-v(z)\bigr).
+\]
+它逐点固定 $u=0$，且保持 $u-v(z)$ 的每个分量。
+原点处的微分为上三角分块矩阵，对角块为 $I$ 与 $I-\eta H(0)$，
+故所有特征值均为正实数。
+
+以下只使用有限阶 Taylor 多项式的代数。设 $P_j$ 为 $\mathcal T$ 的拉回
+在原点处的 $j$ 阶截断多项式代数上的作用，即先复合再舍掉次数大于 $j$ 的项。
+按次数过滤可见 $P_j$ 的特征值均为上述正特征值的乘积，包括常数项对应的 $1$。
+用主值矩阵对数定义 $P_j^s=\exp(s\log P_j)$。
+在 Jordan 标准形中，其每个矩阵元都是若干个 $p(s)e^{a s}$ 的和，
+其中 $a$ 为实数而 $p$ 为多项式。
+对任意两个代数元素 $b,c$，恒等式
+\[
+  P_j^s(bc)=(P_j^s b)(P_j^s c)
+\]
+在非负整数 $s$ 上成立，因而对一切实数 $s$ 成立。
+事实上，合并相同指数后，非零的这种指数多项式在正无穷处有固定的严格符号。
+同理，各阶截断彼此相容。对 $s=0$ 求导得 $\log P_j$ 为导子。
+这些导子给出无常数项的形式向量场 $\mathcal V$，其时间一映射在每个阶上等于
+$\mathcal T$。这里只是将导子作用于各坐标，再用 Leibniz 法则，
+无须假定形式级数收敛。同样的整数插值说明
+$\mathcal V|_{u=0}=0$ 及 $\mathcal V(u-v(z))=0$。
+
+记 $\mathcal V_z$ 为前一组分量。模去至少含两个 $u$ 因子的项后，
+$\mathcal T$ 变成 $(z-\eta u,(I-\eta H(z))u)$。
+迭代时系数 $H$ 的自变量变化只贡献至少二次的 $u$ 项。
+因此，对非负整数 $s$，第一组分量在此商代数中为
+\[
+  z-\eta\sum_{\ell=0}^{s-1}(I-\eta H(z))^\ell u .
+\]
+对每一有限阶截断，右端的几何级数延拓为矩阵函数
+$b_s(H(z))$ 乘以 $u$ 再加上 $z$，其中
+$b_s(a)=((1-\eta a)^s-1)/a$，在 $a=0$ 处取连续延拓。
+有限阶系数仍为上述实指数多项式。这也可由在截断代数中对
+$I-\eta H(z)$ 作矩阵幂并用 Jordan 标准形看出。
+于是对 $s=0$ 求导给出
+\[
+ \mathcal V_z(z,u)=-A_0(z)u+O((u)^2),\qquad
+ A_0(z)=a_0(H(z)),\qquad a_0(a)=\frac{-\log(1-\eta a)}a,\quad a_0(0)=\eta .
+\]
+$A_0$ 在原点附近解析、对称且正定。
+上式的余项也可写成对称矩阵乘 $u$，该矩阵在 $u=0$ 时为零。
+的确，令 $E_{ij}=e_i e_j^\top+e_j e_i^\top$，逐项使用
+\[
+  2e_i u_j u_\ell
+    =(u_\ell E_{ij}+u_j E_{i\ell}-u_i E_{j\ell})u .
+\]
+限制到不变图 $u=v(z)$，所得形式向量场即为 $-\widetilde A(z)v(z)$，
+其中 $\widetilde A$ 对称，$\widetilde A(0)=A_0(0)\succ0$。
+将矩阵截断到 $N$ 阶得到 $A$，缩小邻域后仍为正定。
+时间一映射的 $N$ 阶 Taylor 多项式只取决于向量场的 $N$ 阶 Taylor 多项式，
+故得 \eqref{eq:finite-flow}。
+
+取整数 $m\ge1$ 使 $\gamma m>M$，再选 $N$ 使
+$\gamma(N+1)>m+2$。在每个充分靠后的单位区间上定义
+\[
+ \begin{split}
+  e_k&=z_{k+1}-\Phi_1(z_k),\qquad
+  b_k=V(z_{k+1})-V(\Phi_1(z_k)),\\
+  X(k+s)&=\Phi_s(z_k)+(3s^2-2s^3)e_k+(s^3-s^2)b_k,
+  \qquad 0\le s\le1.
+ \end{split}
+\]
+端点处的位置和导数分别是 $z_j$ 与 $V(z_j)$，故 $X$ 为 $C^1$ 曲线。
+修正项及其一阶导数均为 $O(|z_k|^{N+1})$。
+在 $0\le s\le1$ 上，局部流与逆流的微分有一致界，
+从而 $|\Phi_s(z_k)|\asymp |z_k|$ 且
+$|V(\Phi_s(z_k))|\asymp |V(z_k)|$，
+后一式用到 $V(\Phi_s(z))=D\Phi_s(z)V(z)$。
+结合 \eqref{eq:clock-bds}，令 $g=A^{-1}$，得到
+\begin{equation}\label{eq:almost-gradient}
+  g(X)\dot X=-D\phi(X)+E,\qquad
+  |E|=o(|X|^m)|\dot X|,\qquad |X(k+s)|\asymp |z_k|.
+\end{equation}
+这里将微分写作列向量。特别地，$X$ 在尾部不经过原点。
+由 $\gamma m>M$，原假设给出趋向无穷的时刻列，沿此列
+\begin{equation}\label{eq:deep-visit}
+  \operatorname{dist}(X,O^c)\ge |X|^m .
+\end{equation}
+
+\paragraph{第二步，可定义的比较尺度。}
+我们证明，若趋向原点的 $C^1$ 曲线满足
+\eqref{eq:almost-gradient} 的方程和误差界，且满足
+\eqref{eq:deep-visit}，则该曲线最终恒在 $O$ 内。
+以下所用的章节、命题及括号内不带本文标签的公式编号均指
+\cite{ding} 的第一版。为避免混淆，写出其证明中依赖精确梯度方程的两处改动。
+
+反设 $X$ 在任意晚的时刻仍会离开 $O$。
+应用 \cite{ding} 命题 3.1，证明中初始开集取 $O$，
+时间轴上的超滤取包含所有尾部和 \eqref{eq:deep-visit} 中时刻列的一个超滤。
+该命题只使用曲线的 $C^1$ 正则性与可定义几何，给出
+\[
+ X=P(b)+N(b)u,\qquad \rho=|u|,\qquad b\longrightarrow\mathfrak q .
+\]
+这里 $P$ 是斜率有界的可定义图，$N$ 是度量 $g(P)$ 下的正交归一法标架，
+符号 $N$ 此后不再表示截断阶数。
+$\mathfrak q$ 是基底上的满维超滤，$b\to\mathfrak q$ 表示
+$b$ 最终属于该超滤中的每个给定集合。
+对于基底上的任一非空低维可定义闭集 $Z$，
+$\rho=o(\operatorname{dist}(b,Z))$。
+命题 3.1 排除了以下两种情形。
+\begin{enumerate}
+\item 对某个正可定义函数芽 $h$ 有 $u/h(b)\to e\ne0$。
+\item $\rho$ 最终为正，$u/\rho$ 收敛，且 $(b,\rho)$ 对任一可定义集合的隶属关系最终固定。
+\end{enumerate}
+如果基底维数为正，令 $l_0(b)=|P(b)|^m$。
+由满维性和图的投影性质，这是 $\mathfrak q$ 处的正函数芽。我们有
+\begin{equation}\label{eq:necessary-scale}
+  \limsup_{\tau\to\infty}\frac{\rho(\tau)}{l_0(b(\tau))}>0 .
+\end{equation}
+否则 $|X-P(b)|=o(|P(b)|^m)$，因 $m\ge1$ 有 $|X|\sim|P(b)|$。
+沿 \eqref{eq:deep-visit} 的时刻列，最终有
+$\operatorname{dist}(P(b),O^c)\ge |P(b)|^m/2$。
+此条件对 $b$ 可定义，故由 $b\to\mathfrak q$，它在整个尾部成立。
+这迫使 $X$ 最终属于 $O$，矛盾。
+
+\paragraph{第三步，球面与球内的速度估计。}
+沿用 \cite{ding} 第 4、5 节的两套坐标，统一写成
+$X=\mathcal P(q,y)$。球面坐标中 $q=(b,r)$，$r=\rho$，$y=u/\rho$。
+球内坐标用其式 (5.2) 中经过切向修正的参数，$q=z$，$r=h(z)$，
+$y$ 在固定的有界闭球中。两者均满足
+$|\dot X|\lesssim|\dot q|+r|\dot y|$。记
+$\widehat g=(D\mathcal P)^\top g(\mathcal P)D\mathcal P$，
+$F=\phi\circ\mathcal P$，
+$d=r^{-2}|\nabla_y F|$。按其第 5 节，$B$ 为基底上的主度量块，
+$\xi$ 为包含 $q$ 各坐标的有限个有界可定义函数，
+$V_\xi=\sum_\nu |D\xi_\nu[\dot q]|$。
+
+只要 $|X|^m=O(r)$，\eqref{eq:almost-gradient} 在这两套坐标中
+分别对水平和垂直方程引入的误差就至多为
+\[
+ o(r)(|\dot q|+r|\dot y|),\qquad
+ o(r^2)(|\dot q|+r|\dot y|).
+\]
+这是因为 $D_q\mathcal P=O(1)$ 且 $D_y\mathcal P=O(r)$。
+用 $|\dot q|\le V_\xi$ 及 \cite{ding} 引理 5.1，分别除以水平与垂直的主块后得
+\[
+ \begin{split}
+ |\dot q+B^{-1}D_qF|&\le C r V_\xi+o(r)|\dot y|,\\
+ |\dot y+r^{-2}\nabla_yF|&\le C V_\xi+o(1)|\dot y|.
+ \end{split}
+\]
+用第二式先吸收 $o(1)|\dot y|$，再代回两式，正好得到其式 (5.7)
+\begin{equation}\label{eq:robust-velocity}
+ |\dot q+B^{-1}D_qF|\le C_*r(d+V_\xi),\qquad
+ |\dot y+r^{-2}\nabla_yF|\le d/8+C_* V_\xi .
+\end{equation}
+\cite{ding} 第 6、7 节处理的就是满足这两个不等式的曲线。
+其引理 6.1 给出有限个至多向下穿越一次的分隔水平，
+命题 7.1 给出每组内的纤维长度界以及基底上对数增量的误差界。
+特别地，若参数趋向相应的满维超滤，则 $y$ 在尾部长度有限并收敛。
+
+当基底维数为零时，$P=0$，$r=\rho\asymp |X|$，且 $\rho$ 最终为正。
+由一维可定义集合的有限区间分解，$\rho\to0^+$ 已决定所有隶属关系。
+在球面上应用上述结论便得到情形 2，矛盾。下设基底维数为正。
+
+若存在正可定义函数芽 $h$ 满足
+$0<\limsup\rho/h(b)<\infty$，则 $h$ 满足
+\cite{ding} 的式 (4.2)，且由 \eqref{eq:necessary-scale} 有
+$l_0=O(h)$。此处用到 $h/l_0$ 在 $\mathfrak q$ 处必有扩展实极限。
+取足够大的固定球，用其引理 5.2 转到球内坐标，
+$z\to\mathfrak q$，$h(z)\sim h(b)$，$y=u/h(b)+o(1)$。
+由 $|X|^m\lesssim l_0(b)+\rho^m=O(h(z))$，
+可用 \eqref{eq:robust-velocity}，故 $u/h(b)$ 收敛，且极限非零。
+这是情形 1。
+
+剩下的情况中，所有正可定义函数芽分为
+\[
+ \mathcal U=\{h:\rho/h(b)\to0\},\qquad
+ \mathcal D=\{l:\limsup\rho/l(b)=+\infty\}.
+\]
+$\mathcal D$ 即 \cite{ding} 中的下类，且 $l_0\in\mathcal D$。
+依其式 (4.4)，在 $(b,r)$ 空间取满维超滤 $\mathfrak p$，
+由 $b\to\mathfrak q$ 以及所有条件 $l(b)<r<h(b)$
+生成，其中 $l\in\mathcal D$，$h\in\mathcal U$。
+在此超滤上 $l_0=o(r)$，所以球面估计适用。
+我们还需排除实际半径反复落到下类的某一尺度以下，这一步要在小球内部延续分隔水平。
+
+\paragraph{第四步，球内分隔水平的稳健性。}
+这里具体核查 \cite{ding} 命题 9.1。沿用其第 9 节的局部符号。
+选取一处分隔间隙 $\Delta=c_{i+1}-c_i$，
+$w=\Delta/r^2$，分隔值 $m_i=c_i+\beta\Delta$。
+对参数 $\lambda$ 满足其式 (9.2) 的分隔，使用其式 (9.5) 沿半径图求导，
+记球内势为 $\widehat F$，水平函数为 $H_*=\widehat F-m_i$，
+$|Y|_r=|s|+r|t|$ 对应于 $Y=(s,t)$，对偶范数记作 $|\cdot|_{r,*}$。
+把其式 (9.6) 对应的可定义集合 $E_{i,\beta}$ 中的条件改成
+\begin{equation}\label{eq:robust-level}
+ \left.
+ \begin{aligned}
+  H_*&=0,\\
+  |\widehat g(\widehat v,\cdot)+D\widehat F|_{r,*}
+      &\le r|\widehat v|_r
+ \end{aligned}
+ \right\}\quad\Longrightarrow\quad D H_*[\widehat v]<0
+ \quad\text{对所有 }\widehat v .
+\end{equation}
+此条件仍是关于独立参数 $(z,r,\lambda)$ 的可定义条件。
+
+为证明改动后的命题，保持原来的投影与有限个 $\beta$ 的选择。
+其式 (9.7) 对每一有界可定义函数芽 $a$ 给出
+$|D_*a[V_0']|=o(w)$，其中 $V_0'$ 为分隔值在半径图上的水平速度。
+对坐标函数取此式，有 $|V_0'|=o(w)$。
+其式 (9.8) 在 $H_*=0$ 上给出
+$d=r^{-2}|\nabla_y\widehat F|\ge c w>0$。
+这两项估计均为点态的几何估计，无须轨线方程。
+写 $V_0=(V_0',0)$、$Z=\widehat v-V_0$。
+与其式 (9.9) 相比，额外的误差作用在 $Y$ 上至多为
+\[
+ r(|V_0'|+|Z|_r)|Y|_r
+   \le \bigl(o(rw)+o(1)|Z|_r\bigr)|Y|_r .
+\]
+因此，合并原有误差后，仍有
+\[
+ \widehat g(Z,Y)=-D H_*[Y]+\mathcal E[Y],\qquad
+ |\mathcal E[Y]|\le\bigl(o(rw)+o(1)|Z|_r\bigr)|Y|_r .
+\]
+由其式 (4.12)、(9.7)、(9.8) 还有
+$|D H_*[V_0]|=o(r^2d^2)$。
+取 $Y=(0,r^{-2}\nabla_y\widehat F)$，
+则 $|Y|_r=rd$，$D H_*[Y]=r^2d^2$。
+由度量的一致等价性与 $w\lesssim d$ 得 $rd\lesssim |Z|_r$。
+再取 $Y=Z$ 即有
+\[
+ D H_*[\widehat v]\le o(r^2d^2)-c'|Z|_r^2+
+       \bigl(o(rw)+o(1)|Z|_r\bigr)|Z|_r<0 .
+\]
+故同一有限备选集就能保证 \eqref{eq:robust-level}，而且估计在 $|y|\le2$
+上一致。这证明了所需的稳健版本。
+
+\paragraph{第五步，完成尺度比较。}
+给定 $l\in\mathcal D$，在 \cite{ding} 命题 10.1 的证明中，
+对其命题 8.2 使用下界 $\max(l,l_0)$，并使用上述改动后的
+$E_{i,\beta}$。仍得到 $h=C H_\lambda\in\mathcal D$，
+$h>\max(l,l_0)$，以及其式 (10.4) 的全部条件。
+在 $\rho\ge h(b)$ 时
+$|X|^m\lesssim l_0(b)+\rho^m=O(\rho)$，
+故球面上 \eqref{eq:robust-velocity} 成立。
+在 $\rho\le h(b)$ 时，球内坐标满足
+$r=h(z)\sim h(b)$ 且 $|X|^m=O(r)$。
+拉回 \eqref{eq:almost-gradient} 的误差后，
+其对偶范数至多为 $o(r)|\widehat v|_r$，故实际速度满足
+\eqref{eq:robust-level} 的假设。
+两侧在 $\rho=h(b)$ 处相合，且在零点处的两侧导数都严格为负。
+所以其式 (10.5) 中需要延续的每个水平函数在尾部至多有一个零点。
+
+为明确最后的推论，若 $\rho\le h(b)$ 仍反复发生，由
+$h\in\mathcal D$ 可在任意晚的时间以后找到
+$\rho>h(b)$ 的有限区间，端点取等号，且
+$\log(\rho/h(b))$ 的峰值任意大。
+其式 (10.1) 由命题 7.1 给出，每组中的此对数增量与固定符号速率的积分
+之差有统一界。由组数有限和只能向下跨组，上升段必经过正速率组，
+下降段必经过负速率组。这两组首次分开所用的间隙满足其式 (9.2)
+（见其式 (9.3)），故有一个已延续的水平函数在区间内取零值。
+这与有限多个水平函数最终都无零点矛盾。
+于是 $\rho>l(b)$ 最终成立。对 $l$ 的所有正常数倍重复，得
+$\rho/l(b)\to+\infty$。由上类的定义，这就证明了
+$(b,\rho)\to\mathfrak p$。
+再用球面上的命题 7.1，得 $u/\rho$ 收敛，又出现情形 2。
+反证完成。
+
+回到整数时刻便得到引理关于开集的断言。
+若 $F(z_k)$ 的下极限与上极限不同，取两个严格位于其间的有限实数 $a<b$。
+沿 $F(z_k)<a$ 的无穷子列，以 $z_k$ 为心、半径 $k^{-M-1}$ 的球
+最终全含在可定义开集 $\operatorname{int}\{z:F(z)<b\}$ 内。
+由开集断言，$F(z_k)<b$ 最终成立，与上极限大于 $b$ 矛盾。
+\end{proof}
+
+
+\section{沿轨道有负曲率时的零测性}\label{sec:mom}
+本节只依赖于多项式迭代的性质。难点在于 Hessian 的正特征值可能比负特征值的绝对值大许多。
+直接对两点作一阶比较时，强收缩方向的影响会掩盖微弱的膨胀。
+我们让不同量级的正特征值分别对应不同阶的前向差分。
+
+\begin{proposition}\label{prop:escape}
+设 $T=I-\eta\nabla f$，$f$ 是 $\R^d$ 上的多项式，轨道留在一个固定紧集内，
+该集上 $H(x)=\eta\nabla^2 f(x)$ 满足 $\|H(x)\|_{\rm op}\le1/4$。
+只考虑收敛且满足 \eqref{rate} 的轨道。若存在 $c>0$，使得
+\begin{equation}\label{negk}
+ -\lambda_{\min}(H(x_k))\ge c/k\quad(k\text{ 充分大}),
+\end{equation}
+则所有这类轨道的初值构成 Lebesgue 零测集。常数 $c,\alpha$ 均可依赖于轨道。
+\end{proposition}
+
+\begin{proof}
+\noindent
+先说明这些坐标的用处。对常系数的一维递推 $d_{k+1}=(1-a)d_k$，有
+$\Delta^j d_k=(-a)^j d_k$。所以第 $j$ 阶差分会把不同量级的 $a$ 进一步分开。
+这里要处理的是系数和方向都随时间变化的矩阵递推。
+下面先在单条轨道上证明切向量的差分关系，再将它转化为不同轨道之间的关系。
+最后，沿一个固定坐标切片估计所有可能初值占据的体积。
+
+\paragraph{一、特征值分组及沿时间的差分。}
+令 $a_0=-\lambda_{\min}(H)$，并以 $a_i(k)$ 简记 $a_i(x_k)$。
+用引理 \ref{lem:observable} 的时钟 $t_k\sim 1/k$。
+有序特征值是局部 Lipschitz 的半代数函数。将每个特征值和 $a_0$ 取最大值后，
+它们两两的比值都有扩展极限，因为分母至少为 $c/k$，
+在充分小的多项式半径球内仍至少为 $c/(2k)$。
+把所有与 $a_0$ 之比有界的特征值（包括负值与零）归入第 0 组。
+其余特征值按相互之比有正有限极限分组，按量级递增编号为 $1,\ldots,s$，
+$a_i$ 取第 $i$ 组最大特征值，故
+\[
+ a_i(k)/a_{i+1}(k)\longrightarrow0\quad(0\le i<s).
+\]
+允许 $s=0$。各组维数固定，分组使用的有序下标在尾部固定。
+
+不同组之间的谱隙至少为 $c_1/k$。
+各组正交投影有极限。事实上，谱投影是半代数函数，在此谱隙下局部 Lipschitz 常数为
+$O(k)$。用两矩阵的正交特征基验证，若 $Au=\lambda u,\ Bv=\mu v$，
+则 $(\lambda-\mu)\langle u,v\rangle=\langle u,(A-B)v\rangle$，
+跨组求和即可。将各极限子空间的固定基投影后作正交归一，得到正交矩阵 $U_k\to U_*$，
+\[
+ U_k^\top H(x_k)U_k=\diag(B_0(k),\ldots,B_s(k)),\qquad
+ B_i(k)/a_i(k)\to P_i.
+\]
+末一极限仍由引理 \ref{lem:observable} 得到。这里 $P_i$ 对称，
+$\lambda_{\min}(P_0)=-1$，$P_i\succ0$ 且 $\|P_i\|_{\rm op}=1$ 对 $i\ge1$ 成立。
+
+以 $\Delta b(k)=b(k+1)-b(k)$ 表示前向差分。以下用到的量由固定有限次
+$T$ 的复合、上述投影和矩阵运算得到，分母由常数或 $k$ 的负幂从下控制。
+把 $k$ 的幂换成 $t_k$ 的相应负幂后，引理 \ref{lem:observable}
+适用于其每个分量，换回 $k$ 也保持扩展极限。
+特别地 $k\Delta a_i(k)/a_i(k)$ 有扩展极限。它必有限，否则与
+$c_2/k\le a_i(k)\le C$ 矛盾。具体地，若极限是正无穷，最终每步的倍率至少为
+$1+2/k$，若为负无穷则至多为 $1-2/k$。于是
+\begin{equation}\label{loglim}
+ k\Delta\log a_i(k)\to\beta_i\in\R,
+ \qquad a_i(l)\asymp a_i(k)\quad (k\le l\le2k).
+\end{equation}
+这里只用了 $\log(1+u)=u+O(u^2)$。
+
+对每个固定整数 $m\ge1$，逐分量有
+\begin{equation}\label{smoothscale}
+ \Delta^m U_k=o(k^{-m}),\qquad
+ \Delta^m B_i(k)=O(k^{-m}a_i(k)).
+\end{equation}
+确实，除以右侧相应尺度后的量有扩展极限。令 $q=\lfloor k/(m+1)\rfloor$，
+以 $S$ 表示移位，利用
+\[
+ (S^q-I)^m=(I+S+\cdots+S^{q-1})^m\Delta^m .
+\]
+若第一估计失败，则某一分量在 $[k,2k]$ 内的 $m$ 阶差分同号且绝对值至少为
+$c_3 k^{-m}$，故大步长差分不趋于零，违背 $U_k$ 收敛。
+若第二估计失败，同一论证与 \eqref{loglim} 表明大步长差分除以 $a_i(k)$ 无界，
+违背 $B_i(l)=O(a_i(k))$。
+
+\paragraph{二、切向量的归一化差分。}
+定义多项式映射
+\[
+ Z_j(x)=\sum_{\ell=0}^j(-1)^{j-\ell}\binom j\ell T^\ell(x),
+ \qquad Z_0(x)=x,\qquad Z_j(Tx)=Z_j(x)+Z_{j+1}(x).
+\]
+固定时刻 $k$，沿后续轨道传播任意向量 $d_k$，即 $d_{l+1}=(I-H(x_l))d_l$。
+于是 $DZ_j(x_k)d_k=\Delta^j d_k$。令 $z_l=U_l^\top d_l$，$B=\diag(B_i)$，则
+\[
+ \Delta z_l=-B(l)z_l+E_l z_l,\qquad
+ E_l=(U_{l+1}^\top U_l-I)(I-B(l)),\qquad
+ \Delta^m E_l=o(l^{-m-1})\quad(m\ge0).
+\]
+最后一个估计由 $U_{l+1}^\top U_l-I=(\Delta U_l)^\top U_l$ 和 \eqref{smoothscale} 得出。
+记
+\[
+ D_0=1,\quad D_j=\prod_{\ell=0}^{j-1}a_\ell(k),\quad
+ w_j=\Delta^j z_k/D_j,\quad 0\le j\le s+1,\quad
+ W=\max_j\|w_j\|.
+\]
+下标 $w_{j,i}$ 表示第 $i$ 个坐标块。我们断言，一致于所有 $d_k$，
+\begin{align}
+ w_{j,i}&=o(W)\quad(j\notin\{i,i+1\}),\notag\\
+ w_{i+1,i}&=-P_i w_{i,i}+o(W). \label{momrel}
+\end{align}
+
+对递推式取 $j$ 阶差分，$0\le j\le s$，除以 $D_j$。
+使用乘积公式
+\[ \Delta^j(Ab)_k=\sum_{r=0}^j\binom jr(\Delta^{j-r}A)_{k+r}\Delta^r b_k .\]
+由于
+\[
+ k^{-(j-r)}D_r/D_j=\prod_{\ell=r}^{j-1}(k a_\ell(k))^{-1},
+\]
+右端有界，对 $r<j$ 除 $(j,r)=(1,0)$ 外都趋于零。
+因此 $E$ 的所有贡献为 $o(k^{-1}W)$，而 $B_i$ 对应 $r<j$ 的项为
+$o(a_i W)$，可能的例外为 $O(a_i\|w_{0,i}\|)$，只出现在 $j=1$。
+先用 $j=0$ 的等式得 $w_{0,i}=o(W)$ 对所有 $i>0$ 成立，
+因为 $a_i/a_0\to\infty$ 且 $P_i$ 可逆。对 $i=0$，例外项为 $O(a_0W)=o(a_1W)$
+（只有 $s\ge1$ 才需讨论）。从而对每个 $j,i$ 都有
+\[
+ a_j w_{j+1,i}=-B_i(k+j)w_{j,i}
+       +o\bigl(\max(a_i,a_j)W\bigr).
+\]
+当 $i>j$ 时除以 $a_i$，当 $i<j$ 时除以 $a_j$，相等时两者相同。
+三种情况依次给出 $w_{j,i}=o(W)$、$w_{j+1,i}=o(W)$ 和第二条关系，
+这就证明了 \eqref{momrel}。
+
+同样的乘积公式用于 $d_l=U_lz_l$，给出
+\begin{equation}\label{fixedbasis}
+ U_*^\top DZ_j(x_k)d_k/D_j=w_j+o(W).
+\end{equation}
+这里即使 $(j,r)=(1,0)$ 也因 $\Delta U_k=o(1/k)$ 而成立。
+可见只需在极限处选一个固定标架。特别是
+$W\le C\max_i\|w_{i,i}\|$，各对角块合起来给出 $d$ 个独立坐标。
+
+
+\paragraph{三、把微分估计变成两条轨道间的估计。}
+现取固定的正交矩阵 $U$ 逼近 $U_*$，固定对称矩阵 $C_i$ 逼近 $P_i$。
+记 $[y]_i$ 为 $U^\top y$ 的第 $i$ 块。对外部参数 $b=(b_0,\ldots,b_s)>0$ 写
+\[
+ D_j(b)=\prod_{\ell<j}b_\ell,\quad
+ V_{b,i}(x)=\frac{[Z_i(x)]_i}{D_i(b)},\quad
+ R_{b,i}(x)=\frac{[Z_{i+1}(x)]_i}{D_{i+1}(b)}+C_i V_{b,i}(x).
+\]
+将各块拼合成 $V_b,R_b$。这里的参数在对 $x$ 求导时固定。
+由 \eqref{momrel}、\eqref{fixedbasis}，给定任何小的 $\epsilon>0$，
+只要上述逼近足够精确且 $\delta>0$ 足够小，对所有充分大的 $k$ 及
+$|b_i/a_i(k)-1|<\delta$，在 $x_k$ 对任意向量 $v$ 都有
+\begin{equation}\label{dergood}
+ \|v\|\le C\|DV_b\,v\|,\qquad
+ \|DR_b\,v\|\le\epsilon\|DV_b\,v\|.
+\end{equation}
+事实上各项除以 $W$ 后有界，将基和矩阵改变 $O(\delta)$、将每个分母改变相对量
+$O(\delta)$，归一化后的变化都是 $O(\delta)$。第一式的 $C$ 因而可以在缩小
+$\epsilon$ 时保持固定。还可要求
+\begin{equation}\label{sizes}
+ \|b_i C_i\|_{\rm op}\le1/2,\qquad
+ C_i\succ0\ (i\ge1),\qquad \lambda_{\min}(C_0)<-1/2 .
+\end{equation}
+这是因为 $a_i(k)P_i$ 与 $B_i(k)$ 之差趋零。对于 $C_0$，选定一个负特征值簇
+$E$，对应 $P_0$ 的最小特征值 $-1$ 的整个重数。它与其余特征值有一个固定的正间隙，
+在充分小的逼近下仍如此。若无其余特征值，省略相应条件。
+
+下面具体说明为什么可以只用可数多组固定数据。对上述每种维数分组，
+$U$ 可取自正交群的可数稠密子集，$C_i$ 取有理对称矩阵。
+各严格谱隙和正定性下界、$c$ 的下界均可取正有理数。
+先选小邻域使这些下界有效，再取充分小的有理 $\epsilon$，最后精确逼近并选有理
+$\delta\in(0,1/4)$ 及整数 $C$。下文中要求 $\epsilon$ 足够小的条件只依赖维数与
+上述正下界。尾部的起点可在各步增大，仍只有可数种选择。
+
+设 $K_d\ge1$ 为 \cite[推论 3.1.19]{val} 在纤维维度所在的环境空间
+$\R^{2d}$ 中的统一长度常数（可将常数加倍）。
+此推论说，给定带参数的全局次解析集合，可作有限可定义分片，在每片的每个固定参数纤维上，
+任意两点可沿片内曲线连接，长度至多为欧氏距离的 $K_d$ 倍。
+关键是 $K_d$ 可以只依赖于维数。
+取 $\kappa=(2CK_d)^{-1}$，对满足 \eqref{dergood} 的点组成的带参数图
+\[
+                (b,\ \kappa x,\ V_b(x))
+\]
+应用这一推论。图是半代数的。若固定 $b$ 下两点 $x,y$ 的图像属于同一片，
+用 $\delta_x=x-y$，$\delta V=V_b(x)-V_b(y)$，$\delta R=R_b(x)-R_b(y)$，
+沿上述曲线积分两条微分不等式即得
+\[
+ \|\delta_x\|\le CK_d(\kappa\|\delta_x\|+\|\delta V\|),\qquad
+ \|\delta R\|\le\epsilon K_d(\kappa\|\delta_x\|+\|\delta V\|).
+\]
+因为图含 $\kappa x$，按弧长参数化后可直接对第一组坐标用链式法则。吸收后得
+\begin{equation}\label{secant1}
+ \|\delta_x\|\le 2CK_d\|\delta V\|,\qquad
+ \|\delta R\|\le 2K_d\epsilon\|\delta V\|.
+\end{equation}
+
+还要保证不同轨道能使用同一片，且 $b$ 可在一个范围内变动。
+以 $a(x)$ 表示由固定有序下标选出的尺度向量，令 $J=(1-\delta,1+\delta)^{s+1}$。
+对那些 $a_i(x)>0$ 且每个 $b_i=\xi_i a_i(x)$、$\xi\in J$ 均满足
+\eqref{dergood} 的 $x$，图的片号在 $J$ 上给出一个有限可定义划分。
+存在有限多个闭盒（端点有理，内部非空，且包含于 $J$），使每个这样的 $x$
+至少在其中一个盒上片号恒定。
+
+验证这个一致性事实如下。若无统一正内半径，可作可定义选择 $x(u)$，使各片在
+$\xi$ 空间均不含半径 $u$ 的开球，$u\downarrow0$。对每个固定 $\xi\in J$，
+片号随 $u$ 最终恒定。故 $J$ 被可数多个可定义集覆盖，每个集指定片号和一个整数 $m$，
+要求 $0<u<1/m$ 时均属此片。由 Baire 定理及可定义集空内部则无处稠密，
+其中一集有内点，矛盾。统一内半径与有限网格即给出所需的有限多个盒。
+
+对每个盒 $Q$ 和片号 $\nu$ 令 $A_{Q,\nu}$ 为具有上述性质的 $x$ 的集合，
+即对整个 $Q$ 都用片 $\nu$。这些集合可定义。沿每条待排除的轨道，某个
+$A=A_{Q,\nu}$ 被访问无穷多次。固定整数 $D>s+3$ 和 $M>D+s+4$，
+则在该轨道上
+\begin{equation}\label{thick}
+                 \dist(x_k,A)< k^{-M}\quad(k\text{ 充分大}).
+\end{equation}
+这是对开集 $\{(x,t):t>0,\ \dist(x,A)<t^{M+1}\}$ 应用引理 \ref{lem:observable}，
+因为每次 $x_k\in A$ 时，半径 $k^{-M-3}$ 的球最终都在该开集内。
+
+考虑同一盒和片号的两条轨道，在时刻 $k$ 选择同一个 $b$，使两组
+$(b_i/a_i(x_k))_i$、$(b_i/a_i(y_k))_i$ 都落在 $Q$ 的同心半尺寸盒中。
+则对充分大的共同尾部，有
+\begin{equation}\label{secant}
+             \|\delta R\|\le 4K_d\epsilon\|\delta V\|.
+\end{equation}
+确实，$b_i\ge c_4/k$，故在固定紧集的邻域内 $V_b,R_b$ 的前两阶导数为 $O(k^{s+1})$。
+若 $\|x_k-y_k\|<k^{-D}$，在 $x_k$ 用 \eqref{dergood} 和二阶 Taylor 余项即可。
+否则按 \eqref{thick} 将两点各移动至多 $2k^{-M}$ 进入 $A$。
+有序特征值局部一致 Lipschitz，故比值仍在 $Q$ 内，移动后可用 \eqref{secant1}。
+移回只使两个差量产生 $O(k^{s+1-M})=o(\|\delta_x\|)$ 的误差，
+由 \eqref{secant1} 第一式吸收便得 \eqref{secant}。
+这里的常数可在固定 $c,C,Q$ 及紧集后统一，故尾部只需再作可数划分。
+
+
+
+\paragraph{四、在有限时段内选择公共尺度。}
+把以上可数数据和盒 $Q$ 固定，记其中心为 $\xi^*$。取 $\tau>0$ 足够小，
+使 $\xi^*_i e^{u_i}$ 在 $|u_i|\le\tau$ 时组成的向量落在上述半尺寸盒。
+给定任意 $\mu>0$，再对轨道作一次可数划分，使每一部分在共同尾部 $k\ge K_0$
+满足下述结论。对每个 $N>K_0$，该部分可分为至多 $C_\mu N^\mu$ 个类，
+每类中任意两条轨道均满足
+\begin{equation}\label{code}
+ \big|\log a_i(x_k)-\log a_i(y_k)\big|\le\tau
+ \qquad(K_0\le k\le N,\ 0\le i\le s).
+\end{equation}
+
+事实上，由 \eqref{loglim}，对任意 $\zeta>0$ 可固定有理数 $\bar\beta_i$ 使
+$u_i(k)=\log a_i(k)-\bar\beta_i\log k$ 在共同尾部满足
+$|\Delta u_i(k)|\le \zeta/k$。
+在 $\log k$ 轴上每隔 $h=\tau/(20\zeta)$ 取一次样，取样时刻为
+$\lfloor K_0 e^{jh}\rfloor$，$j=0,1,\ldots$。取 $\zeta$ 小使 $h>1$，并增大 $K_0$。
+在两次取样之间，$u_i$ 的累计变化不超过 $2\zeta h=\tau/10$。
+每个样本只记录 $u_i$ 所属的长度为 $\tau/4$ 的等距区间编号。首个编号只有有限种，
+因为 $c_2/K_0\le a_i(K_0)\le C$（下界已统一）。每一步每个编号至多有三种选择。
+直到 $N$ 的相同记录蕴含 \eqref{code}，总记录数至多为
+$C' N^{(s+1)\log(3)/h}$，故只需先把 $\zeta$ 取得足够小。
+这一划分不要求极限 $\beta_i$ 在各轨道上相等。
+
+在每个非空类中任选一条代表轨道，把
+$b_i(k)=\xi_i^*a_i(x_k^{\rm rep})$ 作为全类公用参数。
+由 \eqref{code}，\eqref{secant} 可同时用于类中任意两条轨道。
+用真实代表轨道还有一个好处，$b_i(k+1)/b_i(k)=1+O(1/k)$。
+对 $i\ge1$ 有 $k b_i(k)\to\infty$。下文只需 $1/k$ 相对于 $b_i(k)$ 小于给定正数，
+这可再通过选择公共尾部实现。
+
+\paragraph{五、差向量的膨胀及体积估计。}
+设 $v_i(k)=V_{b(k),i}(x_k)-V_{b(k),i}(y_k)$，$v=(v_i)_i$。
+由差分恒等式及 \eqref{secant}，
+\[
+ v_i(k+1)=\frac{D_i(b(k))}{D_i(b(k+1))}
+       \left((I-b_i(k)C_i)v_i(k)+b_i(k)e_i(k)\right),
+ \qquad \|e_i(k)\|\le4K_d\epsilon\|v(k)\|.
+\]
+第 0 块的前置因子恰为 1，其他各块为 $1+O(1/k)$。
+因而在公共尾部可把所有前置因子去掉，把误差上界放宽到
+$\|e_i\|\le 10 K_d\epsilon\|v\|$。
+这里把 $i\ge1$ 时 $k b_i(k)$ 的公共下界取得充分大，使用了 \eqref{sizes}。
+
+将第 0 块分为 $E$ 及其正交补 $F$，记 $v_0=v_E+v_F$。
+选 $\lambda>0$ 及 $\omega>0$ 使 $C_0|_E\preceq-\lambda I$，
+$C_0|_F\succeq(-\lambda+\omega)I$，且 $C_i\succeq\omega I$ 对 $i\ge1$ 成立。
+考虑锥
+\[
+ \max\bigl(\|v_F\|,\ \max_{1\le i\le s}\|v_i\|\bigr)\le\|v_E\|,
+\]
+空块忽略。锥内 $\|v\|\le\sqrt{s+2}\|v_E\|$。
+令 $\chi=10 K_d\sqrt{s+2}\epsilon<\min(\lambda,\omega)/4$。则下步
+$E$ 分量的范数至少乘以 $1+(\lambda-\chi)b_0$，
+$F$ 分量的范数至多为 $(1+(\lambda-\omega+\chi)b_0)\|v_E\|$，
+各强收缩块范数至多为 $(1-3\omega b_i/4)\|v_E\|$。
+这里用到 \eqref{sizes} 保证各对角算子的特征值为正。由于 $2\chi<\omega$，
+有 $\lambda-\chi>\lambda-\omega+\chi$，故锥向前不变。
+锥内的 $E$ 分量每步至少乘以 $1+3\lambda b_0/4$。
+由 $b_0(k)\ge c/(2k)$，存在公共 $\nu>0$ 使锥内的初始差满足
+\[
+    \|v_E(N)\|\ge C_0' N^\nu\|v_E(K_0)\|.
+\]
+例如可取 $\nu=3\lambda c/16$，适当增大 $K_0$。
+这个指数与第四步的 $\zeta$ 无关，故可预先选 $\mu<\nu$。
+
+最后，在 $K_0$ 时刻使用与类别及 $N$ 都无关的坐标
+\[
+             \mathcal V(x)=\bigl([Z_i(x)]_i\bigr)_{i=0}^{s}.
+\]
+由 \eqref{dergood} 其微分可逆，因为 $V_b$ 只对各行块作非零缩放。
+用可数多个有界局部坐标邻域覆盖这些点，使逆映射在各片 Lipschitz。
+在每片的坐标像中固定除 $E$ 以外的坐标。任意同类的两点在此切片上初始差都在锥内，
+且 $v_E(K_0)$ 就是未缩放的 $E$ 坐标差。
+由于 $v_E(N)$ 是原参数差的正交投影，它一致有界。于是每个此类切片的直径至多
+$C N^{-\nu}$。由 Fubini 定理，每个类在固定坐标邻域的体积至多为
+$C' N^{-\nu\dim E}$。所有分类可取 Borel 集，所用条件只是连续或可定义函数的
+等式、不等式以及可数次极限、交并，代表轨道只在估计中使用。
+对类求和得到上界 $C'' N^{\mu-\nu\dim E}\to0$。
+因此每个固定尾部的初值集为零测集。取可数并，并用 $DT$ 可逆将零测性拉回到起点，
+即证命题。
+\end{proof}
+
+
+\section{非全局临界点附近的负曲率}
+
+\begin{lemma}\label{lem:negative}
+设 $p$ 是原损失 $f$ 的临界点，$p$ 不是全局极小点，且
+$\nabla^2 f(p)\succeq0$。沿某序列 $x\to p$，记
+$z=x-p$，$r=\|z\|>0$，$G=\|\nabla f(x)\|>0$。如果
+\[
+ G=o(r),\qquad df(x)[z]\ge c rG\quad(c>0),
+\]
+则存在 $c'>0$，使得沿该序列最终有
+$-\lambda_{\min}(\nabla^2 f(x))\ge c'G/r$。
+\end{lemma}
+
+\begin{proof}
+若 $x=\Phi(y)$ 是 $p=\Phi(y_0)$ 附近的光滑局部微分同胚，
+则 $\|y-y_0\|\asymp r$，$\|d(f\circ\Phi)(y)\|\asymp G$，而且
+\[
+ d(f\circ\Phi)(y)[y-y_0]=df(x)[z]+O(Gr^2).
+\]
+对长度为 $O(r)$ 的向量 $v$，二阶链式法则中的附加项
+$df(x)[D^2\Phi(y)[v,v]]$ 也是 $O(Gr^2)$。
+因此只需在新坐标中找到长度为 $O(r)$、二次型至多为 $-c_1 rG$ 的方向，
+其中 $c_1>0$ 与序列下标无关。
+
+\medskip\noindent\textbf{一、分离端到端矩阵的非零奇异值。}
+令 $S=(XX^\top)^{1/2}$。将第一层改为 $W_1 S$，记新各层为 $H_i$，
+$M=H_L\cdots H_1$，$D=YX^\top S^{-1}$。展开平方可知，
+忽略加法常数后损失为 $\|M-D\|_F^2/2$。
+令 $M_*=M(p)$，$q=\rank M_*$，$m=\min_{0\le i\le L}d_i$。
+在两端分别乘以任意近单位矩阵，临界性给出
+\[
+ (M_*-D)M_*^\top=0,\qquad M_*^\top(M_*-D)=0.
+\]
+故可在两端选取正交基，使
+\[
+ M_*=\begin{pmatrix}\Sigma&0\\0&0\end{pmatrix},\qquad
+ D=\begin{pmatrix}\Sigma&0\\0&R\end{pmatrix},
+\]
+其中 $\Sigma$ 为 $q$ 阶正对角矩阵，可进一步取 $R$ 为矩形非负对角矩阵。
+非全局性保证 $R\ne0$。若 $q=0$，直接转到第二步。
+
+在 $M_*$ 附近写
+\[
+ M=\begin{pmatrix} A&B\\ C&CA^{-1}B+P\end{pmatrix}.
+\]
+这里 $A,B,C$ 可作独立坐标，且 $P=V_L\cdots V_1$，
+$V_i$ 的尺寸为 $(d_i-q)\times(d_{i-1}-q)$。
+为验证这一点，令 $E=\binom{I_q}{0}$ 为输入端嵌入，$F=(I_q\ 0)$ 为输出端投影，并令
+\[
+ U_i=H_i\cdots H_1E,\qquad D_i=A^{-1}F H_L\cdots H_{i+1}
+ \quad(0\le i\le L).
+\]
+空乘积取恒等，故 $D_iU_i=I_q$。光滑选取 $\ker D_i$ 的基矩阵 $K_i$
+（例如将固定的基用 $I-U_iD_i$ 投影），两端取
+$K_0=\binom{-A^{-1}B}{I}$，$K_L=\binom0I$。
+令 $T_i=(U_i\ K_i)$，则
+\[
+ H_i=T_i\begin{pmatrix}I_q&0\\0&V_i\end{pmatrix}T_{i-1}^{-1},
+\]
+因为 $H_i U_{i-1}=U_i$，$D_iH_i=D_{i-1}$。
+反过来，任取邻近的 $A,B,C,V_i$ 和内部满足 $D_iU_i=I_q$ 的各对 $(U_i,D_i)$，
+以 $U_0=E$，$U_L=\binom AC$，$D_0=(I_q\ A^{-1}B)$，$D_L=A^{-1}F$
+代入上式，便恢复全部矩阵且乘积如上。内部约束的微分满秩，故这些矩阵对可用局部光滑坐标表示。
+
+在 $p$ 处 $P=0$。固定 $V_i$ 后，关于 $(A-\Sigma,B,C)$ 的二次项为
+\[
+ \tfrac12\big(\|A-\Sigma\|_F^2+\|B\|_F^2+\|C\|_F^2\big)
+ -\langle R,C\Sigma^{-1}B\rangle_F.
+\]
+对每个 $\sigma_i=\Sigma_{ii}$ 和每个 $R$ 的正奇异值 $\rho_j$，
+相应的两变量项为
+$(B_{ij}^2+C_{ji}^2)/2-(\rho_j/\sigma_i)B_{ij} C_{ji}$。
+半正定性给出 $\sigma_i\ge\rho_j$。
+若 $q=m$，截断奇异值分解定理说明 $M_*$ 已在所有秩不超过 $m$ 的矩阵中最优，
+与假设矛盾。故 $q<m$。
+
+仅当 $\rho_j=\sigma_i$ 时才有核方向 $B_{ij}=C_{ji}$。
+同时旋转输入、输出端对应的两个奇异向量，保持 $D$ 不变，并在 $M_*$ 处
+产生上述两项相等、非零的无穷小变化。
+具体地，先在前述坐标中限制 $B_{ij}+C_{ji}=0$（对每个相等对），
+再在两端分别右乘输入旋转的转置、左乘输出旋转，按固定次序给每对一个角度。
+各角度的导数在被删去的坐标上组成可逆对角矩阵，故由逆函数定理这仍是局部坐标。
+损失与角度及内部各对 $(U_i,D_i)$ 无关，在其余坐标中等于
+\[
+ \tfrac12\big(\|A-\Sigma\|_F^2+\|B\|_F^2+\|C\|_F^2\big)
+ +\tfrac12\|P-R+CA^{-1}B\|_F^2 .
+\]
+记受限的前三块变量为 $u=(A-\Sigma,B,C)$。
+对每个邻近的 $V=(V_i)$，$u=0$ 时关于 $u$ 的导数为零，
+且该方向的 Hessian 一致正定，故 $\|u\|=O(G)$。
+因此关于 $V$ 的一、二阶导数与
+$\phi(V)=\|P(V)-R\|_F^2/2$ 的相应导数之差均为 $O(G^2)$。
+
+\medskip\noindent\textbf{二、零乘积处的区间基。}
+若 $q=0$，取 $V_i=H_i$，$R=D$。
+统一记 $v_*=V(p)$，$w=V-v_*$，$P=P(V)$，$Z=R^\top$。
+由上一步及坐标变换公式，
+\begin{equation}\label{eq:alg-radial}
+ P(v_*)=0,\quad d\phi(v_*)=0,\quad
+ \|w\|=O(r),\quad \|d\phi(V)\|=O(G),\quad
+ d\phi(V)[w]\ge c rG/2
+\end{equation}
+最终成立。这里 $u$ 对径向导数的贡献为 $O(G^2)=o(rG)$。
+
+将 $v_*$ 的各层记为 $p_i:E_{i-1}\to E_i$。
+我们要选取一组基，使各层只沿若干区间 $[a,b]\subset\{0,\ldots,L\}$
+传递坐标。每个区间在其所含顶点各有一个基向量，
+在相邻顶点之间此向量被送往下一个，区间结束后被送往零。
+区间允许重复，各副本视为不同的区间。
+因总乘积为零，含顶点 $0$ 的区间形如 $S_a=[0,a]$，$a<L$，
+含顶点 $L$ 的形如 $T_b=[b,L]$，$b>0$，余者称内部区间。
+还要求 $Z:E_L\to E_0$ 在两端的基下为部分置换矩阵。
+
+为此令
+\[
+ F_a=\ker(p_{a+1}\cdots p_1),\quad 0\le a<L,\qquad
+ G_b=\operatorname{im}(p_L\cdots p_{b+1}),\quad 1\le b\le L,
+ \qquad F_{-1}=G_0=0 .
+\]
+在 $\operatorname{im} Z$ 中对两列递增子空间
+$F_a\cap\operatorname{im} Z$ 和 $ZG_b$ 取共同适配的基。
+具体地，在各 $F_a\cap ZG_b$ 中取
+$(F_{a-1}\cap ZG_b)+(F_a\cap ZG_{b-1})$ 的补空间的基。
+由两加数的交为 $F_{a-1}\cap ZG_{b-1}$，对 $a+b$ 归纳可见，
+每个交空间由相应矩形内所取的向量组成一组基。
+将此基按 $F_a$ 逐级扩充为 $E_0$ 的基。把第 $b$ 级的已配向量提升至 $G_b$，
+再用适配 $\ker Z\cap G_b$ 的基补足，得到 $E_L$ 的基，满足所要求的配对。
+
+将输入端第 $a$ 级的基向量依次传到顶点 $a$，在各顶点张成
+$U'_i=\operatorname{im}(p_i\cdots p_1)$。从 $V'_L=E_L$ 逆推，
+在 $p_{i+1}^{-1}V'_{i+1}$ 内取 $U'_i$ 在 $E_i$ 中的补空间 $V'_i$，
+这由 $p_{i+1}U'_i=U'_{i+1}$ 保证。
+输出端第 $b$ 级的向量可提升到 $V'_b$ 后向前传至输出端，
+因为 $U'_b$ 的向量均传至零。
+在每一顶点 $i$，这些向量在 $V'_i$ 中张成通往输出端的映射之核的补空间。
+各核组成一条两端为零的链。余下链可逐次剥去从首顶点出发的区间，
+做法仍是按核选基、向前传递、逆推补空间（此时最末补空间任取），
+每次使链缩短。由此得到所需的区间基。
+
+记 $J=DP(v_*)$。对任一 $S_a$ 到 $T_b$ 的矩阵项，
+$J$ 将第 $b\le i\le a+1$ 层从 $S_a$ 到 $T_b$ 的扰动相加，
+其余项没有贡献。这直接来自乘积求导。
+若 $Z$ 将 $T_b$ 配到 $S_a$，则必有 $b\ge a+2$，
+否则在其中任一层置入单个矩阵单位将使 $\tr(ZJ[\cdot])$ 不为零，
+违反临界性。以上基可以不正交，所有范数、内积和转置仍按原欧氏结构取值。
+区间基仅用来定义线性映射和判断哪些项为零。
+
+\medskip\noindent\textbf{三、缩放和二阶估计。}
+在两端作任意有界的无穷小乘法，由 $\|d\phi(V)\|=O(G)$ 得
+\[
+ PZ=PP^\top+O(G),\qquad ZP=P^\top P+O(G).
+\]
+记 $\Lambda$ 为沿 $\operatorname{im}Z$ 投影到未配对输入向量张成空间的投影。
+对所有未配对的 $S_a$ 在其经过的每个顶点乘 $e^s$，其他坐标不变。
+若顶点变换为 $Q_i$，层变换取 $V_i\mapsto Q_i V_i Q_{i-1}^{-1}$。
+此变换固定 $v_*$，所以在 $V$ 的初速度为 $O(r)$。
+它使 $P$ 变成 $P e^{-s\Lambda}$，且 $\Lambda Z=0$，故 $\tr(ZP)$ 不变。
+求导得到 $|\langle P,P\Lambda\rangle_F|=O(rG)$。
+因 $I-\Lambda$ 的像在 $\operatorname{im}Z$ 中，
+$P(I-\Lambda)=O(\|P\|^2+G)$。利用 $P=O(r)$，吸收 $O(\|P\|^3)$ 后得到
+\begin{equation}\label{eq:alg-small}
+ \|P\|^2=O(rG),\qquad PZ=O(G),\qquad ZP=O(G).
+\end{equation}
+
+按如下规则给区间分组。每个配对的 $S_a,T_b$ 自成一组，
+每个内部区间单独一组，所有未配对的输入及输出区间合为一组。
+给每组独立地等概率赋值 $\pm 1/\sqrt{2}$，
+令 $D'_i$ 为各顶点按所在组取值的对角算子。写
+\[
+ (\mathcal A V)_i=D'_i V_i-V_i D'_{i-1}.
+\]
+则 $\mathcal A v_*=0$，$D'_0Z=ZD'_L$。
+在 $e^{s\mathcal A} V$ 上，乘积为 $e^{sD'_L}P e^{-sD'_0}$，$\tr(ZP)$ 不变。
+记未配对组的值为 $d$，无此组时取零。
+因 $D'_L-dI$ 在 $\ker Z$ 上为零、$D'_0-dI$ 的像在 $\operatorname{im}Z$ 中，
+由 \eqref{eq:alg-small} 得
+$(D'_L-dI)P=O(G)$ 和 $P(D'_0-dI)=O(G)$。
+在两端同时减去 $dI$ 不改变乘积变换，
+故变换后乘积在 $s=0$ 的一、二阶导数都为 $O(G)$。
+对损失求二阶导数可得
+\begin{equation}\label{eq:alg-scale}
+ d^2\phi(V)[\mathcal A w,\mathcal A w]
+ =-d\phi(V)[\mathcal A^2 w]+O(G^2+\|P\|G).
+\end{equation}
+不同组之间的赋值之差的平方均值为 $1$，所以
+$\mathbb E\mathcal A^2=I-\Pi$，其中 $\Pi$ 仅保留同组区间之间的矩阵项。
+
+\medskip\noindent\textbf{四、同组项的估计。}
+由第二步对 $J$ 的描述，$J[\Pi w]$ 恰为 $J[w]$ 的未配对输入到未配对输出部分，
+故为 $O(\|P\|+r^2)$。对每对有贡献的未配对 $S_a,T_b$，
+从相应的一条边上减去该矩阵项的和，便得
+\[
+ \Pi w=\delta+O(\|P\|+r^2),\qquad J[\delta]=0,\qquad \|\delta\|=O(r).
+\]
+我们断言存在顶点矩阵 $K'_i=O(r)$，使
+\[
+ \delta_i=K'_i p_i-p_i K'_{i-1},\qquad K'_0 Z=ZK'_L=0 .
+\]
+逐对区间即可验证。在两区间同时存在的顶点记相应未知矩阵项为 $k_i$，
+其余位置视为零，则允许的边上需解 $k_i-k_{i-1}=\delta_i$ 的对应标量方程。
+单个区间到自身可从固定的端点取零后递推（内部区间任取一端）。
+配对的不同区间之间没有允许的边。未配对区间间分四种情形。
+$S_a$ 到 $S_c$ 的边为 $1,\ldots,\min(a+1,c)$，可逆推并允许 $k_0$ 自由。
+$T_b$ 到 $T_d$ 同理可正推并允许 $k_L$ 自由。
+$T_b$ 到 $S_a$ 的边为 $b+1,\ldots,a$，可从 $k_b=0$ 正推。
+$S_a$ 到 $T_b$ 的边为 $b,\ldots,a+1$，两端取零的相容条件
+恰为各项之和为零，这由 $J[\delta]=0$ 保证。空边集无须处理。
+上述有限次求和给出所需的范数界，且两端仅有未配对区间间的项可非零。
+
+将断言中的 $p_i$ 换为 $V_i$ 引入 $O(r^2)$ 的向量误差，
+而所得向量在乘积上的作用为 $K'_L P-PK'_0$，与 $R$ 的内积为零。因而
+\[
+ |d\phi(V)[\Pi w]|
+ \le O\big(r\|P\|^2+G(\|P\|+r^2)\big)=o(rG)
+\]
+由 \eqref{eq:alg-small} 和 $G=o(r)$ 成立。
+对 \eqref{eq:alg-scale} 取平均，结合 \eqref{eq:alg-radial}，
+得到
+\[
+ \mathbb E\, d^2\phi(V)[\mathcal A w,\mathcal A w]
+ =-d\phi(V)[w]+o(rG)\le -c rG/3 .
+\]
+至少有一种赋值实现此上界，且 $\|\mathcal A w\|=O(r)$。
+第一步中关于 $V$ 的 Hessian 误差在该向量上至多为 $O(G^2r^2)$。
+固定其余坐标并回到原参数，开头的二阶链式法则和瑞利商即给出结论。
+\end{proof}
+
+
+\section{排除其余情形并完成证明}
+
+\paragraph{非全局的半正定临界点不是局部极小点。}
+引理 \ref{lem:negative} 的第一步已将问题化为各维数均为正的零乘积问题。
+这里给出一个短证，便于下文处理指数收敛。
+若 $P=V_l\cdots V_1=0$ 为 $\frac12\|P-R\|_F^2$ 的局部极小点（指层参数），
+则 $R=0$。对 $l$ 归纳。$l=1$ 显然。
+固定 $V_1$ 后，若其秩为 $a>0$，写紧奇异值分解 $V_1=U\Sigma Q^\top$。
+把 $V_2U\Sigma$ 当作任意可变的第一层是合法的，因为这个线性映射满射。
+对其余 $l-1$ 层应用归纳假设，目标为 $RQ$（正交补部分是常数），得
+$RV_1^\top=0$。$a=0$ 时此等式自动成立。
+设 $D=V_l\cdots V_2$。若 $\ker D$ 含非零向量 $v$，则用
+$V_1+\epsilon v u^\top$ 替换第一层仍有零乘积，充分近的等值点仍是局部极小点。
+所以 $Ru=0$ 对所有 $u$ 成立。若 $D$ 单射，则 $V_1=0$，
+任意小幅改变后续各层也保持局部极小性，故 $D^\top R=0$ 对邻域内所有后续层成立。
+它是多项式恒等式，因而对所有后续层成立，取任意秩一的 $D$ 便知 $R=0$。
+归纳完成。引理中剩余目标非零，所以原问题中的该点不能是局部极小点。
+
+\paragraph{指数收敛到这种点的初值集为零测集。}
+在任意非全局的半正定临界点附近，临界点集可按 Hessian 的秩作光滑半代数分层。
+对每个这样的层 $S$ 及 $p\in S$，令 $K_p=\ker\nabla^2 f(p)$，则
+\begin{equation}\label{dimst}
+                 T_p S\subset K_p,\qquad \dim S<\dim K_p .
+\end{equation}
+第一式来自对梯度恒等于零求导。若维数相等，$S$ 在 $p$ 处的法向 Hessian 正定。
+局部沿 $S$ 损失恒定，对横截方向应用 Taylor 公式即得局部极小性，矛盾。
+这里可直接对 $\{\nabla f=0,\ \nabla^2 f\succeq0,\ f>\min f\}$ 分层，
+因其为半代数集。$K_p$ 沿每层连续变化。
+
+固定 $0<\rho<1$，只考虑满足 $\|x_j-p\|\le\delta\rho^j$ 对所有 $j\ge0$ 成立的轨道，
+其中 $\delta>0$ 可任意预先取小，因为可去掉有限首项。
+对同一小片中分别趋于 $p,q$ 的两条轨道，令 $b=p-q$，
+$e_j=(x_j-p)-(y_j-q)$。因 $T(p)=p,T(q)=q$，在紧邻域上由积分中值公式
+\[
+ e_{j+1}=DT(p)e_j+\xi_j,\qquad
+ \|\xi_j\|\le C\delta\rho^j(\|e_j\|+\|b\|).
+\]
+这里先比较基点同为 $p$ 的两个增量，再把第二个增量的基点从 $p$ 移到 $q$。
+由于 $\|DT(p)\|\le1$，求和吸收即得
+$\sup_j\|e_j\|\le 2(\|e_0\|+\|b\|)$，只要 $C\delta/(1-\rho)$ 足够小。
+又 $DT(p)$ 在 $K_p$ 上为恒等且对称，$e_j\to0$，故
+\[
+ \|\operatorname{proj}_{K_p}e_0\|\le
+ \frac{C'\delta}{1-\rho}(\|e_0\|+\|b\|).
+\]
+取小片以 $p_0$ 为中心，使 $b$ 到 $T_{p_0}S$ 的距离至多为 $\epsilon\|b\|$，
+且 $K_p$ 与 $K_{p_0}$ 的正交投影差至多为 $\epsilon$。
+这可由局部光滑图表示保证。把 $\delta$ 也取得足够小，则
+$e_0$ 到 $K_{p_0}^\perp$ 的距离至多为 $2\epsilon(\|e_0\|+\|b\|)$。
+两个近似子空间正交，所以
+$\|e_0\|+\|b\|\le 3\|e_0+b\|$（取 $\epsilon<1/100$）。
+于是 $x_0-y_0=e_0+b$ 到真子空间 $K_{p_0}^\perp+T_{p_0}S$
+的距离小于其范数的一半，零弦除外。
+正交投影到该真子空间有 Lipschitz 逆，故这片初值集零测。
+使用可数小片、可数个有理 $\rho$、可数个起始时刻和有限步原像，得到所述结论。
+
+\paragraph{其余收敛轨道的径向速度。}
+若 $\nabla^2 f(p)$ 有负特征值，连续性直接给出 \eqref{negk}。
+现在假设其半正定，且轨道不以指数速度趋于 $p$。写 $z_k=x_k-p$，
+$r_k=\|z_k\|$，并按 $K_p\oplus K_p^\perp$ 分解为 $z_k=u_k+w_k$。
+则
+\[
+ u_{k+1}=u_k+O(r_k^2),\qquad
+ w_{k+1}=A w_k+O(r_k^2),\qquad \|A\|<1 .
+\]
+在足够小的邻域内，$\|w\|\le\|u\|$ 的锥向前不变。
+如果在尾部一直不进入这个锥，则 $r_k\le\sqrt2\|w_k\|$，从第二式得到指数收敛。
+所以最终在锥内，第一式给出
+$\|u_{k+1}\|\ge\|u_k\|(1-C\|u_k\|)$。
+对倒数求差即知 $r_k\ge c/k$。结合 \eqref{rate}，
+\[
+                       c/k\le r_k\le C k^{-\alpha}.
+\]
+引理 \ref{lem:observable} 因此可用于
+$(r_{k+1}/r_k-1)/t_k$、$z_k/r_k$ 及 $\Delta(z_k/r_k)/t_k$。
+这些量只用到 $x_k,T(x_k),p,t_k$，分母在多项式半径邻域内有多项式下界。
+和 \eqref{loglim} 的证明一样，$k\Delta\log r_k$ 有有限极限 $-\gamma$。
+求和并除以 $\log k$，得到 $\alpha\le\gamma\le1$。
+而 $k\Delta(z_k/r_k)$ 的每个分量都有扩展极限，由调和级数发散和 $z_k/r_k$ 有界，
+此极限只能为零。因此
+\begin{equation}\label{speed}
+ \eta\nabla f(x_k)=z_k-z_{k+1}=\frac{\gamma}{k}z_k+o(r_k/k).
+\end{equation}
+
+\paragraph{结论。}
+若这个半正定临界点 $p$ 不是全局极小点，
+\eqref{speed} 保证引理 \ref{lem:negative} 的两个假设成立，且
+\[
+ -\lambda_{\min}\bigl(\eta\nabla^2 f(x_k)\bigr)
+ \ge c'\eta\|\nabla f(x_k)\|/r_k\ge c''/k .
+\]
+命题 \ref{prop:escape} 同时排除了这种情形与具有负特征值的极限。
+指数收敛至非全局半正定临界点的情形已单独排除。
+第 1 节保证每条轨道在参数空间中收敛，故除去零测集后，其极限必为全局极小点。
+换回题目的记号，即
+\[
+ \boxed{\quad \exists\,\theta^*\in\argmin_{\theta\in\Theta}\mathcal L(\theta),
+ \qquad \lim_{k\to\infty}\|\theta_k-\theta^*\|_2=0 .\quad}
+\]
+步长上界在第 1 节内已一次选定，后面的论证对每个这样的固定步长分别进行。
+这证明了定理 \ref{main}。\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{nrt} G. M. Nguegnang, H. Rauhut, U. Terstiege.
+Convergence of gradient descent for learning linear neural networks.
+Advances in Continuous and Discrete Models (2024).
+\href{https://doi.org/10.1186/s13662-023-03797-x}{doi:10.1186/s13662-023-03797-x}，定理 2.6 及其后的猜想。
+\bibitem{ding} Y. Ding. Non-oscillation of real analytic gradient trajectories.
+\href{https://arxiv.org/abs/2612.21513v1}{arXiv:2612.21513v1}，2026 年 12 月 14 日。
+本文第 2 节使用该版本第 3--10 节，尤其是命题 3.1、7.1、8.2、9.1 和 10.1 的证明。
+\bibitem{val} G. Valette.
+\href{https://guillaume-valette.u.matinf.uj.edu.pl/images/articles/subanalytic.pdf}{On subanalytic geometry}，
+第 79 页推论 3.1.19（带参数且长度常数仅依赖维数的版本）。
+\end{thebibliography}
+\end{document}
