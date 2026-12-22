@@ -1,0 +1,485 @@
+Interval verification for the threshold 17107/100000
+=================================================
+
+Verifier SHA-256
+82ed980cc9484bb062a4dcc654dc88e9cc37bf1b3cb49d45719c1587f4aad65b
+
+To reproduce each log, compile the accompanying source with
+g++ -O3 -std=c++17 JointBound.cpp -o cert
+and execute ./cert i 2>&1 for the indicated integer i.
+Running ./cert without an argument processes all 30 intervals.
+
+These are the successful runs for each index. The verifier combines
+the search choices used for those indices. During development the
+candidate lists and partitions were refined for selected indices.
+The exact check is repeated for every chosen candidate and box.
+The final source was also run on indices 0 to 5 and 23 to 29.
+Those 13 logs matched byte for byte.
+
+Every run repeats the same 123-node small-slope check.
+The full-run total counts this check once. Center coordinates in
+the progress messages are approximate diagnostics only.
+The two printed coordinates are b and a, in that order.
+
+Full-run total including internal nodes
+1634441
+
+---- interval 0 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 0.546875, 1.14189
+10000 nodes, center 0.46875, 2.52441
+15000 nodes, center 0.45625, 3.8498
+0 passed, 19363 boxes
+Single interval finished. Total boxes: 19486
+
+---- interval 1 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 0.675, 2.77578
+1 passed, 5003 boxes
+Single interval finished. Total boxes: 5126
+
+---- interval 2 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 0.727344, 0.97168
+10000 nodes, center 0.70625, 1.7627
+2 passed, 10217 boxes
+Single interval finished. Total boxes: 10340
+
+---- interval 3 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 0.799219, 0.93457
+10000 nodes, center 0.786719, 1.02344
+15000 nodes, center 0.791406, 1.16189
+3 passed, 16867 boxes
+Single interval finished. Total boxes: 16990
+
+---- interval 4 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 0.816406, 0.955566
+10000 nodes, center 0.820703, 0.988525
+15000 nodes, center 0.817969, 1.03203
+4 passed, 19509 boxes
+Single interval finished. Total boxes: 19632
+
+---- interval 5 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 0.836719, 0.922363
+10000 nodes, center 0.834375, 0.988281
+15000 nodes, center 0.828125, 1.07187
+20000 nodes, center 0.847266, 1.10214
+5 passed, 22141 boxes
+Single interval finished. Total boxes: 22264
+
+---- interval 6 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 0.895312, 0.797852
+10000 nodes, center 0.890234, 0.835205
+15000 nodes, center 0.873047, 0.86792
+20000 nodes, center 0.886523, 0.859619
+25000 nodes, center 0.869531, 0.878418
+30000 nodes, center 0.876758, 0.877197
+35000 nodes, center 0.886719, 0.897949
+40000 nodes, center 0.864258, 0.913818
+45000 nodes, center 0.870508, 0.935303
+50000 nodes, center 0.886914, 0.923584
+55000 nodes, center 0.864258, 0.945068
+60000 nodes, center 0.882227, 0.941162
+65000 nodes, center 0.880859, 0.967285
+70000 nodes, center 0.864453, 0.984863
+75000 nodes, center 0.876563, 0.990234
+80000 nodes, center 0.855859, 1.02773
+85000 nodes, center 0.884766, 1.04883
+90000 nodes, center 0.862305, 1.07773
+95000 nodes, center 0.863477, 1.08164
+100000 nodes, center 0.877344, 1.06797
+105000 nodes, center 0.880664, 1.09395
+110000 nodes, center 0.861719, 1.10333
+115000 nodes, center 0.889453, 1.10809
+6 passed, 119027 boxes
+Single interval finished. Total boxes: 119150
+
+---- interval 7 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 0.902734, 0.800293
+10000 nodes, center 0.909766, 0.817139
+15000 nodes, center 0.908789, 0.841064
+20000 nodes, center 0.943359, 0.824707
+25000 nodes, center 0.903516, 0.852295
+30000 nodes, center 0.913477, 0.860107
+35000 nodes, center 0.949219, 0.849121
+40000 nodes, center 0.946484, 0.872314
+45000 nodes, center 0.911914, 0.892334
+50000 nodes, center 0.931836, 0.88501
+55000 nodes, center 0.941992, 0.897217
+60000 nodes, center 0.912695, 0.921631
+65000 nodes, center 0.929102, 0.909912
+70000 nodes, center 0.926758, 0.932373
+75000 nodes, center 0.911719, 0.952637
+80000 nodes, center 0.921484, 0.960449
+85000 nodes, center 0.945312, 0.950195
+90000 nodes, center 0.909961, 0.968994
+95000 nodes, center 0.907227, 0.99292
+100000 nodes, center 0.941211, 0.974365
+105000 nodes, center 0.939844, 0.996582
+110000 nodes, center 0.912695, 1.00527
+115000 nodes, center 0.906836, 1.02773
+120000 nodes, center 0.922852, 1.03711
+125000 nodes, center 0.930469, 1.02031
+130000 nodes, center 0.945703, 1.02305
+135000 nodes, center 0.939648, 1.03262
+140000 nodes, center 0.908984, 1.06211
+145000 nodes, center 0.913281, 1.07344
+150000 nodes, center 0.906836, 1.09395
+155000 nodes, center 0.928711, 1.0541
+160000 nodes, center 0.948047, 1.05234
+165000 nodes, center 0.932227, 1.09102
+170000 nodes, center 0.919141, 1.10357
+175000 nodes, center 0.926562, 1.15808
+7 passed, 176639 boxes
+Single interval finished. Total boxes: 176762
+
+---- interval 8 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 0.995313, 0.770508
+10000 nodes, center 0.966016, 0.819824
+15000 nodes, center 0.959375, 0.865234
+20000 nodes, center 0.952148, 0.890869
+25000 nodes, center 0.955859, 0.917725
+30000 nodes, center 0.989453, 0.937012
+35000 nodes, center 0.998828, 0.950684
+40000 nodes, center 0.998828, 0.979004
+45000 nodes, center 0.963672, 1.0457
+50000 nodes, center 0.951953, 1.06367
+55000 nodes, center 0.995313, 1.06094
+60000 nodes, center 0.992188, 1.10571
+8 passed, 63315 boxes
+Single interval finished. Total boxes: 63438
+
+---- interval 9 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 1.02695, 0.779785
+10000 nodes, center 1.00352, 0.822754
+15000 nodes, center 1.01133, 0.862793
+20000 nodes, center 1.02578, 0.879395
+25000 nodes, center 1.04648, 0.919434
+30000 nodes, center 1.03867, 0.968262
+35000 nodes, center 1.00352, 1.01992
+40000 nodes, center 1.04844, 1.01719
+45000 nodes, center 1.01641, 1.07969
+50000 nodes, center 1.02734, 1.10095
+9 passed, 52987 boxes
+Single interval finished. Total boxes: 53110
+
+---- interval 10 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 1.0668, 0.777832
+10000 nodes, center 1.09219, 0.795898
+15000 nodes, center 1.09922, 0.834473
+20000 nodes, center 1.06836, 0.882324
+25000 nodes, center 1.06328, 0.92334
+30000 nodes, center 1.08398, 0.946777
+35000 nodes, center 1.07734, 0.995117
+40000 nodes, center 1.09805, 1.01641
+45000 nodes, center 1.06094, 1.11619
+10 passed, 47851 boxes
+Single interval finished. Total boxes: 47974
+
+---- interval 11 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 1.14648, 0.744629
+10000 nodes, center 1.14453, 0.750488
+15000 nodes, center 1.12148, 0.802246
+20000 nodes, center 1.13047, 0.813477
+25000 nodes, center 1.14961, 0.847168
+30000 nodes, center 1.13867, 0.89502
+35000 nodes, center 1.10859, 0.950684
+40000 nodes, center 1.10117, 0.991943
+45000 nodes, center 1.10547, 1.03594
+50000 nodes, center 1.13281, 1.05313
+11 passed, 54189 boxes
+Single interval finished. Total boxes: 54312
+
+---- interval 12 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 1.17383, 0.741943
+10000 nodes, center 1.15059, 0.767334
+15000 nodes, center 1.16953, 0.79834
+20000 nodes, center 1.16602, 0.828613
+25000 nodes, center 1.19768, 0.831573
+30000 nodes, center 1.15547, 0.868652
+35000 nodes, center 1.1582, 0.879395
+40000 nodes, center 1.15117, 0.927246
+45000 nodes, center 1.16367, 0.961426
+50000 nodes, center 1.1957, 0.970215
+55000 nodes, center 1.18711, 1.01758
+60000 nodes, center 1.19297, 1.12
+12 passed, 62159 boxes
+Single interval finished. Total boxes: 62282
+
+---- interval 13 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 1.23438, 0.736328
+10000 nodes, center 1.24219, 0.770508
+15000 nodes, center 1.22148, 0.798096
+20000 nodes, center 1.23359, 0.805664
+25000 nodes, center 1.22383, 0.814209
+30000 nodes, center 1.22168, 0.837646
+35000 nodes, center 1.23242, 0.830811
+40000 nodes, center 1.20234, 0.858887
+45000 nodes, center 1.20996, 0.873779
+50000 nodes, center 1.24863, 0.856201
+55000 nodes, center 1.21016, 0.883789
+60000 nodes, center 1.22578, 0.894043
+65000 nodes, center 1.22773, 0.922363
+70000 nodes, center 1.23867, 0.959473
+75000 nodes, center 1.20195, 1.01992
+80000 nodes, center 1.24297, 1.08281
+13 passed, 83689 boxes
+Single interval finished. Total boxes: 83812
+
+---- interval 14 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 1.28984, 0.735352
+10000 nodes, center 1.27012, 0.779541
+15000 nodes, center 1.2541, 0.794556
+20000 nodes, center 1.27178, 0.792847
+25000 nodes, center 1.25117, 0.808105
+30000 nodes, center 1.26348, 0.802979
+35000 nodes, center 1.27148, 0.807373
+40000 nodes, center 1.27686, 0.806091
+45000 nodes, center 1.29727, 0.806396
+50000 nodes, center 1.2624, 0.819153
+55000 nodes, center 1.26045, 0.827942
+60000 nodes, center 1.2748, 0.826538
+65000 nodes, center 1.2501, 0.837769
+70000 nodes, center 1.26855, 0.828979
+75000 nodes, center 1.27939, 0.815796
+80000 nodes, center 1.28721, 0.819031
+85000 nodes, center 1.28164, 0.825684
+90000 nodes, center 1.28896, 0.824036
+95000 nodes, center 1.29414, 0.822998
+100000 nodes, center 1.2834, 0.831299
+105000 nodes, center 1.28213, 0.83728
+110000 nodes, center 1.29282, 0.831482
+115000 nodes, center 1.29756, 0.830688
+120000 nodes, center 1.28916, 0.838562
+125000 nodes, center 1.29922, 0.836914
+130000 nodes, center 1.25459, 0.845093
+135000 nodes, center 1.25215, 0.859009
+140000 nodes, center 1.2748, 0.845459
+145000 nodes, center 1.26113, 0.859619
+150000 nodes, center 1.26504, 0.86731
+155000 nodes, center 1.27578, 0.852539
+160000 nodes, center 1.29316, 0.846069
+165000 nodes, center 1.28926, 0.852173
+170000 nodes, center 1.28213, 0.860718
+175000 nodes, center 1.29121, 0.866455
+180000 nodes, center 1.25488, 0.879272
+185000 nodes, center 1.26777, 0.888062
+190000 nodes, center 1.26309, 0.899658
+195000 nodes, center 1.29922, 0.887695
+200000 nodes, center 1.2502, 0.912476
+205000 nodes, center 1.2502, 0.926392
+210000 nodes, center 1.27793, 0.914795
+215000 nodes, center 1.29258, 0.92334
+220000 nodes, center 1.26797, 0.942871
+225000 nodes, center 1.28477, 0.95166
+230000 nodes, center 1.27305, 0.977295
+235000 nodes, center 1.25703, 1.02031
+240000 nodes, center 1.25313, 1.05625
+245000 nodes, center 1.26406, 1.15142
+14 passed, 249713 boxes
+Single interval finished. Total boxes: 249836
+
+---- interval 15 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 1.31328, 0.805176
+10000 nodes, center 1.30615, 0.835571
+15000 nodes, center 1.30615, 0.841431
+20000 nodes, center 1.30107, 0.845276
+25000 nodes, center 1.30786, 0.846375
+30000 nodes, center 1.3042, 0.858032
+35000 nodes, center 1.32012, 0.844482
+40000 nodes, center 1.32441, 0.857544
+45000 nodes, center 1.30498, 0.86853
+50000 nodes, center 1.32119, 0.859497
+55000 nodes, center 1.31934, 0.873657
+60000 nodes, center 1.31895, 0.876831
+65000 nodes, center 1.31582, 0.898682
+70000 nodes, center 1.30137, 0.922119
+75000 nodes, center 1.31719, 0.955078
+80000 nodes, center 1.30586, 1.03516
+85000 nodes, center 1.30234, 1.12428
+15 passed, 87473 boxes
+Single interval finished. Total boxes: 87596
+
+---- interval 16 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 1.32695, 0.834473
+10000 nodes, center 1.34746, 0.8479
+15000 nodes, center 1.3459, 0.866943
+20000 nodes, center 1.34785, 0.883545
+25000 nodes, center 1.33184, 0.907471
+30000 nodes, center 1.34922, 0.94043
+35000 nodes, center 1.34141, 1.01719
+40000 nodes, center 1.33008, 1.08633
+16 passed, 44249 boxes
+Single interval finished. Total boxes: 44372
+
+---- interval 17 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 1.37578, 0.809082
+10000 nodes, center 1.36211, 0.850098
+15000 nodes, center 1.3832, 0.845215
+20000 nodes, center 1.36602, 0.882568
+25000 nodes, center 1.36387, 0.906006
+30000 nodes, center 1.38984, 0.891113
+35000 nodes, center 1.38516, 0.924316
+40000 nodes, center 1.35547, 0.97168
+45000 nodes, center 1.36133, 1.01523
+50000 nodes, center 1.37969, 1.02969
+55000 nodes, center 1.37109, 1.07891
+60000 nodes, center 1.35469, 1.10952
+17 passed, 64465 boxes
+Single interval finished. Total boxes: 64588
+
+---- interval 18 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 1.40117, 0.836426
+10000 nodes, center 1.43789, 0.853027
+15000 nodes, center 1.44648, 0.89209
+20000 nodes, center 1.41328, 0.940918
+25000 nodes, center 1.43359, 0.981445
+30000 nodes, center 1.4082, 1.06953
+35000 nodes, center 1.40469, 1.15237
+18 passed, 37097 boxes
+Single interval finished. Total boxes: 37220
+
+---- interval 19 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 1.47109, 0.84668
+10000 nodes, center 1.48359, 0.895996
+15000 nodes, center 1.48906, 0.96582
+20000 nodes, center 1.45039, 1.07773
+19 passed, 23977 boxes
+Single interval finished. Total boxes: 24100
+
+---- interval 20 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 1.50977, 0.837402
+10000 nodes, center 1.50391, 0.879395
+15000 nodes, center 1.50898, 0.91748
+20000 nodes, center 1.50781, 0.995117
+25000 nodes, center 1.50547, 1.13333
+20 passed, 28547 boxes
+Single interval finished. Total boxes: 28670
+
+---- interval 21 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 1.56641, 0.692871
+10000 nodes, center 1.57832, 0.698486
+15000 nodes, center 1.58223, 0.703857
+20000 nodes, center 1.56855, 0.724365
+25000 nodes, center 1.56094, 0.754883
+30000 nodes, center 1.59824, 0.767212
+35000 nodes, center 1.5668, 0.792236
+40000 nodes, center 1.58398, 0.792725
+45000 nodes, center 1.59873, 0.791382
+50000 nodes, center 1.59473, 0.797119
+55000 nodes, center 1.55586, 0.823486
+60000 nodes, center 1.56484, 0.835449
+65000 nodes, center 1.5998, 0.812866
+70000 nodes, center 1.58398, 0.843262
+75000 nodes, center 1.55977, 0.849121
+80000 nodes, center 1.55723, 0.872314
+85000 nodes, center 1.59883, 0.843994
+90000 nodes, center 1.59551, 0.863525
+95000 nodes, center 1.5709, 0.878662
+100000 nodes, center 1.57031, 0.899414
+105000 nodes, center 1.57734, 0.89209
+110000 nodes, center 1.59609, 0.897461
+115000 nodes, center 1.56172, 0.922852
+120000 nodes, center 1.59658, 0.911255
+125000 nodes, center 1.5957, 0.925049
+130000 nodes, center 1.5834, 0.94751
+135000 nodes, center 1.59043, 0.959229
+140000 nodes, center 1.56895, 0.991943
+145000 nodes, center 1.59277, 0.983643
+150000 nodes, center 1.59893, 0.991577
+155000 nodes, center 1.57617, 1.02383
+160000 nodes, center 1.59141, 1.04453
+165000 nodes, center 1.59922, 1.17332
+21 passed, 168861 boxes
+Single interval finished. Total boxes: 168984
+
+---- interval 22 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 1.60312, 0.779297
+10000 nodes, center 1.63672, 0.750977
+15000 nodes, center 1.60552, 0.786072
+20000 nodes, center 1.61133, 0.790527
+25000 nodes, center 1.62451, 0.78772
+30000 nodes, center 1.60576, 0.798462
+35000 nodes, center 1.61816, 0.797485
+40000 nodes, center 1.62793, 0.791138
+45000 nodes, center 1.64941, 0.792236
+50000 nodes, center 1.63799, 0.79895
+55000 nodes, center 1.64111, 0.811157
+60000 nodes, center 1.61836, 0.826904
+65000 nodes, center 1.64355, 0.813354
+70000 nodes, center 1.61211, 0.845947
+75000 nodes, center 1.60859, 0.891602
+80000 nodes, center 1.60312, 1.03438
+85000 nodes, center 1.64961, 1.11476
+90000 nodes, center 1.63672, 1.1657
+95000 nodes, center 1.625, 2.82148
+22 passed, 94931 boxes
+Single interval finished. Total boxes: 95054
+
+---- interval 23 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 1.65156, 0.768555
+10000 nodes, center 1.71562, 0.810547
+15000 nodes, center 1.70078, 0.829102
+20000 nodes, center 1.71406, 0.916016
+25000 nodes, center 1.66328, 1.04531
+30000 nodes, center 1.69219, 1.17046
+23 passed, 32291 boxes
+Single interval finished. Total boxes: 32414
+
+---- interval 24 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 1.77402, 0.719727
+10000 nodes, center 1.75381, 0.773193
+15000 nodes, center 1.76523, 0.813477
+20000 nodes, center 1.75996, 0.887695
+25000 nodes, center 1.81797, 0.974609
+30000 nodes, center 1.80859, 1.19521
+24 passed, 31891 boxes
+Single interval finished. Total boxes: 32014
+
+---- interval 25 ----
+Small slopes passed, 123 boxes
+5000 nodes, center 2.0125, 1.52656
+25 passed, 5771 boxes
+Single interval finished. Total boxes: 5894
+
+---- interval 26 ----
+Small slopes passed, 123 boxes
+26 passed, 2379 boxes
+Single interval finished. Total boxes: 2502
+
+---- interval 27 ----
+Small slopes passed, 123 boxes
+27 passed, 2723 boxes
+Single interval finished. Total boxes: 2846
+
+---- interval 28 ----
+Small slopes passed, 123 boxes
+28 passed, 3201 boxes
+Single interval finished. Total boxes: 3324
+
+---- interval 29 ----
+Small slopes passed, 123 boxes
+29 passed, 3793 boxes
+Single interval finished. Total boxes: 3916

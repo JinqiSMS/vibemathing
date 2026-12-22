@@ -1,0 +1,2195 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{123B53}
+\definecolor{sea}{HTML}{00695F}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}GAME THEORY\quad / \quad Bimatrix games}
+\fancyhead[R]{\small\sffamily\color{sea}Approximation by linear programming}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Deterministic approximation \quad$\cdot$\quad Rational payoffs}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\newcommand{\sect}[1]{\section{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries\color{sea}#1}\enspace}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\half}{\tfrac12}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\noindent{\sffamily\bfseries\LARGE\color{ink}A 0.17107 approximation\\[3pt]for bimatrix Nash equilibria\par}
+\medskip
+\noindent{\sffamily\large\color{sea}Joint payoff inequalities and an interval certificate}
+\bigskip
+
+\noindent\textbf{Theorem.}
+For explicitly given rational matrices $R,C\in[0,1]^{m\times n}$ there is a deterministic algorithm returning rational probability vectors $x,y$ with
+\[
+\boxed{\ \Reg(x,y)=\max\{\max_i(Ry)_i-x^\top Ry,\ 
+       \max_j(C^\top x)_j-x^\top Cy\}\ \le E=\tfrac{17107}{100000}\ } .
+\]
+The bit complexity and output length are polynomial in the input bit length. Compactness gives a uniform stage bound without a numerical estimate. Section~\ref{verify} specifies the finite integer calculation used in the proof. Its implementation is \texttt{JointBound.cpp}.
+
+\lead{Idea.}
+For each trial column strategy we ask whether a linear program can complete it to a solution. Failure gives a new column strategy satisfying a payoff inequality for every row. Two queries average past responses using different distributions. A third query looks one step back and feeds part of its response into the history. Under failure, the best row for one distribution constrains the best payoff for the other. We derive incompatible bounds on this second payoff using the third response and a second row from LP duality. We retain both slacks in the second row inequality and use another integral for the auxiliary row. The size of the deficit guides the choice of weights. Section~\ref{master} gives the separate parameter for feedback. The interval check is independent of the input game.
+Sections 1--3 and the weight formula in Section~\ref{feedback} specify
+the algorithm. Sections 4--10 rule out persistent failure.
+
+\sect{The initial tests and the response inequality}
+All terminating tests use $E$ exactly. For the estimates write
+\[
+ e=0.17107,\qquad w=1-e,\qquad k=1-2e .
+\]
+Compute $p_R=\min_y\max_i(Ry)_i$ and $p_C=\min_x\max_j(C^\top x)_j$ over simplices. If both are at most $E$, return the pair of minimizers. Both actual payoffs are nonnegative, so each regret is at most $E$. Otherwise interchange the players if necessary, replacing $(R,C)$ by $(C^\top,R^\top)$, so $p=p_R>E$. By minimax a row strategy $x_*$ satisfies $x_*^\top R\ge p\one^\top$. Undo any interchange on output.
+
+For each pure row $i$ test by linear programming whether there exists $y$ with $\Reg(\mathbf e_i,y)\le E$, and return a feasible pair if found. For any subsequent query $y$, set $h(y)=\max_i(Ry)_i$ and test for an $x$ satisfying
+\begin{equation}
+ x^\top Ry\ge h(y)-E,\qquad
+ (C^\top x)_j-x^\top Cy\le E\quad\text{for every }j. \label{lp}
+\end{equation}
+Again return immediately on feasibility. Otherwise a rational number $a\in[0,5]$ and a rational column strategy $z$ can be found with
+\begin{equation}
+ Cz\ \ge\ Cy+E(1+a)\one+a(Ry-h(y)\one). \label{resp}
+\end{equation}
+Indeed, in the zero-sum game of the row constraint violation and the $n$ column constraint violations, the minimum over $x$ of the maximum violation is positive. Put dual weight $\alpha$ on the row constraint. It is less than one by testing a best row. Normalize the other weights to $z$. The dual inequality for each pure row $i$ reads
+\[
+ \alpha\big(h(y)-(Ry)_i-E\big)+(1-\alpha)\big((Cz)_i-(Cy)_i-E\big)>0 .
+\]
+Divide by $1-\alpha$ and take $a=\alpha/(1-\alpha)$ to obtain \eqref{resp}. Testing a best row again gives $E(1+a)\le1$. Thus a bounded rational LP suffices for the certificate.
+
+\newpage
+\section*{\color{ink}Algorithm and proof outline}
+\lead{What to compute on a game.}
+Fix $E=17107/100000$. Use the initial tests in Section~1. If they
+fail, keep the selected orientation of the game. Use the following
+deterministic procedure, with the finite constructions in Section~2.
+\begin{enumerate}
+\item For $t=1,2,\ldots$, start a fresh history at accuracy $2^{-t}$.
+Use the grid and stage length given in Section~2.
+\item At each time, enumerate the vertices of the fine grid in the six
+label coordinates. A label predicts the best row payoffs and the
+slopes in \eqref{resp} for three column queries. Construct the queries
+from the previous responses using Section~3 for the two distributions
+and the formula for $\theta$ in Section~6 for the feedback weight.
+\item At each vertex test each query by \eqref{lp}. On success, return
+the feasible pair in the original orientation. Otherwise save the
+three actual best payoffs, slopes and responses for this vertex.
+\item Once the vertex tests fail, find an exact fixed point of the
+piecewise affine prediction map by enumerating the small simplices
+and solving rational linear systems with nonnegativity constraints.
+Commit the label and the interpolated responses. Continue to the next
+time or, at the end of the stage, the next value of $t$.
+\end{enumerate}
+Every operation involving the game uses rational data. Only the
+prescribed scalar weights and masses need approximation, which is
+done before forming a query. The terminating tests always use the
+original payoff matrices at full precision.
+
+\lead{Why some test succeeds.}
+Arbitrarily late failures would yield limiting response inequalities
+by Section~2. Their dimension is independent of the game size.
+The following quantities organize the contradiction.
+\renewcommand{\labelitemi}{$\bullet$}\begin{itemize}
+\item $a,b,\lambda$ are the three limiting slopes. Security and the
+best row for query 0 give a budget $W_s$ in Section~4. A negative
+upper bound for this budget immediately rules out failure.
+\item Using the budget, Section~5 bounds a weighted deficit of a row
+for query 1. The primary parameter $z$ and secondary parameters
+$\nu$ give several inequalities for the same history.
+\item When $\lambda\le D_1$, the feedback in query 2 forces a
+lower bound on this deficit in Section~6. When $\lambda>D_1$ the
+feedback vanishes. Sections~7--9 use the best row $i$ of query 1
+and an auxiliary row $j$ given by infeasibility of the fixed-row test.
+\item Section~10 verifies that the resulting inequalities are
+incompatible for every pair $(a,b)$. This step uses only universal
+constants. Section~11 turns the contradiction into the running-time
+and output-size bounds.
+\end{itemize}
+\newpage
+\sect{A finite history and its limiting inequalities}
+Write $\kappa=10^{-10}$. Use a label
+$q=(h_0,h_1,h_2,a,b,\lambda)\in\mathcal B=[0,1]^3\times[0,5]^3$,
+with true response slopes $a_0=a$, $a_1=b$, $a_2=\lambda$.
+Only for evaluating the distributions and feedback weight replace
+$a,b$ by $a^+=\max(a,\kappa)$ and $b^+=\max(b,\kappa)$.
+The labels and response inequalities retain the true slopes. We show
+below that this replacement is inactive in every limiting failure.
+The rule in Section~\ref{design} for query $\nu\in\{0,1\}$ specifies
+two nonnegative densities $g_{\nu j}(r;q)$ on $[0,1]$, $j=0,1$,
+with cumulative masses $G_{\nu j}(t;q)=\int_0^t g_{\nu j}(r;q)\,dr$
+and $\sum_j G_{\nu j}(1;q)=1$. We use uniformly bounded densities
+continuous in the label in $L^1$. This continuity follows by dominated
+convergence for the piecewise formulas below, where the breakpoints move
+continuously. Only rational approximations to finite interval masses
+are needed. We also use a continuous weight $\theta\in[0,1)$
+specified in Section~\ref{feedback} from these same labels. Approximate it
+within $\tau$ by a rational in $[0,1]$ at every trial.
+
+\lead{One stage.}
+Try $\tau=2^{-t}$ for $t=1,2,\ldots$, restarting the history each time.
+Set $M=J=1/\tau$, $H=M^M$, $D=5JH$, $\delta=\tau/D$.
+Use a rectangular grid $\mathcal G$ on $\mathcal B$ with coordinate
+intervals of equal length in $[\delta/2,\delta]$ on each axis.
+Let $N=D|\mathcal G|/\tau$. At each of $N$ times $i$ we compute three
+responses $z_{0,i},z_{1,i},z_{2,i}$ and commit a label $q_i$.
+Initialize all three at time zero to any pure column.
+
+For a trial label $q$ at time $i$, let $\pi_v(q)$ be its multilinear
+interpolation weight at $v\in\mathcal G$. For each $v$ concatenate
+half-open intervals $I_v(l)$, starting at zero, of lengths
+$\pi_v(q_l)$ for $1\le l<i$, followed by length $\pi_v(q)$ at $i$.
+The stochastic transition matrix has $P_{00}=1$ and trial row
+\[
+ P_{il}=\sum_v |(I_v(i)-1)\cap I_v(l)|\quad(1\le l<i),
+ \qquad P_{i0}=1-\sum_{1\le l<i}P_{il},
+\]
+with other entries zero. Each interval has length at most one. Thus
+the shifted interval reaches only past intervals or negative positions.
+Define $T_k=M^{-k}\sum_{d=1}^{M^k}P^d$ for $1\le k\le M$.
+Write $Z_j$ for the matrix with rows $z_{j,l}^\top$.
+Put $\bar Z_0=Z_0$ and $\bar Z_1=(1-\theta)Z_1+\theta Z_2$,
+using the current trial weight. For query 2 use row $i$ of $P\bar Z_1$.
+For queries $\nu=0,1$ use row $i$ of $\sum_{j=0}^1 K_{\nu j}(q)\bar Z_j$,
+where
+\[
+ K_{\nu j}(q)=\sum_{k=1}^M w_{\nu jk}(q)T_k,\qquad
+ w_{\nu jk}(q)\simeq\int_{(k-1)/M}^{k/M}g_{\nu j}(r;q)\,dr .
+\]
+At each trial use nonnegative rational weights with total one per
+query and total absolute error at most $\tau$. For instance approximate
+each mass within $\tau/(8M)$, truncate negative values and normalize.
+
+Subdivide every grid interval into $M$ equal parts and triangulate the
+fine boxes by ordering fractional coordinates. At each fine vertex run
+all three query tests, returning any success. For analysis define all queries also at the committed label to the same accuracy. Map each vertex to the three best row payoffs and the three original slopes. Extend the map affinely
+on simplices. Brouwer's theorem gives a fixed point. Find one by enumerating
+simplices and solving the rational linear feasibility systems for barycentric
+coordinates with equal input and image. Commit this fixed label, its
+transition row and intervals, and the barycentric averages of the three responses, separately. Use fixed enumeration orders and deterministic LP
+algorithms. A stage with no success proceeds to the next stage.
+
+\newpage
+\lead{Suppose arbitrarily large stages can fail, even on different games.}
+All errors denoted by $o(1)$ below vanish as $t\to\infty$, uniformly in
+the game. On a fine simplex the trial rows differ in $\ell_1$ by at most
+$\sum_v|\pi_v(q)-\pi_v(\tilde q)|=O(\tau)$, by nesting the translated
+intervals and varying one coordinate at a time. Only the first transition
+depends on the trial row, so this holds for each positive power as well.
+Uniform continuity of $\theta$, $L^1$ continuity of the densities and the weight accuracy now imply that all three
+queries vary by $o(1)$ there. Consequently the committed labels give the
+actual best payoffs up to $o(1)$, and the interpolated responses obey
+the response inequalities at the committed slopes up to $o(1)$,
+by averaging the vertex inequalities.
+
+The positive-time submatrix $Q$ of $P$ has column sums at most one
+by disjointness of shifted intervals. At most one unit of length per
+vertex falls left of zero. Thus
+$\mathbf 1^\top(\mathbf 1-Q^D\mathbf 1)
+=\sum_{d=0}^{D-1}\mathbf 1^\top Q^d(\mathbf 1-Q\mathbf 1)
+\le D|\mathcal G|$.
+Choose a terminal time $i$ with probability at most $\tau$ of reaching
+zero in $D$ steps. Along each real edge the labels differ by at most
+$2\delta$ in maximum norm, since both touch a common vertex. All real
+states reached within $D$ steps have labels within $2D\delta$ of $q_i$.
+Pass to a subsequence on which $q_i\to q$. We may therefore use the
+limiting label and the exact bin masses at $q$ in every averaged
+inequality below, up to $o(1)$, including the negligible contribution
+of time zero. Suppress $q$ and put $m_{\nu j}=G_{\nu j}(1)$.
+
+For query 2 set $m_{20}=0$, $m_{21}=1$, $K_{21}=P$.
+All mixtures in the limit use the exact limiting $\theta$.
+
+\lead{Security.}
+Use the security row $x_*$ and write $B_j(l)=x_*^\top C z_{j,l}$.
+For each nonzero mass let $A_{\nu j}=K_{\nu j}/m_{\nu j}$ using exact
+bin weights. Average from $i$ with the product $S$ of the corresponding
+matrices $J^{-1}\sum_{d=1}^J A_{\nu j}^d$.
+These are commuting stochastic polynomials in $P$ of combined degree
+at most $D$. Telescoping gives
+$\|S(A_{\nu j}-I)B_k\|_\infty\le1/J$ for every $k=0,1,2$.
+Write $\bar v_0=v_0$, $\bar v_1=(1-\theta)v_1+\theta v_2$.
+Taking subsequential limits $v_j=\lim(SB_j)_i$ and using security
+against every column yields
+\begin{equation}
+ v_\nu\ge\sum_j m_{\nu j}\bar v_j+e(1+a_\nu)+a_\nu(E-h_\nu),
+ \qquad \nu=0,1,2 . \label{hist-security}
+\end{equation}
+
+\lead{The two best rows.}
+For each $\ell=0,1$ select a pure best row $x$ at terminal query $\ell$.
+Write $A_j(l)=x^\top Rz_{j,l}$ and $B_j(l)=x^\top Cz_{j,l}$.
+On bin $k$ form the step functions $(T_k A_j)_i,(T_k B_j)_i$.
+For both choices of row extract simultaneous weak $L^2[0,1]$ limits
+$\tilde U_j,\tilde V_j$ along a subsequence. They lie in $[0,1]$ a.e.
+Put $U_0=\tilde U_0$, $U_1=(1-\theta)\tilde U_1+\theta\tilde U_2$,
+$U_2=\tilde U_2$, and likewise for $V$. For $\nu=0,1$ define
+\[
+ \mathcal T_{\nu j}f(r)=G_{\nu j}(r)f(r)+\int_r^1 g_{\nu j}(t)f(t)\,dt .
+\]
+For each of these rows and $\nu=0,1$,
+\begin{align}
+ \sum_j\int_0^1 g_{\nu j} U_j &\le h_\nu
+       \quad\text{with equality for }\nu=\ell, \label{hist-best}\\
+ \tilde V_\nu &\ge \sum_j\mathcal T_{\nu j}(V_j+a_\nu U_j)
+               +e(1+a_\nu)-a_\nu h_\nu
+       \quad\text{almost everywhere}. \label{hist-response}
+\end{align}
+Query 2 yields $V_2\ge V_1+\lambda U_1+e(1+\lambda)-\lambda h_2$
+a.e., since $\|(T_k P-T_k)f\|_\infty\le1/M$ for $0\le f\le1$.
+For queries 0 and 1 the first line follows by testing weak convergence against
+$g_{\nu j}$. For the second average each response inequality by $T_k$
+from $i$. For $k\ne l$ and $0\le f\le1$,
+$\|(T_kT_l-T_{\max(k,l)})f\|_\infty\le1/M$ by shifting the longer
+uniform interval by at most the shorter length. The diagonal has
+weight $O(1/M)$. Replacing each product by the larger-index average
+thus implements $\mathcal T_{\nu j}$ on the step functions up to
+$o(1)$, since the two parts of bin $k$ combine to its full mass.
+For bounded $g_{\nu j}$, these operators are bounded linear on $L^2$. The inequalities
+pass to the limit by testing against nonnegative functions.
+
+\newpage
+\sect{Two distributions with a common tangent}\label{design}
+In this section $a,b$ in the formulas mean the positive arguments
+$a^+,b^+$ of Section 2. Below we justify using the original slopes
+in the limiting analysis. We use $L_s$ for a scalar
+unrelated to the input length $L$. Write $u=\sqrt{a/b}$ and
+$\xi=\min(1,\max(0,5(b-0.45)))$. Let $\sigma,\zeta$ be continuous
+piecewise linear functions of $b$ with these knots, constant to the
+left of the first knot. The first value of $\sigma$ is $2/3$.
+\[
+\begin{array}{c|rrrrrrrr}
+1000b&450&650&700&750&800&825&850&900\\
+1000\sigma&2000/3&670&660&635&617&610&600&590\\
+1000\zeta&4900&4130&4000&3820&3710&3690&3720&3850\\ \hline
+1000b&950&1000&1050&1100&1150&1200&1250&1300\\
+1000\sigma&596&600&610&620&630&645&665&730\\
+1000\zeta&3960&4100&4240&4350&4470&4570&4655&4675\\ \hline
+1000b&1325&1350&1400&1450&1500&1550&1600&1650\\
+1000\sigma&753&762&765&755&746&680&580&510\\
+1000\zeta&4682&4699&4770&4830&4890&4890&4900&4880\\ \hline
+1000b&1750&1900&2200&2500&3000&4000&5000\\
+1000\sigma&444&369&280&200&100&40&20\\
+1000\zeta&4900&4950&5200&5500&6000&7000&8000\\
+\end{array}
+\]
+For $v_+=\max(0,v)$ set
+\begin{align*}
+ c&=\frac{u\sigma}{1+0.95\xi(a-1)_+},&
+ z&=\max\{b(1+c)+0.2,\zeta+2.2(a-1.1)_+\},\\
+ L_s&=(\sqrt{a+bc}+\sqrt{b+bc})^2,&
+ X&=1/L_s,\quad x=a-b,\quad D(Q)=b+xQ,\\
+ d&=1/(1+c),\quad \alpha=1-d,&
+ \psi&=b+xd,\quad Q_0=\sqrt{bdX},\quad Q_1=\sqrt{bX},\\
+ l&=1-Xx-2\sqrt{bX},& T&=1-l,\qquad q_*=\frac1{1+u}.
+\end{align*}
+In particular $Q_0\le Q_1\le q_*\le T$. Indeed
+$l=2(\sqrt{1+c}-1)/(\sqrt{u^2+c}+\sqrt{1+c})\le c/(1+u)$
+and $c\le u$.
+
+\lead{The early part.}
+Define the parameters
+\begin{align*}
+ \pi&=\frac{(zd-b)^2}{(\sqrt{b(z+x)}+\sqrt{z\psi})^2},
+ &p&=L_s\pi,\quad Y_{\rm R}=\sqrt{b\pi/(z+x)},\\
+ v_0&=\sqrt{bz(1+\pi)}-b,&
+ Y&=b\pi/v_0,\quad F=\frac{v_0^2}{b\pi}-z,\quad c_1=(F-x)/L_s .
+\end{align*}
+Here $F$ itself need not be positive. On $0\le Q\le Q_0$ set
+\[
+ H(Q)=
+ \begin{cases}
+ H_1(Q)=L_s Q(1-Q)/(b+FQ), &0\le Q\le Y,\\
+ L_s(Q+\pi)/z,&Y\le Q\le Y_{\rm R},\\
+ H_2(Q)=L_s Q(d-Q)/D(Q),&Y_{\rm R}\le Q\le Q_0 .
+ \end{cases}
+\]
+Set $K=1-Q-D(Q)H/(L_s Q)$ and $t=QK/H$ using continuous limits at zero.
+
+\newpage
+\lead{The two queries.}
+Complete the functions to $Q\in[Q_0,T]$ by $H=d$, $K=\alpha$ and
+\[
+ t(Q)=\begin{cases}
+ 1-Q-X D(Q)/Q,&Q_0\le Q\le Q_1,\\
+ l,&Q_1\le Q\le T.
+ \end{cases}
+\]
+At $r=Q+t(Q)$ use cumulative masses
+\[
+ (G_{00},G_{01})=(Q,t),\qquad (G_{10},G_{11})=(H,K).
+\]
+Thus $Q$ is a change of variable for the history coordinate $r$.
+Both distributions use the same ordering of the history.
+
+\lead{Verification.}
+The strictly concave $H_2$ reaches its maximum $d$ at $Q_0$.
+In fact $d-H_2=L_s(Q-Q_0)^2/D(Q)$.
+The maximum of $zH_2/L_s-Q$ is $\pi>0$, attained at $Y_{\rm R}<Q_0$.
+This follows by expanding
+$(Q+\pi)D(Q)-zQ(d-Q)=(z+x)(Q-Y_{\rm R})^2$.
+Similarly
+\[
+ (Q+\pi)(b+FQ)-zQ(1-Q)=(z+F)(Q-Y)^2.
+\]
+To check the parameters of this second tangency, maximize
+$zQ(1-Q)/(b+vQ)-Q$ for $0\le Q\le1$ as $v$ varies from $x$
+to infinity. The maximum is positive, strictly decreasing and tends
+to zero. At $x$ it exceeds $\pi$ by testing $Y_{\rm R}$. Thus there is a
+unique $v>x$ giving maximum $\pi$. The double root formula gives
+$v=F$, $Y^2=b\pi/(z+F)$, so $c_1>0$ and $0<Y<Y_{\rm R}$. The resulting
+$H$ is continuously differentiable, concave and nondecreasing.
+
+On the first piece $K=c_1 H$ and $t=c_1 Q$. On the line segment
+$K'=[b\pi/Q^2-z-x]/z\ge0$ with $K''<0$.
+On the last early piece $K=\alpha$. Hence $K/H$ is nonincreasing,
+since $K'H-KH'$ starts at zero and decreases on the line.
+The functions $K$ and $Q/H$ are nondecreasing, so $t$ is nondecreasing.
+At $Q_0$ it equals $cQ_0$. On $[Q_0,Q_1]$ its derivative decreases
+from $c$ to zero, and $t$ ends at $l$.
+Thus $r$ runs from zero to one and the masses are valid.
+The function $t/D$ is also increasing up to $Q_0$. On the outer
+early pieces this follows from $t=c_1Q$ and $t/D=X\alpha/(d-Q)$.
+On the line, $1+L_s t/D=zQ(1-Q)/[(Q+\pi)D]$, whose derivative
+has the sign of $\pi b-2\pi b Q-(a+\pi x)Q^2$. This decreases
+with derivative $-2(aQ+\pi D)$ and is positive at $Y_{\rm R}$ by matching.
+
+The piecewise smooth formulas have positive denominators after cancellation
+at zero. On the compact label box the densities are uniformly bounded.
+Moving breakpoints give $L^1$ continuity by dominated convergence.
+Rational interval masses to any prescribed accuracy can be obtained
+by algebraic arithmetic and bisection, including inversion of $Q+t(Q)$.
+
+\lead{The two limiting slopes exceed the cutoff.}
+In this paragraph $a,b$ denote the true limiting slopes, while $l,c,d$
+are computed with $a^+,b^+$. From \eqref{hist-security} we have
+\[
+ l(\bar v_0-\bar v_1)\ge e-a .
+\]
+If $b\le e/2$, the feedback weight vanishes because $b^+\le0.45$
+and $s\le0.113\xi$ in Section~\ref{feedback}. Thus $\bar v_1=v_1$,
+and the second security inequality gives
+$d(\bar v_1-\bar v_0)\ge e-b\ge e/2$. It follows that $a>e$
+and $1+c\le2/e$. In particular $b\le\kappa$ is impossible, as it
+would give $c=(2/3)\sqrt{a/\kappa}>2/e$.
+If $b>e/2$ and $a\le\kappa$, then
+$l\le c\le\sqrt{2\kappa/e}<e-\kappa$, contradicting the
+first inequality. Hence $a,b>\kappa$ in all cases. We use the
+original slopes henceforth. The third slope may be zero.
+
+\newpage
+\sect{A bound from the best row of query 0}\label{budget}
+Write $s=\theta/(1-\theta)$, with $0\le s\le0.113\xi$. Change variables
+from $r$ to $Q$ as above, composing all payoff functions with $Q+t(Q)$.
+For a given row put
+\begin{align*}
+ m_*&=1-h_1, &\Delta&=a h_0-e(1+a), &B&=bw-e-bm_*,\\
+ D_*&=bk-e, &\rho&=s\lambda, &\chi&=s(\lambda w-e),\quad \widehat B=B+\chi .
+\end{align*}
+Define $T_0,T_1$ and $I_0,I_1$ by
+\begin{align*}
+ T_0(Q)&=\int_Q^T [V_0+aU_0+t'(V_1+aU_1)]\dd q,\\
+ T_1(Q)&=\int_Q^T [H'(V_0+bU_0)+K'(V_1+bU_1)]\dd q,\\
+ I_0&=T_0+Q(V_0+aU_0)+t(V_1+aU_1),\\
+ I_1&=T_1+H(V_0+bU_0)+K(V_1+bU_1).
+\end{align*}
+Integrands without an explicit argument are evaluated at the variable
+of integration. Equations~\eqref{hist-response} and $h_2\le1$ give
+\begin{align}
+ V_0+\Delta&\ge I_0, &\tilde V_1+B&\ge I_1, & T_1(0)&\le1+B,\label{raw}\\
+ V_2&\ge V_1+e(1+\lambda)-\lambda(1-U_1),&
+ V_1+\widehat B&\ge I_1+\rho U_1. &&\label{mixed}
+\end{align}
+Use continuity of $T_1$ at zero for the third bound in \eqref{raw}.
+For the last bound substitute $\tilde V_1=(1+s)V_1-sV_2$.
+The two security inequalities for the combined responses, using $E\ge e$, are
+\begin{align*}
+ \bar v_0&\ge T\bar v_0+l\bar v_1+ae-\Delta,\\
+ \bar v_1&\ge d\bar v_0+\alpha\bar v_1+be-B-s(\lambda k-e).
+\end{align*}
+Indeed in \eqref{hist-security} the third response gains at least
+$e-\lambda k$ over $\bar v_1$. Eliminating $\bar v_0-\bar v_1$, we can write
+\begin{equation}
+ f=(1+c)l,\qquad
+ \Delta=ae-f[D_*-bm_*+s(\lambda k-e)]+a\epsilon,
+ \qquad \epsilon\ge0.\label{security}
+\end{equation}
+
+\lead{The first pair of weights.}
+Set
+\[
+ Z=\frac1{T(\sqrt a+\sqrt b)^2},\qquad
+ Y_w=\frac{1+c}{(\sqrt a+\sqrt b)^2},\qquad
+ \phi(Q)=\begin{cases}
+ Q/D(Q)&Q\le q_*,\\
+ (1-q_*^2/Q)/a&Q\ge q_* .
+ \end{cases}
+\]
+Use the second weight
+\[
+ J(Q)=\begin{cases}
+ X+t/D&Q\le Q_0,\\
+ (1+c)(1-Q)\phi&Q_0\le Q\le q_*,\\
+ Y_w&Q\ge q_*.
+ \end{cases}
+\]
+Both weights are continuous and nondecreasing. For the join at $Q_0$
+use $(1-Q_0-t(Q_0))\phi(Q_0)=X$.
+\newpage
+\lead{Integration.}
+Use the best row for query 0. Integrate $I_0-V_0\le\Delta$ and
+$I_1-V_1\le\widehat B$ against $\phi'$ and $J'$, respectively,
+and add $XT_1(0)\le X(1+B)$. By integration by parts of the tails
+the coefficients of $U_0,U_1,V_0,V_1$ are the derivatives of
+\begin{equation}
+ aQ\phi+bHJ,\qquad at\phi+bKJ,\qquad
+ Q\phi+HJ-\phi,\qquad t\phi+KJ-J.\label{weights}
+\end{equation}
+We show these derivatives are at least $1,t',0,0$, respectively.
+\begin{enumerate}
+\item Up to $Q_0$ the four primitives are exactly $Q,t,0,-X$.
+Indeed $HJ=(1-Q)\phi$ and $KJ=t(1-Q)/D$.
+\item From $Q_0$ to $q_*$ put $\beta=((1-Q)\phi)'\ge0$.
+Now $HJ=(1-Q)\phi$, $KJ=c(1-Q)\phi$.
+We have $(t\phi)'\ge\beta$ because $(1-Q-t)\phi=X$ through $Q_1$,
+and $(1-Q-l)Q/D$ has zero derivative at $Q_1$ and is decreasing
+afterwards. Also $t\ge Qt'$ and $t'\le c$. Consequently
+\[
+ a(t\phi)'+bc\beta\ge t'[a(Q\phi)'+b\beta]=t'.
+\]
+The first and third primitives are still $Q,0$, and the fourth has
+derivative $(t\phi)'-\beta$.
+\item After $q_*$, $t,H,K,J$ are constant,
+$a(Q\phi)'=1$ and $((1-Q)\phi)'\le0$. This proves all four bounds.
+\end{enumerate}
+Thus by \eqref{hist-best} and $\phi(T)=(1-bZ)/a$,
+\begin{equation}
+ h_0\le\phi(T)\Delta+Y_w\widehat B+X(1-\chi). \label{hzero}
+\end{equation}
+Define
+\begin{align*}
+ g&=Y_w/Z+fb/a=1+c-f+fb/a,\\
+ W&=\frac{a[X+Y_w(bw-e)]-e(1+a)-bZ(ae-fD_*)}{abZ}.
+\end{align*}
+Substitute $ah_0=\Delta+e(1+a)$ into \eqref{hzero} and then use
+\eqref{security}. We obtain the necessary bound
+\begin{equation}
+ \boxed{\epsilon+gm_*\le W_s:=
+ W+s\left[\left(\frac gb-\frac{X}{bZ}\right)(\lambda w-e)
+                  -\frac{fe\lambda}a\right].}\label{budgeteq}
+\end{equation}
+In particular $W_s\ge0$. This argument uses the unmixed response
+at the endpoint $T_1(0)$, which accounts for the term $-X\chi$ in
+\eqref{hzero}.
+\newpage
+\sect{A family of bounds from query 1}\label{master}
+Use any sequence of rows $x_r$ along the failing stages. We can take
+further subsequences as in Section 2 for any finite number of such
+sequences, allowing mixed rows. Denote a generic sequence by $j$ and
+suppress it in the payoff functions. Set
+\[
+ D_j=h_1-\int_0^{Q_0}(H'U_0+K'U_1)\dd Q\ge0,\quad
+ \ell_j=1-U_1,\quad R_j(Q)=\int_0^Q [1-U_0+c_1(1-U_1)]\dd q .
+\]
+In particular $D_i=0$ for the best row $i$ of terminal query 1.
+Here $R_j$ denotes an integrated deficit, distinct from a matrix row.
+
+\lead{The first interval.}
+Take $b<\nu\le z$. Define
+\begin{align*}
+ \pi_\nu&=\frac{(\nu-b)^2}{(\sqrt{b(\nu+F)}+\sqrt{\nu(b+F)})^2},
+ &p_\nu&=L_s\pi_\nu, &Y_\nu&=\sqrt{\frac{b\pi_\nu}{\nu+F}},\\
+ k_\nu(Q)&=(\nu H'(Q)-L_s)_+,
+ & P_\nu&=c_1p_\nu,&P&=P_z .
+\end{align*}
+As in the tangency calculation, $\nu H_1'(Y_\nu)=L_s$,
+$Y_\nu\le Y$, $\int_0^{Y_\nu}k_\nu=p_\nu$ and $k_\nu=0$ afterwards.
+In particular $Y_z=Y$, $\pi_z=\pi$. For $Q\le Y_\nu$ let
+\begin{align*}
+ A_0&=L_s Q/D,\qquad B_0=1+c_1A_0,
+ \qquad E_0=V_0+\Delta-I_0,\qquad E_1=V_1+\widehat B-I_1,\\
+ d_j(Q)&=1+A_0(\Delta-T_0)+B_0(\widehat B-T_1)
+   -L_s\int_0^Q (U_0+c_1U_1)\dd q, \quad\delta_{j,\nu}=d_j(Y_\nu).
+\end{align*}
+The quantities $E_0,E_1$ are nonnegative, with $E_1\ge\rho U_1$.
+On this piece $A_0(1-Q)=B_0 H$, $K=c_1H$, $t=c_1Q$.
+By expansion and differentiation,
+\begin{align}
+ d_j'&=A_0'(E_0+c_1E_1),\label{deriv}\\
+ V_1&=1-d_j+L_s(R_j-QR_j')+A_0E_0+B_0E_1.\label{point}
+\end{align}
+Thus $\delta_{j,\nu}\ge d_j(0)=1+\widehat B-T_1(0)\ge0$.
+For the last inequality take $Q\downarrow0$ in \eqref{mixed} using
+$V_1\le1$, $I_1\ge T_1$. For any $Q\le y\le Y_\nu$, we obtain a.e.
+\begin{equation}
+ V_1\ge 1-\delta_{j,\nu}+L_s(R_j-QR_j')
+ +\rho\left[B_0(Q)U_1(Q)+\int_Q^y B_0' U_1\dd q\right].\label{strong}
+\end{equation}
+
+\newpage
+\lead{Extending the weights.}
+For $Y_\nu\le Q\le Q_0$ start with
+\[
+ A=\frac{\nu H-p_\nu}{D},\qquad B_1=\frac{(1-Q)A}{H}.
+\]
+These agree with $A_0,B_0$ at $Y_\nu$. Use the following test only
+if $B_1'(Y)\ge0$. For $\nu=z$ this always holds since on the
+straight segment $A=A_0$ and $B_1=1+L_s t/D$.
+The sign of $B_1'$ is the sign of
+\[
+ p_\nu\left[\frac{(1-Q)D H'}{H^2}+\frac aH\right]-\nu a.
+\]
+The bracket decreases, as its derivative is
+$-2DH'/H^2+(1-Q)D(H''/H^2-2(H')^2/H^3)$.
+At $Q_0$ the sign is negative since $\nu H>p_\nu$.
+Use these weights through the unique maximum of $B_1$ at
+$Q_B\in[Y,Q_0)$. They are nondecreasing, since $A=HB_1/(1-Q)$.
+
+Consider the four primitives in \eqref{weights} with $A,B_1$ replacing
+$\phi,J$. We want derivatives at least $\nu H',\nu K',0,0$.
+Up to $Q_B$ the primitives are
+\[
+ \nu H-p_\nu,\qquad \nu K-p_\nu K/H,\qquad 0,\qquad
+ -\frac{\nu H-p_\nu}{L_s Q}.
+\]
+This suffices by monotonicity of $K/H$ and
+$\nu(H-QH')\ge p_\nu$ from concavity and equality at $Y_\nu$.
+
+From $Q_B$ onwards freeze $B_1=B_f=B_1(Q_B)$. Write
+$h=\nu-bB_f>0$ (use $b(1-Q_B)<D(Q_B)$), and let
+\[
+ A=\frac{hH-p_\nu}{aQ},\qquad
+ aQ^2 A'=p_\nu-h(H-QH').
+\]
+At the join $A$ and its derivative agree with the preceding ones,
+by differentiating $aQA+bHB_1=\nu H-p_\nu$. Thus $A'>0$ there.
+At $Q_0$ the numerator of $A'$ is negative since $hH(Q_B)>p_\nu$.
+Freeze $A$ at its unique maximum $A_f=A(Q_A)$, with $Q_B<Q_A<Q_0$.
+
+If $Q_B\le Y_{\rm R}$, then $H-QH'=p/z$ is constant on the line,
+so $h\pi<z\pi_\nu$ by the positive derivative at the join. This
+also gives $Q_A>Y_{\rm R}$ and uniqueness, since $H_2$ is strictly concave.
+With $B_1$ frozen the fourth primitive is nondecreasing. Up to $Q_A$
+the first two primitives are still $\nu H-p_\nu$ and
+$\nu K-p_\nu K/H$, by $t=QK/H$. After $Q_A$, $K$ is constant
+and the second primitive is nondecreasing.
+For the third, we need $(1-Q)A'-A-H'B_f\le0$.
+Multiplication by $aQ$ gives
+\[
+ [h(1-Q)-aQB_f]H'-aA .
+\]
+It starts at zero and stays nonpositive since $A$ increases and the
+bracket decreases while $H'$ is nonnegative and decreasing.
+After $Q_A$ this third derivative condition is immediate, and
+$a A_f=h H'(Q_A)\ge hH'$ suffices for the first derivative.
+
+\newpage
+\lead{Combining the intervals.}
+Integrate $I_0-V_0\le\Delta$ and $I_1-V_1\le\widehat B$ on
+$[Y_\nu,Q_0]$ against these two weight derivatives. Add the identity
+defining $\delta_{j,\nu}$, with $A_0T_0+B_0T_1$ at $Y_\nu$ on the
+left. Integration by parts cancels the left endpoint values of the
+tails, leaving a nonnegative $A_f T_0(Q_0)$ which we drop. Thus
+\[
+ L_s\int_0^{Y_\nu}(U_0+c_1U_1)\dd Q+
+ \nu\int_{Y_\nu}^{Q_0}(H'U_0+K'U_1)\dd Q
+ \le 1-\delta_{j,\nu}+A_f\Delta+B_f\widehat B.
+\]
+The difference between $\nu(h_1-D_j)$ and the left side is
+$(1+c_1)p_\nu-\int_0^{Y_\nu}k_\nu R_j'\dd Q$.
+Define, separately at each choice of $\nu$,
+\begin{align*}
+ C_*&=h-A_f a(1+c-f),\\
+ G_\nu&=1+(1+c_1)p_\nu-\nu
+       +A_f(ae-fD_*+aW)+B_f(bw-e)+(C_*)_+ W/g,\\
+ \mathcal R_\nu&=\frac{\nu+(-C_*)_+}{b}-
+            \frac{aA_f+(C_*)_+/g}{L_s b Z},\qquad
+ g_{1,\nu}=w\mathcal R_\nu-\frac{e(C_*)_+ f}{ag}.
+\end{align*}
+Insert \eqref{security}, then replace $\epsilon$ by its upper bound from
+\eqref{budgeteq}. The coefficient of $m_*$ becomes
+$\nu-bB_f+A_f fb-A_f ag=C_*$. Use
+$0\le m_*\le W_s/g$ and collect the coefficients of $s$. This gives
+\begin{equation}
+ \boxed{\delta_{j,\nu}+\int_0^{Y_\nu}k_\nu R_j'\dd Q
+ \le G_\nu+\nu D_j+s(\lambda g_{1,\nu}-e\mathcal R_\nu).}\label{main}
+\end{equation}
+We have $\mathcal R_\nu\ge B_f>0$ because
+$L_s Z(1+c-f)\ge1$ and $g\ge1+c-f$.
+
+\lead{Evaluating the maxima.}
+For clarity, substitute $v=\psi Q/(dD)$ on the $H_2$ piece,
+and write $l_v=vd/\psi$. Then $Q=b l_v/(1-xl_v)$ and
+\[
+ B_1=\nu(1-a l_v)/b-\frac{\pi_\nu}{d}
+ \left[\frac{1-xl_v}{b l_v}+\frac{\alpha(1-xl_v)}{d-\psi l_v}\right].
+\]
+Its derivative vanishes at the unique $0<v<1$ with
+\begin{equation}
+ \frac1{v^2}-\frac{\alpha(b/\psi)^2}{(1-v)^2}
+       =\frac{\nu a d^3}{\pi_\nu\psi^2}.\label{root}
+\end{equation}
+Extend this expression in $v$ to $(0,1)$. Its derivative has the
+sign of the left side of \eqref{root} minus the right side. If the
+root is at least $\psi Y_{\rm R}/(dD(Y_{\rm R}))$, evaluate $B_f$ at the root.
+Otherwise use the line test below. In either case
+\[
+ A_f=\frac{L_s}{ab}\left(hd+\pi_\nu x-2\sqrt{h\psi\pi_\nu}\right),
+\]
+by maximizing $L_s[h(d-Q)/D-\pi_\nu/Q]/a$
+at $Q/D=\sqrt{\pi_\nu/(h\psi)}$.
+
+\newpage
+\lead{The maximum on the line segment.}
+For an auxiliary parameter the stationary point may lie on the
+straight piece of $H$. Write
+\[
+ j_0=b-\pi x,\quad r_0=Q/D,\quad w_0=\pi+j_0 r_0,\qquad
+ U=\nu+z\pi_\nu x/j_0,\qquad V=z\pi_\nu b/j_0.
+\]
+Use this option only with $j_0,U>0$. Direct substitution of
+$H=L_s(Q+\pi)/z$ gives
+\[
+ bB_1=(U-V/w_0)(1-a r_0),\qquad
+ \frac{d(bB_1)}{d r_0}=-aU+\frac{V(j_0+a\pi)}{w_0^2}.
+\]
+Thus take
+\[
+ w_0=\sqrt{\frac{V(j_0+a\pi)}{aU}},\quad
+ r_0=(w_0-\pi)/j_0,\quad Q_B=b r_0/(1-xr_0).
+\]
+Require $Y\le Q_B\le Y_{\rm R}$, and after evaluating $B_f$ require
+$h\pi<z\pi_\nu$. These tests certify the location of each maximum.
+An unsuccessful optional test is simply discarded.
+
+\newpage
+\lead{Combining the two response inequalities.}
+Put $S=0.113$. In addition to $E_1\ge0$, the original response
+inequality and $V_2\ge0$ give
+\[
+ E_1=\tilde V_1+B-I_1+s(V_2-V_1)+\chi\ge\chi-sV_1 .
+\]
+For either integration, write $j'$ for the derivative of the second
+weight and $D_V$ for the derivative of the fourth primitive in
+\eqref{weights} with the corresponding weights. Wherever both are
+nonnegative, we may retain this lower bound on the contribution
+\[
+ j'E_1+D_VV_1\ge \chi\min\{j',D_V/S\}.
+\]
+Indeed, multiply the preceding inequality by the minimum and use
+$s\le S$. This applies for either sign of $\chi$.
+
+In Section~\ref{budget} apply this on $[Q_1,q_*]$ with $j=J$.
+Here $J'=(1+c)\beta$, $D_V=l\phi'-\beta$, and
+$\beta/\phi'=1-2Q-xQ^2/b$ decreases from $l$ to zero.
+Define
+\[
+ l_h=\frac{l}{1+S(1+c)},\qquad
+ q_h=\frac{1-l_h}{1+\sqrt{1+x(1-l_h)/b}}.
+\]
+The minimum is $D_V/S$ through $q_h$ and $J'$ afterwards.
+Its integral is
+\[
+ M_f=Y_w-(1+c)\frac{(1-q_h)q_h}{D(q_h)}
+        +\frac{X-(1-q_h-l)q_h/D(q_h)}{S}.
+\]
+In particular $0\le M_f\le Y_w-J(Q_1)\le Y_w-X$.
+Thus the right side of \eqref{hzero} may be decreased by $\chi M_f$,
+and the right side of \eqref{budgeteq} by $\chi M_f/(bZ)$.
+
+For the primary parameter $\nu=z$ in Section~\ref{master}, apply
+the same argument on $[Y_{\rm R},Q_B]$ with $j=B_1$.
+Here the fourth primitive is $-1+U(Q)$, where
+\[
+ U(Q)=1-\frac{z(d-Q)}{D(Q)}+\frac{\pi}{Q},\qquad
+ U'(Q)=\frac{z\psi}{D(Q)^2}-\frac{\pi}{Q^2}.
+\]
+Both $U$ and $U'$ vanish at $Y_{\rm R}$ by tangency, with
+$U'>0$ afterwards. Thus $B_1-U/S$ has positive derivative
+at $Y_{\rm R}$ and negative derivative at $Q_B$.
+Its unique maximum is at $Q_h=b l_v/(1-xl_v)$ with $l_v=vd/\psi$,
+where $0<v<1$ solves
+\[
+ \frac{1}{v^2}
+ -\frac{S}{S+d}\frac{\alpha(b/\psi)^2}{(1-v)^2}
+ =\frac{z d^3(Sa+\psi)}{\pi\psi^2(S+d)}.
+\]
+Indeed $U=1-z(d-\psi l_v)/b+\pi(1-xl_v)/(b l_v)$, so
+differentiating the formula for $B_1-U/S$ in $v$ gives the sign
+of the left side minus the right side. The left side is strictly
+decreasing from positive to negative infinity. Consequently the
+minimum is $U'/S$ through $Q_h$ and $B_1'$ afterwards. Its integral is
+\[
+ M_s=B_f-B_1(Q_h)+U(Q_h)/S,\qquad
+ 0\le M_s\le B_f-B_1(Y_{\rm R})\le B_f-1 .
+\]
+This decreases the primary bound by $\chi M_s$ in addition to
+the change from Section~\ref{budget}.
+
+Combining these changes, use \eqref{main} for $\nu=z$ with
+\[
+ \mathcal R=\mathcal R_z-\frac{a A_f+(C_z)_+/g}{bZ}M_f-M_s,
+ \qquad g_1=w\mathcal R-\frac{e(C_z)_+ f}{ag}.
+\]
+These are the constants for feedback when $\nu=z$. We still have $\mathcal R\ge B_f-M_s\ge1$,
+since $X+M_f\le Y_w=Z(1+c-f)\le Zg$.
+The same inequality shows that the preliminary upper bound
+\eqref{shortcut} continues to hold with the revised budget.
+All bounds at $s=0$ are unchanged. For the interval computation the new
+root uses the same bisection rule as \eqref{root}, and its derivative
+can be set to zero only in the complete expression $B_1(Q_h)-U(Q_h)/S$,
+whose partial derivative in $v$ vanishes there.
+\newpage
+\lead{Choosing a separate parameter for feedback.}
+On the high branch below we will use \eqref{main} at a parameter
+$\nu=\nu_h$ which may be slightly less than $z$. The two query
+distributions in Section~\ref{design} are unchanged. Put
+\[
+ \begin{split}
+ \zeta_b&=\max(0,\min(1,10(b-0.65),10(1.45-b))),\\
+ \zeta_a&=\max(0,\min(1,10(a-0.75),10(1.2-a))),\\
+ \nu_h&=z-0.05\zeta_a\zeta_b(z-b).
+ \end{split}
+\]
+For this choice we extend the previous calculation of $M_s$.
+Write $B_\nu$ for $B_1$ at $\nu$ before it is frozen and
+$\Delta_\pi=\nu\pi/z-\pi_\nu\ge0$. The latter follows by comparing
+the maxima of $H_1(Q)/L_s-Q/\nu$ and $H_1(Q)/L_s-Q/z$.
+The fourth primitive is $-1+U_\nu$, with
+\[
+ U_\nu(Q)=
+ \begin{cases}
+ 1-\nu/z-\Delta_\pi/Q & (Y\le Q\le Y_{\rm R}),\\
+ 1-\nu(d-Q)/D+\pi_\nu/Q & (Y_{\rm R}\le Q\le Q_B).
+ \end{cases}
+\]
+For $\nu<z$ check
+\begin{equation}
+ S Q^2B_\nu'(Q)>\Delta_\pi
+       \quad\text{at }Q=Y,Y_{\rm R}.\label{lineguard}
+\end{equation}
+This implies the same inequality throughout that segment. In fact
+write $r=Q/D$, $j_0=b-\pi x$, $w_0=\pi+j_0r=b(Q+\pi)/D$ and
+$\widetilde B(r)=b B_\nu(Q)=(1-ar)[\nu-z\pi_\nu(1-xr)/w_0]$.
+Then $\mathcal F(r)=Q^2 B_\nu'(Q)=r^2\widetilde B'(r)$, and
+\[
+ \widetilde B''=\frac{-2z\pi_\nu b(j_0+a\pi)}{w_0^3},
+ \qquad
+ \left(\frac{\mathcal F'}{2r}\right)'=
+ -\frac{3z\pi_\nu b(j_0+a\pi)\pi}{w_0^4}<0.
+\]
+Hence $\mathcal F$ takes its minimum at an endpoint.
+In particular $Q_B>Y_{\rm R}$ and the minimum of $B_\nu'$ and
+$U_\nu'/S$ on the segment is $U_\nu'/S$.
+From $Y_{\rm R}$ to $Q_B$ use the stationary root defining $Q_h$
+above with $z,\pi$ in that equation replaced by $\nu,\pi_\nu$.
+Indeed $B_\nu-U_\nu/S$ has strictly positive derivative at $Y_{\rm R}$
+and negative derivative at $Q_B$. Integrating the minimum from $Y$ to
+$Q_B$ gives
+\[
+ M_s=B_f-B_\nu(Q_h)+[U_\nu(Q_h)-U_\nu(Y)]/S .
+\]
+This also holds at $\nu=z$, where it is the preceding formula.
+Since $B_\nu(Y)\ge B_0(Y_\nu)\ge1$, the same bound
+$0\le M_s\le B_f-1$ holds. Thus in \eqref{main} use
+\[
+ \mathcal R=\mathcal R_\nu-\frac{aA_f+(C_\nu)_+/g}{bZ}M_f-M_s,
+ \qquad g_1=w\mathcal R-\frac{e(C_\nu)_+ f}{ag}.
+\]
+Here $A_f,B_f$ are evaluated at $\nu$. Again $\mathcal R\ge1$.
+
+\lead{Algebraic convention.}
+Define the feedback rule using these formulas for all labels,
+even where \eqref{lineguard} has not been checked. Use the roots in
+$(0,1)$ on the extended $H_2$ formulas for both $B_f$ and $M_s$.
+There $1-xl_v>0$ and $d-\psi l_v>0$, so $B_f<\nu/b$,
+$h>0$ and $A_f$ is defined. This gives continuous functions.
+Only the use of the bounds requires the guard.
+
+\newpage
+\lead{The retained terms at $s=0$.}
+Here and below put $C_\nu=C_*$ evaluated at $\nu$.
+When $s=0$ we need $W\ge0$. Let
+\[
+ k_0=1+c-f,\qquad m_0=W/g,\qquad
+ \Delta_b=ae-f(D_*-bm_0).
+\]
+Before maximizing over $m_*$ in \eqref{main}, the right side was
+\begin{equation}
+ G_\nu-(C_\nu)_+m_0+C_\nu m_*+\nu D_j.\label{affine}
+\end{equation}
+By \eqref{security} and \eqref{budgeteq},
+$\Delta\le\Delta_b+a k_0(m_0-m_*)$. The left side can keep
+\begin{equation}
+ \int_{Y_\nu}^{Q_0}\Gamma V_0\dd Q+A_fT_0(Q_0),
+ \qquad \Gamma=(HB_1-(1-Q)A)'\ge0.\label{retained}
+\end{equation}
+The total coefficient of $V_0$ here is $d B_f-l A_f$,
+by adding $A_f(T-Q_0)$ to the integral of $\Gamma$.
+
+In fact $V_0\ge(-\Delta)_+/l$ almost everywhere.
+For $\Delta<0$, set $F_0(Q)=-\Delta+\int_Q^T V_0\dd q$.
+By \eqref{raw}, $(1-Q)V_0\ge F_0$, so $F_0/(1-Q)$ is
+nonincreasing. At $T$ its value is $-\Delta/l$, as required.
+
+Choose $d_0=0$ or $d_0=\min\{m_0,(-\Delta_b)_+/(ak_0)\}$.
+Set
+\[
+ m_c=m_0-d_0,\quad \hat m=\min(m_*,m_c),\quad
+ d'=m_c-\hat m,\qquad G^-=G_z-(C_z)_+d_0.
+\]
+In \eqref{affine} we can replace $m_*$ by $\hat m$ if the
+coefficient $F$ of $V_0$ still unused in \eqref{retained} satisfies
+\begin{equation}
+  a k_0 F\ge l(C_\nu)_+\qquad\text{whenever }d_0>0.\label{floor}
+\end{equation}
+Indeed if $m_*>m_c$ then $d_0>0$ and
+$-\Delta\ge ak_0(m_*-m_c)$. Apply the floor just proved.
+For the unmodified primary bound it suffices to require
+$B_f[bl+a(1-l)]\ge zl$, by $d k_0=1-l$.
+The new upper bound is at most $G^- -(C_z)_+d'+zD_j$.
+For all $d_0$ we also have
+\begin{equation}
+ \Delta\le(\Delta_b)_++ak_0d'.\label{deltaplus}
+\end{equation}
+
+\newpage
+\sect{Using the third response}\label{feedback}
+Keep the best row $i$ of terminal query 1 and let $j$ be
+a mixed row obtained from $i$ as follows. At each finite stage the LP
+with row $i$ fixed was infeasible. Let $Q_C=\max_k C_{ik}$.
+There are a mixed row $j$ and a number $\mu$ such that, for every column
+mixture $Y'$,
+\begin{equation}
+ i^\top C Y'+\mu(i^\top R Y'-j^\top R Y')
+       \le Q_C-E(1+\mu). \label{successor}
+\end{equation}
+Here we identify $i$ with its unit vector. Indeed the maximum violation
+of the row deviation constraints and the single column constraint is
+strictly positive for every $Y'$. Apply minimax, normalizing by the
+weight of the column constraint. That weight is positive since $i$
+is best at the terminal query. The ratio of the total row weight to this
+weight is $\mu$, and $j$ is the normalized row mixture. Testing a best
+column gives $\mu\ge E/(1-E)$, so the row weight is positive as well.
+Testing the terminal query gives $E(1+\mu)\le1$.
+
+Pass to a subsequence with $\mu$ convergent, keeping the same notation.
+Include $j$ in the weak limits of Section 2. That argument applies to any
+sequence of rows.
+In particular, for any list of responses $r=0,1,2$, including
+the mixed list 1, the limiting payoffs satisfy
+\begin{equation}
+  1-V_{r,i}\ge e(1+\mu)-\mu(1-U_{r,i})
+       +\mu(1-U_{r,j})\quad\text{a.e.} \label{bothrows}
+\end{equation}
+This follows from $Q_C\le1$ by averaging and weak convergence.
+
+\lead{The feedback weight.}
+Use $\nu=\nu_h$, $G=G_\nu$, the revised $\mathcal R,g_1$ of Section~\ref{master}, and
+$\delta=\delta_{i,\nu}$. Compute, from the label,
+\begin{align*}
+ y&=0.95Y_\nu,\qquad J_0=B_0(y),\quad P_0=c_1(\nu H(y)-L_s y),
+ \quad A_p=L_s b/D(y)^2,\\
+ a'&=(g_1-J_0)/e,\quad g'=\max(0.01,a'+9/(4P_0)),
+ \quad h'=\max(0.01,a'+J_0),\\
+ s_0&=\xi\min\left\{0.113,\frac{2}{g'+\sqrt{(g')^2+4h'}},
+ \frac{4P_0}{(P_0+3)^2},\frac1{P_0+3},
+ \frac{6k_\nu(y)}{5P_0 A_p},\frac1{5J_0}\right\},\\
+ D_1&=5P_0/6,\quad
+ D_0=\max\left\{0,\min\left(0.83P_0,
+ s_0\mathcal R+\frac{s_0}{1+s_0}(P_0+2-s_0J_0)\right)\right\},\\
+ s&=s_0\min\{1,(D_1-\lambda)_+/(D_1-D_0)\},\qquad
+ \theta=s/(1+s).
+\end{align*}
+Here $0<P_0<P_\nu\le P$ by integrating $c_1k_\nu$ up to $y$.
+The weight is continuous on the compact label box with the cutoff
+of Section 2, since $D_1>D_0$ and the stationary roots vary continuously. For rational labels all quantities are algebraic.
+The algebraic convention of Section~\ref{master} applies at every label.
+\newpage
+\lead{A pointwise bound when $\lambda\le D_1$.}
+Write $\ell=\ell_i$, $R_*=R_i$, $D_s=1+sJ_0$ and
+$t_0=P_0-s\lambda J_0\ge\lambda$ by $sJ_0\le1/5$. Define
+\[
+ L(\lambda)=\lambda+\theta\left[P_0-D_s+3-
+             (D_s+9/(4P_0))\lambda\right].
+\]
+We claim that
+\begin{equation}
+ 1-V_{1,i}+t_0\ell\ge e(1+L(\lambda)).\label{third}
+\end{equation}
+For fixed $s$, $L$ is the tangent at $2P_0/3$ to the convex function
+$F_s(q)=q+\theta(P_0-D_s q)(1+1/q)$ for $q>0$.
+Thus $L(\lambda)\le F_s(\lambda)$ when $\lambda>0$.
+Also $L(\lambda)\le1+\lambda$ by $s(P_0+3)\le1$.
+We have $L(0)\le2\sqrt{sP_0}-s\le P_0$ since
+$s(P_0+3)\le 2\sqrt{sP_0}$. At $q=P_0/D_s$ we have
+$L(q)\le F_s(q)=q$. By linearity $L(\lambda)\le t_0$.
+
+Call $q$ a gain at slope $r$ if $1-V_{1,i}+r\ell\ge e(1+q)$.
+We may increase the slope or take convex combinations of valid pairs.
+Equation~\eqref{mixed} gives gain $\lambda$ at slope $\lambda$,
+even with $1-V_{2,i}$ added to the right side.
+Equation~\eqref{bothrows} gives gain $\mu$ at slope $\mu$.
+This proves the claim if $s=0$ or if $\mu\ge t_0$ by interpolation.
+For $s>0$ use $1-U_{2,i}\le\ell/\theta$ in \eqref{bothrows}
+to obtain the additional pair
+\[
+       (r,q)=(\lambda+\mu/\theta,\ 1+\lambda+\mu).
+\]
+If this slope is at most $t_0$, the claim follows immediately.
+Otherwise, for $\mu\le\lambda$, interpolate the additional pair
+with $(\lambda,\lambda)$ to slope $t_0$. The gain is
+$\lambda+\theta(t_0-\lambda)(1+1/\mu)\ge F_s(\lambda)$.
+
+It remains that $\lambda<\mu<t_0$ and $\lambda+\mu/\theta>t_0$.
+Interpolate with $(\mu,\mu)$ instead. Put $q=(\mu+s\lambda)/(1+s)$.
+The resulting gain is
+\begin{align*}
+ \mu+\frac{s(t_0-\mu)(1+\lambda)}{\mu+s\lambda}
+ &=(1+s)q-s\lambda-s(1+\lambda)
+   +\frac{\theta(1+\lambda)[P_0-s\lambda(J_0-1)]}{q}.
+\end{align*}
+For fixed $q$ the last expression is concave in $\lambda$ on $[0,q]$.
+At $q$ it is $F_s(q)$, and at zero it is at least
+$2\sqrt{sP_0}-s$ by the arithmetic-geometric mean inequality.
+The endpoint values dominate $L$, proving \eqref{third}.
+
+\newpage
+\lead{Integrating on a shorter interval.}
+Consider the cumulative distribution on $[0,y]$
+\[
+ \mathcal W(Q)=\frac{\nu H(Q)}{D_w(Q)},\qquad
+ D_w(Q)=L_s Q+\frac{P_0-\rho J_0+\rho B_0(Q)}{c_1}.
+\]
+It has endpoints 0 and 1. The denominator is positive and increasing.
+For $0\le Q\le y$ we have
+$k_\nu(Q)/A_0'(Q)\ge k_\nu(y)/A_p\ge\rho$ by
+$\lambda\le 5P_0/6$ and the definition of $s_0$.
+Indeed for $x\le0$, $k_\nu$ decreases and $A_0'$ is nondecreasing.
+For $x>0$ use
+\[
+ b\frac{k_\nu(Q)}{A_0'(Q)}
+ =\nu(b-2bQ-FQ^2)\left(\frac{D(Q)}{b+FQ}\right)^2-D(Q)^2 .
+\]
+The first product has positive decreasing factors by $H_1'>0$ and
+$F>x$, while $D$ increases.
+Hence the numerator of $\mathcal W$
+has derivative at least that of the denominator and stays below it
+up to equality at $y$. This proves monotonicity of $\mathcal W$.
+
+Compare \eqref{third} with \eqref{strong}. On substituting
+$U_1=1-\ell$ in the latter, its constant term from the square
+bracket is $J_0$. Thus
+\begin{align*}
+ e(1+L(\lambda))+\rho J_0
+ &\le \delta+L_s(QR_*'-R_*)+(P_0-\rho J_0+\rho B_0)\ell
+       +\rho\int_Q^y B_0'\ell\dd q\\
+ &\le \delta+D_w R_*'-L_s R_*+
+       \frac{\rho}{c_1}\int_Q^y B_0'R_*'\dd q .
+\end{align*}
+Integrate against $\mathcal W'$. The coefficient of $R_*'(Q)$,
+after exchanging integrals, is exactly
+\[
+ D_w\mathcal W'-L_s(1-\mathcal W)+
+       (\rho/c_1)B_0'\mathcal W=(D_w\mathcal W)'-L_s=k_\nu.
+\]
+The part of $\int k_\nu R_*'$ beyond $y$ is nonnegative. We conclude from
+\eqref{main} that
+\begin{align*}
+ G/e &\ge 1+L(\lambda)+s\mathcal R-s\lambda a'\\
+ &=1+s\mathcal R+\theta(P_0+2-sJ_0)
+   +\lambda[1-sa'-\theta(D_s+9/(4P_0))].
+\end{align*}
+The last bracket is nonnegative since after multiplication by $1+s$
+it is at least $1-sg'-s^2 h'\ge0$. At $s=s_0$ this proves
+\begin{equation}
+ G\ge e(1+D_0).\label{high}
+\end{equation}
+Otherwise $\lambda\ge D_0$. Substitute $D_0$ for $\lambda$ in
+the last lower bound, keeping $s$ fixed. The result is concave in $s$,
+because after taking out the affine terms the coefficient of $s/(1+s)$ is
+\[
+ P_0+2+J_0+D_0(J_0-1-9/(4P_0))\ge P_0+3-9/4>0.
+\]
+At both $0$ and $s_0$ the bound is at least $1+D_0$,
+so \eqref{high} holds throughout the taper. For $\lambda>D_1$
+we have $s=0$ and proceed differently.
+
+\newpage
+\sect{Bounds when the feedback is zero}\label{low}
+Suppose $\lambda>D_1$, hence $s=0$. Choose $d_0$ as in
+Section~\ref{master} with the indicated primary guard. Thus in \eqref{main} at $z$ one may use $G^-$ in place of $G_z$. Write
+$\delta_0=d_i(0)$, so $0\le\delta_0\le\delta$.
+Apply \eqref{successor} to terminal query 1 and use \eqref{bothrows}
+on the history. This gives
+\begin{align}
+ \mu(e+D_j)&\le be+\delta_0,\label{mu}\\
+ 1-V_{1,i}&\ge e(1+\mu)+\mu(\ell_j-\ell_i)\quad\text{a.e.}\label{rowj}
+\end{align}
+In detail, the limiting column payoff at the terminal query for row
+$i$ equals $T_1(0)-bh_1=1-e(1+b)-\delta_0$.
+Define the nonnegative slack
+\[
+ S_r=w-e\mu-V_{r,i}-\mu(U_{r,i}-U_{r,j}),\quad r=0,1 .
+\]
+Then
+\begin{equation}
+ \mu(e+D_j)+\int_0^{Q_0}(H'S_0+K'S_1)\dd Q=be+\delta_0.
+ \label{slack}
+\end{equation}
+
+\lead{A lower bound on the deficit.}
+Use \eqref{strong} at $\nu=z$, \eqref{rowj} and $c_1\ell_i\le R_i'$ to get
+\[
+ (\mu+c_1L_s Q)R_i'-c_1 L_s R_i
+ \ge c_1[e(1+\mu)-\delta+\mu\ell_j].
+\]
+Divide by $(\mu+c_1 L_s Q)^2$ and integrate the derivative of
+$R_i/(\mu+c_1 L_s Q)$. Using $Q\ge q$ in the last term yields
+\[
+ R_i(Q)\ge c_1 Q\left(e+\frac{e-\delta}{\mu}\right)
+ +c_1\mu\int_0^Q\frac{\ell_j(q)}{\mu+c_1L_s q}\dd q.
+\]
+Integrate against $-k_z'$ on $[0,Y]$.
+Since $k_z(Y)=0$ and $R_i(0)=0$, \eqref{main} implies
+\begin{equation}
+ G^-\ge\delta+P\left(e+\frac{e-\delta}{\mu}
+       +\frac1p\int_0^Y k_z\ell_j\frac{\mu}{\mu+c_1 L_s Q}\dd Q\right).
+ \label{two}
+\end{equation}
+Also $1-V_{1,i}\ge e(1+\lambda)-\lambda\ell_i$ by \eqref{mixed}.
+The same calculation with $\mu$ replaced by $\lambda$ and no $\ell_j$
+term, together with \eqref{main}, gives
+\begin{equation}
+ G^-\ge\max\left\{\delta,\ \delta+P\left(e+\frac{e-\delta}{\lambda}\right)\right\}.
+ \label{one}
+\end{equation}
+
+\newpage
+\lead{Case split.}
+For $\lambda\le P$ the maximum in \eqref{one} is at least
+$e(1+\lambda)$, by comparing $\delta$ with $e(1+\lambda)$.
+As $\lambda>D_1$ and $G_z\ge G^-$, this gives $G_z> e(1+D_1)$.
+If $\lambda>P$ and $\delta\ge e$, \eqref{one} gives
+$G^-\ge e(1+P)$. Therefore it suffices to consider
+\[
+ \delta<e,\qquad G^-<e(1+P).
+\]
+Equations~\eqref{two} and \eqref{one} imply
+$G^--Pe>\delta\ge0$, and both $\mu$ and $\lambda$ are at least
+\[
+ \frac{P(e-\delta)}{G^--Pe-\delta}\ge\frac{Pe}{G^--Pe}\ge
+ M_*:=\min\left\{1.6,\frac{Pe}{\max(10^{-6},G^--Pe)}\right\}>0.
+\]
+Hence $1-V_{1,j}\ge(1+M_*)(e-\ell_j)$ by \eqref{mixed} when
+$\ell_j\le e$, and by nonnegativity otherwise.
+
+\lead{The scalar cost.}
+Set $v=\delta/e$ and $I=\int_0^Y k_z\ell_j\mu/(\mu+c_1 L_s Q)\dd Q/p$.
+For $B'>0$ define
+\begin{equation}
+ \mathcal C_{B'}(T_*,r_*)=\min_{0\le v\le1}
+ \left\{ev+P\left[e+(e+T_*+r_*v)\frac{1-v}{B'+v}\right]\right\}.
+ \label{cost}
+\end{equation}
+If $D_j+bI\ge T_*$, then $G^-\ge\mathcal C_b(T_*,0)$.
+Indeed by \eqref{mu} we have
+$(e-\delta)/\mu\ge(e+D_j)(1-v)/(b+v)$,
+and $(1-v)/(b+v)\le1/b$ in \eqref{two}.
+One may always take $T_*=0$.
+
+For $E'=e-Pr_*>0$ put $V=P(1+B')(e+T_*-B'r_*)/E'$.
+The expression being minimized is $E'[v+V/(B'+v)]-P[T_*-r_*(1+B')]$.
+Its minimum by differentiation is
+\[
+ \mathcal C_{B'}(T_*,r_*)=\begin{cases}
+ P(e+(e+T_*)/B'),& V\le (B')^2,\\
+ e(1+P),& V\ge(1+B')^2,\\
+ E'(2\sqrt V-B')-P[T_*-r_*(1+B')],&\text{otherwise}.
+ \end{cases}
+\]
+The last expression is a valid lower bound whenever $V\ge0$,
+by the arithmetic-geometric mean inequality.
+
+\lead{A short test.} Put $q_s=\min(1,\pi/Y)$. If
+\begin{equation}
+ M_*z b\ge q_s(1+M_*)(M_*+c_1 L_s Y),\label{guard1}
+\end{equation}
+we may use $T_*=[q_s e(1+M_*)-G^-]/z$ when positive.
+Indeed use \eqref{strong} without its last term and $R_j\ge0$ to get
+\[
+ (1+M_*)(e-\ell_j)\le\delta_{j,z}+L_s Q R_j'.
+\]
+Average with density $k_z/p$ and multiply by $q_s$. As
+$q_s L_s Q/p\le1$, the resulting right side is at most
+$\delta_{j,z}+\int_0^Y k_z R_j'\le G^-+zD_j$ by \eqref{main}.
+Rearranging and using \eqref{guard1} gives $D_j+bI\ge T_*$.
+
+\newpage
+\sect{Using the slack in the second row inequality}\label{joint}
+We strengthen \eqref{two} by using part of $H'S_0$ in
+\eqref{slack}. There are two parts of the history to use. On the
+first we change the integration weights for row $i$ and keep the
+corresponding deficit of row $j$. On the last we use the term
+$\Gamma V_{0,i}$ retained in \eqref{retained}. The following choices
+serve only the proof and may vary from box to box.
+
+\lead{A density for an initial interval.}
+Take $b<\nu<z$ passing the tests of Section~\ref{master}. Choose
+$0<t_*<Y$, set $N(Q)=zH(Q)-L_sQ$, $N_*=N(t_*)$,
+$L_*=c_1 L_s t_*$ and require
+\begin{equation}
+ N_*(\nu H'(t_*)-L_s)\ge L_s t_* k_z(t_*).\label{guard2}
+\end{equation}
+Then $t_*<Y_\nu$ and $L_s Q k_z/N_*\le k_\nu$ up to $t_*$,
+since $(\nu H'-L_s)/(zH'-L_s)$ is nonincreasing there.
+Define
+\[
+ \nu\omega_0(Q)=
+ \begin{cases}
+ k_\nu(Q)+L_s[1-N(Q)/N_*]-L_s Q k_z(Q)/N_*,& Q\le t_*,\\
+ k_\nu(Q),&Q>t_* .
+ \end{cases}
+\]
+Thus $0\le\omega_0\le H'$ and $\int\omega_0=p_\nu/\nu$, by
+integrating $(QN)'$. Use $\omega=\tau_0\omega_0$ for
+$\tau_0\in\{0,1/2,1\}$. Set
+\[
+ \beta=\int\omega=\tau_0p_\nu/\nu,\qquad
+ J_*=\int\omega(1-U_{0,j}),\qquad
+ \bar\ell=\int_0^{t_*} k_z\ell_j\dd Q/N_* .
+\]
+Integrals without endpoints here and below are on $[0,Q_0]$.
+Integrate \eqref{strong} for row $j$ against $k_z/N_*$ through
+$t_*$. Use \eqref{mixed} and exchange integrals in $R_j$. We get
+\begin{align}
+ e+\lambda(e-\bar\ell)
+ &\le\delta_{j,\nu}+\int (k_\nu-\nu\omega_0)R_j'\dd Q\notag\\
+ &\le\delta_{j,\nu}+\int k_\nu R_j'\dd Q-\nu J_* .\label{auxpre}
+\end{align}
+The last inequality uses $R_j'\ge1-U_{0,j}$.
+For a test using only the last interval, omit $\nu,t_*$ and this
+auxiliary bound and take $\tau_0=\omega=\beta=J_*=0$.
+
+\newpage
+\lead{Changing the weights for row $i$.}
+Write $A_f,B_f,h,Q_B,Q_A$ for the primary values at $z$.
+Put $b_m=b-\eta_m$, $1000\eta_m\in\{-600,-599,\ldots,999\}$ for $\tau_0>0$ and $b_m=b-0.18$ otherwise.
+Require $b_m>0$. Put
+\[
+ r_p=P/(b_m M_*),\quad r_p\tau_0\le1,\qquad
+ V_p(Q)=r_p\int_0^Q\omega,\qquad \Phi=r_p\beta.
+\]
+When $\Phi=0$ use the original primary weights and $Q_B^p=Q_B$. Otherwise, start with
+the weights $A,B_1$ of Section~\ref{master} before freezing them,
+including $A_0,B_0$ on $[0,Y]$. Replace them by
+\begin{equation}
+ A^p=A-bV_p/D,\qquad B^p=B_1+aQ V_p/(HD).\label{pert}
+\end{equation}
+The first two primitives of \eqref{weights} are unchanged because
+$t=QK/H$. The third becomes $V_p$, and the fourth decreases by
+$(x/L_s+Q/H)V_p$.
+
+These weights start at $0,1$. Up to $Y$, $(A^p)'\ge(1-r_p\tau_0)A_0'$.
+Indeed $DV_p'-xV_p\le r_p\tau_0 L_s$. For $x\le0$ use
+$DH'-xH\le L_s$ by concavity, and for $x>0$ use
+$DH'\le L_s$ by $F>x$ and the formula for $H_1$.
+Also $Q/(HD)$ is increasing. On the first piece it is
+$(b+FQ)/(L_s(1-Q)D)$, on the last it is $1/[L_s(d-Q)]$,
+and on the line the derivative has sign $b\pi-xQ^2$, positive
+by matching at $Y_{\rm R}$ and the formula for $Y_{\rm R}$.
+Thus $(B^p)'\ge B_0'$ on the first piece and $B^p$ increases
+through $Y_{\rm R}$.
+
+For $Q\ge Y$, $V_p=\Phi$ and $(1-Q)A^p=HB^p-\Phi$, so
+$A^p$ remains positive and increasing until the new maximum of $B^p$.
+Compute that point $Q_B^p$ from \eqref{root}, replacing $\alpha$
+by $\alpha-ad\Phi/p$, which must be positive. Indeed the new
+$B^p$ on the last piece is the original expression plus
+$a\Phi/[L_s(d-Q)]$, giving exactly that change in the derivative.
+Require $Q_B^p<Q_A$. The root moves right, so $Q_B^p\ge Q_B$.
+Freeze $B^p$ there at $B_f^p$, put $h^p=z-bB_f^p$, then take
+$A^p=(h^pH-p)/(aQ)$ and freeze at its maximum $A_f^p$ at $Q_A^p$.
+As in Section~\ref{master}, the join is differentiable, $h^p>0$
+by $A^p>0$, and $Q_A^p\in[Q_A,Q_0)$ since $h^p\le h$.
+In particular $B_f^p\ge B_f$, $A_f^p\le A_f$.
+The same derivative arguments after freezing apply, with the third
+primitive starting at $\Phi$ with zero derivative.
+
+\newpage
+\lead{Cost of changing the fourth primitive.}
+The loss from a negative derivative of the fourth primitive
+is at most $\Phi\psi/[L_s(d-q_r)]$. One can take $q_r=Q_A$,
+or any $q_r\in[Y_{\rm R},Q_A]$ passing
+\begin{equation}
+ \frac{z\psi}{\max(D(q_r),D(Q_A))^2}-\frac{\pi}{q_r^2}
+ \ \ge\ \frac{\Phi\psi}{L_s(d-Q_A)^2}.\label{qrtest}
+\end{equation}
+Indeed $x/L_s+Q/H$ is positive and nondecreasing by concavity
+and its initial value $a/L_s$. On the last piece it equals
+$\psi/[L_s(d-Q)]$. The unmodified fourth primitive (extended without freezing through $Q_B^p$) is constant
+up to $Y_{\rm R}$ and thereafter, before freezing, has derivative
+$z\psi/D^2-\pi/Q^2$. Thus up to $\min(q_r,Q_B^p)$ we can
+charge the entire increase in $(x/L_s+Q/H)V_p$ since $V_{1,i}\le1$.
+From $q_r$ to $Q_B^p$ if this interval is nonempty, \eqref{qrtest}
+suffices. After $Q_B^p$ the fourth derivative is nonnegative.
+
+There is a useful reduction if $x\le0$, $\Phi>0$ and
+$Y_{\rm R}<q_r\le Q_B^p$. Put $h_r=q_r-Y_{\rm R}$.
+In this case subtract $\Phi c_r$ from the cost, where
+\[
+ c_r=\frac{h_r^2}{2}\min\left\{
+  \frac{2\pi}{\Phi q_r^3},\frac{\psi}{L_s(d-Y_{\rm R})^2h_r}\right\}.
+\]
+Indeed on $[Y_{\rm R},q_r]$ denote the original derivative by $D_o$
+and the subtracted derivative by $D_p$. The possible loss is at most
+$(D_p-D_o)_+=D_p-\min(D_o,D_p)$. The original derivative starts at
+zero and has derivative $-2xz\psi/D^3+2\pi/Q^3\ge2\pi/q_r^3$.
+Also $D_p\ge\Phi\psi/[L_s(d-Y_{\rm R})^2]$. Hence the minimum
+dominates $2\Phi c_r(Q-Y_{\rm R})/h_r^2$, proving the reduction
+by integration. Otherwise use $c_r=0$.
+
+For clarity, integrate the two raw inequalities as in Section~\ref{master}
+but now from zero, adding $T_1(0)=1+B-\delta_0$. Integration by
+parts gives the four modified primitive derivatives, plus
+$A_f^pT_0(Q_0)$. On $[0,Y]$ we keep the slack
+\[
+ \int_0^Y[(A^p)'E_0+(B^p)'E_1]\dd Q
+ \ \ge\ (1-r_p\tau_0)(\delta-\delta_0)
+\]
+by \eqref{deriv}. Since $E_0,E_1\ge0$ we may use $1-r_p$ instead.
+Thus on the left of the primary bound, in addition to
+$\delta+\int k_z R_i'$, we keep
+\begin{equation}
+ r_p\left[\int\omega V_{0,i}-(\delta-\delta_0)\right]
+  +\int_Y^{Q_0}\Gamma^p V_{0,i}\dd Q+A_f^p T_0(Q_0),\label{keep}
+\end{equation}
+where $\Gamma^p=(HB^p-(1-Q)A^p)'$ on $[Y,Q_0]$.
+On the right use the affine expression \eqref{affine} with
+the new final weights, adding the cost just proved.
+The total coefficient of $V_0$ in the last two terms of
+\eqref{keep} is $d B_f^p-l A_f^p-\Phi$.
+
+\newpage
+\lead{Weights on the last interval.}
+The following bound applies to $\Gamma$ and $\Gamma^p$ alike.
+For $Y_{\rm R}\le q\le Q_A$ put
+\[
+ g_p(q)=B_f^p+\frac{h^p H(q)-p}{a q^2H'(q)}
+                         -\frac{h^p(1-q)}{a q}.
+\]
+Both derivatives on $[q,Q_0]$ are at least $(g_p(q))_+ H'$.
+To see this, consider either pair of final weights, writing $B_*,h_*$
+for the corresponding constants, $A_*=(h_*H-p)/(aQ)$ before
+its own maximum, and $g_*$ for the same formula with those constants.
+Between the two freezing times the ratio to $H'$ is
+\[
+ g_*(Q)=B_*+A_*/(QH')-h_*(1-Q)/(aQ).
+\]
+It starts at zero and is nondecreasing since $A_*'\ge0$,
+$A_*\le h_*H'/a$ and $H''\le0$. After the second freeze
+the ratio is $B_*$ plus the final first weight divided by $H'$,
+also nondecreasing. Before the first freeze, $g_*(q)\le0$.
+Indeed wherever $A_*\ge0$ the same monotonicity proof works up
+to the first freeze. If $A_*<0$, use $h_*(1-Q)>aQB_*$
+at the first freeze by $g_*=0$ and positivity of $A_*$ there,
+and hence also earlier. Finally $g_*$ decreases as a function of
+$B_*$ at fixed $q$, since $bH-DqH'=L_s q^2>0$ on this piece.
+This proves the assertion, including the zero derivative region.
+
+Choose disjoint intervals $[q_i,q_i']\subset[Y_{\rm R},Q_0]$
+up to endpoints, with $q_i\le Q_A$. On each interval put
+\[
+ \omega_t(Q)=H'(Q)\min\left(1,
+ \frac{(g_p(q_i))_+ b_m}{P[1/M_*+(1-q_i)/(aq_i)]}\right).
+\]
+Set it to zero elsewhere. Define
+\[
+ r=\int\omega_t,\qquad r_D=\sum_i\frac{1}{q_i}
+           \int_{q_i}^{q_i'}\omega_t,\qquad
+ F_t=\frac P{b_m}\left(\frac r{M_*}+\frac{r_D}a\right).
+\]
+For every $0\le q'\le1/b_m$ we may retain, in either bound,
+\begin{equation}
+ \frac{Pq'}\mu\int\omega_t\left[1+\frac{\mu(1-Q)}{aQ}\right]
+                V_{0,i}\dd Q,\label{tail}
+\end{equation}
+since $\mu\ge M_*$. This uses at most $F_t$ of the total
+coefficient for the floor calculation.
+
+
+\newpage
+\lead{Comparing the two primary bounds.}
+Put $C^p=h^p-a k_0 A_f^p$,
+$C_m=(\min(C_z,C^p))_+$ and require $\min(C_z,C^p)\ge0$ if
+$\Phi>0$. For $d_0>0$ require
+\[
+ ak_0(d B_f-l A_f-\Phi-F_t)\ge l\max(0,C_z,C^p).
+\]
+This suffices for \eqref{floor} after reserving \eqref{tail} in
+both bounds. For $\Phi>0$ set
+\[
+ c_p=\frac{\psi}{L_s(d-q_r)}-c_r
+    +\frac{(B_f^p-B_f)(bw-e-bm_c)
+          +(A_f^p-A_f)(\Delta_b+ak_0 d_0)}{\Phi}.
+\]
+For $\Phi=0$ set $c_p=0$. Indeed in \eqref{affine} the difference
+of the two expressions evaluated at $m_c$, including the fourth
+primitive cost, is $\Phi c_p$. This follows by substituting
+$W=gm_0$, so the coefficient of the first final weight at $m_c$
+is $ae-fD_*+aW-ak_0m_c=\Delta_b+ak_0d_0$.
+Moving from $m_c$ to $\hat m$ saves at least $C_m d'$ for
+both bounds with $\Phi>0$. When $\Phi=0$ the original
+$G^- - (C_z)_+d'$ bound applies.
+
+Define and check
+\[
+ b_0=b-\frac{wr+\beta(w-c_p)}e\ge b_m,\qquad
+ C_m b_0/P-r_Dk_0\ge0 .
+\]
+Take $q'=(1-v)/(b_0+v)$ and $\gamma=Pq'/\mu\le r_p$.
+Mix the modified and original bounds with weights $\gamma/r_p$
+and $1-\gamma/r_p$, respectively. By \eqref{keep}, \eqref{tail}
+and the same integration as for \eqref{two}, we get
+\begin{align}
+ G^-\ge{}&ev+P\left(e+\frac{e-\delta}{\mu}+I\right)+C_m d'\notag\\
+ &+\gamma\left[\int\omega V_{0,i}-(\delta-\delta_0)-\beta c_p+
+ \int\omega_t\left(1+\frac{\mu(1-Q)}{aQ}\right)V_{0,i}\dd Q\right].
+ \label{jointmain}
+\end{align}
+The combination is taken only in the proof, after the actual values of
+$v,\mu$ have been fixed. No extra response queries are needed.
+
+\newpage
+\lead{Using the second row.}
+The supports of $\omega,\omega_t$ are disjoint and both densities
+are bounded by $H'$. Use them in \eqref{slack}.
+For $\omega$ use $U_{0,i}-U_{0,j}\le1-U_{0,j}$.
+For $\omega_t$ use $aQU_{0,i}\le(1-Q)V_{0,i}+\Delta$ by \eqref{raw}.
+With $D_+=(\Delta_b)_+$, \eqref{deltaplus} now gives
+\begin{align*}
+ &\mu\left[e(1-r-\beta)+D_j-J_*-r_D(D_++ak_0d')/a\right]\\
+ &\quad\le e(b+v)-w(r+\beta)-(\delta-\delta_0)
+    +\int\omega V_{0,i}
+    +\int\omega_t\left(1+\frac{\mu(1-Q)}{aQ}\right)V_{0,i}\dd Q.
+\end{align*}
+Consequently the square bracket on the last line of \eqref{jointmain}
+is at least the left side here minus $e(b_0+v)$.
+Use $\gamma e(b_0+v)=P(e-\delta)/\mu$ and $q'b_0\le1$.
+Writing $O=e(r+\beta)+r_D D_+/a$, we obtain
+\begin{equation}
+ G^-\ge ev+P[e+q'(e-O+D_j-J_*+b_0 I)]
+           +(C_m-P q'r_Dk_0)d'.\label{merged}
+\end{equation}
+For $\omega=0$ this gives the additional simple bound
+$G^-\ge\mathcal C_{b_0}(-O,0)$, since the last coefficient
+is nonnegative.
+
+\lead{The auxiliary bound.}
+For $d_0>0$ check \eqref{floor} for $\nu$ with all of
+$d B_f-l A_f$ at that parameter available. Put
+\begin{align*}
+ H_*&=\min\{(-C_\nu)_+,\ \nu(C_m b_0/P-r_D k_0)\},\\
+ G_*&=G_\nu-(C_\nu)_+d_0-H_*m_c .
+\end{align*}
+Use \eqref{affine} with $\hat m=m_c-d'$ in \eqref{auxpre}.
+The positive part of $C_\nu$ can be bounded at $m_c$ and the
+negative part by $-H_*\hat m$. Thus
+\begin{equation}
+ e+\lambda(e-\bar\ell)\le G_*+H_*d'+\nu(D_j-J_*).
+ \label{auxlast}
+\end{equation}
+By construction $P q'H_*/\nu\le C_m-P q'r_Dk_0$,
+which will cancel $d'$ in \eqref{merged}.
+
+\newpage
+\lead{Handling the two cases for $\bar\ell$.}
+If $\bar\ell>e$, apply the original \eqref{two}, since
+$bI\ge J_c:=e b N_* M_*/[p(M_*+L_*)]$.
+This gives $G^-\ge\mathcal C_b(J_c,0)$.
+
+For $\bar\ell\le e$, impose the remaining guard
+$d_m=\nu N_* b_0/p-M_*-L_*\ge0$.
+Use any $m(v)\in[M_*,M_*+d_m]$ with $m(v)\le\min(\mu,\lambda)$.
+Then
+\[
+ b_0 I\ge\frac{b_0 N_* m(v)}{p(m(v)+L_*)}\bar\ell
+                 \ge \frac{m(v)}\nu\bar\ell.
+\]
+Add this to \eqref{auxlast} after rearranging, obtaining
+\[
+ D_j-J_*+b_0 I\ge[e(1+m(v))-G_*-H_*d']/\nu .
+\]
+Substituting in \eqref{merged} eliminates $d'$ as promised.
+For $m(v)=M_*$ this yields $G^-\ge\mathcal C_{b_0}(T(M_*),0)$,
+where $T(m)=[e(1+m)-G_*]/\nu-O$.
+
+Alternatively put $D'=G^-/e-P\in(v,1)$ and
+$F_m(v)=P(1-v)/(D'-v)$, a convex increasing lower bound on both
+slopes by Section~\ref{low}. Use
+\[
+ m(v)=\max\{M_*,\min(m_1+s_1 v,M_*+d_m)\}.
+\]
+One option is $m_1=M_*$ and
+$s_1=\min(1/2,[M_*(M_*/P-1)]_+)$, since
+$F_m(0)\ge M_*$ and $F_m'(0)=F_m(0)(F_m(0)/P-1)$.
+Another is the tangent with
+$s_1=P(1-D')/(D'-v_0)^2$, $m_1=F_m(v_0)-s_1 v_0$
+for $v_0\in\{0.15,0.24,0.26,0.28,0.30,0.325,0.45\}$ with $v_0<D'$.
+It follows that
+\[
+ G^-\ge\min\{\mathcal C_{b_0}(T(m_1),e s_1/\nu),
+             \mathcal C_{b_0}(T(M_*+d_m),0)\}.
+\]
+For any auxiliary test the verifier takes the smaller of the bounds
+from the two cases for $\bar\ell$. Either simple test without an
+auxiliary bound can also be used alone.
+
+
+\newpage
+\sect{Charging the actual column payoff}\label{actual}
+The estimate on the fourth primitive in Section~\ref{joint} charges
+a loss using $V_{1,i}\le1$. We now use the gap $1-V_{1,i}$.
+This will change both the weight on $R_i'$ in the calculation leading
+to \eqref{two} and the denominator in the scalar cost.
+The initial and straight-segment improvements are optional and use $s=0$, $\Phi>0$, $F\ge0$.
+They use the same two response rows $i,j$.
+
+\lead{The initial interval.}
+Let $M_\omega(Q)=\int_0^Q\omega$ and define on $[0,Y]$
+\[
+ A_d(Q)=\frac{x}{L_s}+\frac QH
+       =\frac{x+(b+FQ)/(1-Q)}{L_s},\quad
+ d_p=(A_dM_\omega)',\quad h_b=\frac{b_m}{2p},
+ \qquad \mathfrak d=\min(d_p,h_b k_z).
+\]
+Thus $A_d$ is positive, increasing and convex, with
+$A_d'=(b+F)/(L_s(1-Q)^2)$. The fourth primitive was constant
+here before the perturbation and its change was $-r_p A_d M_\omega$.
+We can therefore retain $r_p\int_0^Y\mathfrak d(1-V_{1,i})\dd Q$
+in \eqref{keep}. To use this choice define
+$D_h(Q)=-H_1''(Q)=2bL_s(b+F)/(b+FQ)^3$, $q_d=0.95Y$, and require
+\begin{align*}
+ q_d&\ge Y_\nu,&
+ h_b(z-\nu)&\ge A_d(Y_\nu)+\beta A_d'(Y)\nu/L_s,\\
+ h_b k_z(q_d)&\ge\beta A_d'(Y),&
+ h_b z&\ge A_d(Y),\\
+ h_b z&\ge A_d(t_*)\left(1+
+       \frac{2L_s k_z(0)}{\nu N_* D_h(t_*)}\right).
+\end{align*}
+Up to $Y_\nu$ we have $k_z\ge(z-\nu)H'$ and $H'\ge L_s/\nu$,
+so $d_p\le A_d(Y_\nu)H'+\beta A_d'(Y)\le h_b k_z$.
+After that $d_p=\beta A_d'$, which is still below the cap through
+$q_d$. Hence
+\[
+ \int_0^Y\mathfrak d\dd Q\ge D_e:=\beta A_d(q_d).
+\]
+For $0\le\gamma\mu\le P/b_m$ the function
+$\bar k=k_z-\gamma\mu\mathfrak d/c_1$ is nonincreasing.
+Indeed $d_p'\ge A_d\omega'$. On $(0,t_*)$,
+$\omega'\ge-D_h-2L_s k_z(0)/(\nu N_*)$ by the formula for $\omega_0$,
+and elsewhere $\omega'\ge-D_h$ on each piece.
+The tests give $d_p'\ge-h_b z D_h=h_b k_z'$, and the only
+possible jump, at $t_*$, is upwards. Taking the minimum with the
+cap preserves the derivative bound and jump direction.
+Now $\gamma\mu h_b/c_1\le 1/2$, as needed.
+If the test is not used set $\mathfrak d=0$ and $D_e=0$.
+
+\newpage
+\lead{A further reduction on the straight segment.}
+This optional test uses $\Phi>0$, $x\le0$ and $F\ge0$.
+Write $y=Y+0.034(Y_{\rm R}-Y)$, $q=Y-H_c/\kappa_c$ as in \eqref{chguard3}, and set
+\[
+ \xi_c(Q)=(Q/H)'=\frac{p}{zH(Q)^2}\quad(Y\le Q\le Y_{\rm R}),
+ \qquad c_{\rm ch}=\frac{Y_{\rm R}}{H(Y_{\rm R})}-\frac y{H(y)}
+          =\int_y^{Y_{\rm R}}\xi_c(Q)\dd Q .
+\]
+Put $D_y=D(y)$, $D_R=D(Y_{\rm R})$ and $t_R=t(Y_{\rm R})$.
+Check
+\begin{align}
+ 2y&\ge Y_{\rm R}, &
+ K(y)-(y+\pi)K'(y)&\ge\Phi t_R,\label{chguard1}\\
+ b(L_s+x\Phi)&\ge \Phi\xi_c(y)L_sY_{\rm R}D_y, &
+ \frac{z\pi K(y)}{D_y(Y_{\rm R}+\pi)^2}
+    &\ge \Phi\xi_c(y)(1+L_st_R/D_R).\label{chguard2}
+\end{align}
+We show that in the modified bound alone the retained expression
+\eqref{keep} can be increased by
+\begin{equation}
+ \Phi c_{\rm ch}\big[\delta+L_s((1+c_1)Y-y-R_i(Y))\big].
+ \label{chraw}
+\end{equation}
+
+Suppress the subscript $i$ and write
+$M(Q)=\int_0^Q(U_0+t'U_1)\dd r$.
+On the whole interval through $Y_{\rm R}$ the unperturbed weights
+are $A=L_s Q/D$ and $B_1=1+L_st/D$, and the four primitives are
+$L_sQ,L_st,0,-1$. Consequently
+\begin{align*}
+ d_i(Q)&=1+A(\Delta-T_0)+B_1(B-T_1)-L_s M(Q),\\
+ d_i'&=A'E_0+B_1'E_1,\\
+ V_1&=1-d_i+L_s(QU_0+tU_1-M)+AE_0+B_1E_1.
+\end{align*}
+These follow by differentiation and substitution as in \eqref{point}.
+In particular $d_i(Q)\ge d_i(Y)=\delta$ on the segment.
+For $y\le Q\le Y_{\rm R}$,
+$M(Q)\ge (1+c_1)Y-R_i(Y)+\int_y^Q U_0\dd r$.
+Because $\xi_c$ decreases and $2y\ge Y_{\rm R}$,
+$Q\xi_c(Q)-\int_Q^{Y_{\rm R}}\xi_c(r)\dd r\ge0$.
+Exchanging the integrals and then using $U_0\le1$ gives
+\[
+ \int_y^{Y_{\rm R}}\xi_c(Q)\left(QU_0(Q)-\int_y^Q U_0(r)\dd r\right)\dd Q
+ \le y c_{\rm ch}.
+\]
+
+The charge for the fourth primitive used $V_1\le1$ on this segment,
+so we can retain $\Phi\int_y^{Y_{\rm R}}\xi_c(1-V_1)\dd Q$.
+The three remaining negative terms after substitution are covered by
+positive terms in the modified bound, by the following estimates.
+The derivative of the second primitive exceeds $zK'$ by
+\[
+ -p(K/H)'=L_s\xi_c[K-(Q+\pi)K']\ge \Phi\xi_c L_st .
+\]
+Indeed $K''=-2b\pi/(zQ^3)<0$, so the bracket increases, while $t\le t_R$.
+This pays for the term with $U_1$. Also,
+\begin{align*}
+ (A^p)'&=b(L_s+x\Phi)/D^2\ge\Phi\xi_c A,\\
+ (B^p)'&\ge B_1'\ge L_s t'/D
+ \ge \frac{z\pi K(y)}{D_y(Y_{\rm R}+\pi)^2}\ge\Phi\xi_c B_1.
+\end{align*}
+Here $t'=(Q/H)'K+(Q/H)K'$, and we used \eqref{chguard2}.
+Thus the previously unused terms $(A^p)'E_0+(B^p)'E_1$
+pay for the two terms involving $E_0,E_1$.
+This proves \eqref{chraw}.
+
+\newpage
+\lead{Combining the two reductions.}
+Let $\mathfrak d$ on $[0,Y]$ denote the density retained from the
+first interval in the fourth primitive cost, so that
+\[
+ 0\le\mathfrak d\le
+ \min\left\{\left[(x/L_s+Q/H)\int_0^Q\omega\right]',
+                        \frac{b_m k_z}{2p}\right\}.
+\]
+Here $\bar k=k_z-\gamma\mu\mathfrak d/c_1$
+is nonincreasing for the allowed $\gamma\mu\in[0,P/b_m]$.
+The zero density is always available. By the cap, $\bar k\ge k_z/2$.
+Write $D_I=\int_0^Y\mathfrak d\dd Q\ge D_e$, and check
+\begin{equation}
+ H_c=\Phi c_{\rm ch}L_s\le 0.01\kappa_c Y,\qquad
+ \kappa_c=\frac{2zbL_s(b+F)}{(b+FY)^3},\qquad
+ H_c<k_z(t_*).\label{chguard3}
+\end{equation}
+Thus $H_c=\kappa_c(Y-q)$ and $q\ge0.99Y$. Define
+\[
+ \eta_c=1-H_c/k_z(t_*),\qquad
+ I_* = \frac1p\int_0^{t_*} k_z\ell_j\frac{\mu}{\mu+c_1L_sQ}\dd Q.
+\]
+When this segment test is omitted take $c_{\rm ch}=H_c=0$,
+$\eta_c=1$.
+
+Mix the bounds as in \eqref{jointmain}. Write $U=e+(e-\delta)/\mu$
+and $h_c=\gamma\beta c_{\rm ch}L_s\le H_c$.
+By \eqref{rowj}, the first interval contributes at least
+\[
+ \gamma\int_0^Y\mathfrak d
+ \left[e(1+\mu)-\mu R_i'/c_1+\mu\ell_j\right]\dd Q .
+\]
+Combining with the $-h_cR_i(Y)$ term from \eqref{chraw} replaces
+$k_z$ by $\bar k-h_c$ in the integral against $R_i'$.
+Since $-k_z'\ge\kappa_c$ up to $Y$,
+\[
+ J_c'=\int_0^Y(h_c-\bar k)_+\dd Q
+ \le\int_0^Y (h_c-\kappa_c(Y-Q)/2)_+\dd Q
+ \le h_c^2/\kappa_c\le h_c(Y-q).
+\]
+Use $R_i'\le1+c_1$ on the negative part. On the positive part
+integrate the lower bound for $R_i$ preceding \eqref{two} against
+the negative derivative of the nonincreasing weight
+$k_+=(\bar k-h_c)_+$, or its Stieltjes measure. This gives
+\begin{align*}
+ \int_0^Y(\bar k-h_c)R_i'\dd Q
+ &\ge c_1U\left(p-\gamma\mu D_I/c_1-h_cY\right)
+        -(1+c_1)h_c(Y-q)\\
+ &\quad+c_1\int_0^Y k_+\ell_j\frac{\mu}{\mu+c_1L_sQ}\dd Q .
+\end{align*}
+We used $\int k_+\ge\int(\bar k-h_c)$.
+The last term together with $\gamma\mu\int\mathfrak d\ell_j$
+is at least $P\eta_c I_*$ since
+$k_++\gamma\mu\mathfrak d/c_1\ge k_z-h_c\ge\eta_c k_z$
+on $[0,t_*]$. Also $e(1+\mu)-\mu U=\delta$.
+
+In summary we use $U\le(G^--\delta)/P$ from \eqref{two}.
+Consequently in \eqref{jointmain} we may replace $I$ by $\eta_c I_*$
+and add
+\begin{equation}
+ \gamma\delta D_a+
+ \gamma\beta c_{\rm ch}L_s\big[(1+c_1)q-y-c_1Y G^-/P\big],
+ \qquad D_a=D_e+\beta c_{\rm ch}(1+Y/\pi).
+ \label{chfinal}
+\end{equation}
+Indeed $c_1Y L_s/P=Y/\pi$. The coefficient of the actual
+integral of $\mathfrak d$ is $\gamma\delta\ge0$, so its lower bound
+$D_e$ suffices.
+
+\newpage
+\lead{Applying the new estimate.}
+In this version first subtract
+\[
+ c_{\rm ch}L_s[(1+c_1)q-y-c_1Y G^-/P]
+\]
+from $c_p$, then compute $b_0$ and check all guards in
+Section~\ref{joint} with this updated value. Here $D_a\ge0$ by definition. Check $D_a<1$.
+Use
+\[
+ q'=\frac{1-v}{b_0+(1-D_a)v},\qquad
+ \gamma=Pq'/\mu.
+\]
+These choices are legitimate because $0\le q'\le1/b_0\le1/b_m$,
+$\mu\ge M_*$ and $\gamma\le r_p$. The proof of \eqref{jointmain}
+with the same mixing weights applies, with the term $\gamma\delta D_a$
+retained and $I$ replaced by $\eta_c I_*$.
+The rest of the argument for \eqref{merged} now uses
+\[
+ \gamma[e(b_0+v)-\delta D_a]=P(e-\delta)/\mu,
+ \qquad q'b_0\le1 .
+\]
+In particular the cancellation with $H_*d'$ only uses the latter
+inequality and is unchanged.
+
+If $\bar\ell>e$ use the original \eqref{two} and $J_c$ without
+modification. If $\bar\ell\le e$, replace $d_m$ by
+\[
+ d_m=\eta_c\nu N_* b_0/p-M_*-L_*\ge0.
+\]
+Then for each admissible $m(v)$,
+\[
+ b_0\eta_c I_*\ge\frac{b_0\eta_c N_*m(v)}{p(m(v)+L_*)}\bar\ell
+   \ge \frac{m(v)}{\nu}\bar\ell .
+\]
+The estimates of Section~\ref{joint} follow with the modified $q'$.
+For each resulting scalar test $\mathcal C_{b_0}(T_*,r_*)$ the new
+minimum is exactly
+\[
+ \boxed{\ \mathcal C_{b_0/(1-D_a)}
+ \left(\frac{e+T_*}{1-D_a}-e,\frac{r_*}{1-D_a}\right)\ }.
+\]
+This is just division of the numerator and denominator of the term
+multiplying $1-v$ by $1-D_a$ in \eqref{cost}. The condition $E'>0$
+is checked with the new slope. Both reductions can be omitted, in
+which case one recovers the original scalar test.
+
+\newpage
+\lead{Using the second slack on the straight segment.}
+We strengthen the joint bound by using part of $K'S_1$ in
+\eqref{slack}, alongside the $H'S_0$ terms of Section~\ref{joint}.
+This optional strengthening requires the preceding chord test with $x\le0$.
+For $(100 f_1,\ldots,100 f_N)$ choose either of the following lists
+\[
+ (9,16,23,31),\qquad (5,6,8,10,12,14,16,18,20,22,25,28,31,36).
+\]
+Set $s_0=y$, $s_{N+1}=Y_{\rm R}$, $s_h=Y+f_h(Y_{\rm R}-Y)$
+for $1\le h\le N$ and $\eta_0=0$.
+On $[s_h,s_{h+1})$ put $\sigma_s=\eta_h K'$ and set
+\[
+ \chi_s=\sum_{h=1}^N\eta_h(K(s_{h+1})-K(s_h)),\qquad
+ W_c=\beta\xi_c+\sigma_s,\qquad Z_c=\beta c_{\rm ch}+\chi_s .
+\]
+Extend $\sigma_s$ by zero elsewhere. For each $h=1,\ldots,N$ take
+the largest $\eta_h\in[0,1]$ satisfying
+\begin{align*}
+ b(L_s+x\Phi)&\ge r_p[\beta\xi_c(y)+\eta_h K'(s_h)]L_sY_{\rm R}D_y,\\
+ L_s y/[H(y)D_y]&\ge r_p\eta_h(1+L_st_R/D_R),\\
+ L_s\xi_c(s_h)[K(s_h)-(s_h+\pi)K'(s_h)-\Phi t_R]
+ &\ge \frac P{b_m}\eta_h K'(s_h)(1+L_st_R/M_*).
+\end{align*}
+Zero is admissible by the preceding guards and monotonicity of the
+last bracket. Thus $0\le\sigma_s\le K'$ and $\int_y^{Y_{\rm R}}W_c=Z_c$.
+Here $M_*$ is replaced by $M_l$ when the localized version is used below.
+
+To see where the new term enters, write $J_V$ for the square
+bracket in \eqref{jointmain}, using the original $c_p$ of Section~\ref{joint}.
+From \eqref{slack} and $H'\ge\omega+\omega_t$,
+\[
+ be+\delta_0\ge\mu(e+D_j)
+ +\int(\omega+\omega_t)S_0\dd Q+\int\sigma_s S_1\dd Q .
+\]
+Repeating the derivation just before \eqref{merged} gives
+\begin{align*}
+ J_V\ge{}&
+ \mu[e(1-r-\beta)+D_j-J_*-r_D(D_++ak_0d')/a]\\
+ &-e(b+v)+wr+\beta(w-c_p)+\int\sigma_s S_1\dd Q .
+\end{align*}
+After multiplication by $\gamma$, using $U_{1,j}\ge0$, this adds at least
+\[
+ \gamma\int \sigma_s(1-V_{1,i}-\mu U_{1,i})\dd Q
+      -\gamma e(1+\mu)\chi_s .
+\]
+Combine the first integral with the straight-segment calculation,
+using the mixture of the two primary bounds. The coefficient of
+$1-V_{1,i}$ is now $\gamma W_c$.
+
+\lead{Cost of changing the density.}
+Set
+\[
+ \mathcal D=\sum_{h=0}^{N-1}(s_{h+1}-s_h)
+ \left[\chi_s-\beta(y\xi_c(y)-c_{\rm ch})
+              -\eta_h s_{h+1}K'(s_{h+1})\right]_+ .
+\]
+This bounds the integral of the negative part of
+$QW_c(Q)-\int_Q^{Y_{\rm R}} W_c(r)\dd r$. Indeed the
+$\xi_c$ contribution before multiplication by $\beta$ starts at
+$y\xi_c(y)-c_{\rm ch}\ge0$ and has derivative $2\xi_c+Q\xi_c'>0$.
+Also $QK'$ is decreasing since
+$(QK')'=-(b\pi/Q^2+z+x)/z<0$.
+On the last interval $\alpha-K\le(Y_{\rm R}-Q)K'\le QK'$,
+so no penalty is needed there.
+
+\newpage
+The signed integral of the coefficient is $yZ_c$. Since
+$0\le U_0\le1$, the exchanged integral in the proof of \eqref{chraw}
+is at most $yZ_c+\mathcal D$ with the new density.
+
+The $E_0$ coefficient in either bound is at least
+$b(L_s+x\Phi)/D^2\ge\gamma W_c A$ by the first guard and
+$\gamma\le r_p$. Both $E_1$ coefficients are at least
+$L_st'/D$. The term with $\xi_c K$ in $t'$ suffices for
+$\gamma\beta\xi_c B_1$ by \eqref{chguard2}, and the term
+with $(Q/H)K'$ suffices for $\gamma\sigma_s B_1$ by the second guard.
+Finally, the second primitive in either bound has the same excess
+$-p(K/H)'$. On $[s_h,s_{h+1})$ this covers
+\[
+ \gamma W_c L_s t +\gamma\mu\sigma_s,
+\]
+using $\gamma\mu\le P/b_m$, $\mu\ge M_*$ and the last guard.
+Indeed after division by $\xi_c$ the excess increases, while
+$K'/\xi_c$ is decreasing since it is a positive constant times
+$b\pi(1+\pi/Q)^2-(z+x)(Q+\pi)^2$. For $Q<s_1$ the original
+chord guard suffices. These bounds pay for all three negative terms,
+including the additional $-\gamma\mu\sigma_s U_{1,i}$. In place of
+$\gamma/r_p$ times \eqref{chraw} we thus retain
+\[
+ \gamma Z_c\big[\delta+L_s((1+c_1)Y-y-R_i(Y))\big]
+      -\gamma e(1+\mu)\chi_s-\gamma L_s\mathcal D .
+\]
+No other part of $K'S_1$ is used.
+
+Apply the calculations of Section~\ref{actual} with
+$H_c=r_p Z_c L_s$, $h_c=\gamma Z_cL_s$,
+$q=Y-H_c/\kappa_c$, $H_c<k_z(t_*)$ and $\eta_c=1-H_c/k_z(t_*)$.
+The smallness test of \eqref{chguard3} is imposed only before
+this update.
+The proof of the negative-part bound uses only
+$h_c^2/\kappa_c\le h_c(Y-q)$ and still applies. In particular
+the recomputed $q$ is used algebraically, never as an integration limit.
+Starting with the original $c_p$ of Section~\ref{joint}, set
+\begin{align*}
+ D_a&=D_e+Z_c(1+Y/\pi),\\
+ b_0&=b-\big[wr+\beta(w-c_p)+
+  Z_cL_s((1+c_1)q-y-c_1Y G^-/P)-e\chi_s-L_s\mathcal D\big]/e,\\
+ O&=e(r+\beta+\chi_s)+r_D D_+/a .
+\end{align*}
+Indeed $-\gamma e\chi_s-\gamma L_s\mathcal D$ changes $b_0$ and
+$-\gamma\mu e\chi_s=-Pq'e\chi_s$ changes $O$.
+All later calculations apply with these substitutions,
+including the cancellation with $d'$ and the localized cost.
+Setting $\sigma_s=0$ recovers the preceding test.
+
+\newpage
+\lead{Using the size of the deficit.}
+For $v=\delta/e$ we may prove the contradiction separately on
+the intervals with endpoints $0,0.15,0.205,0.25,0.29,1$.
+Alternatively keep the first two intervals and divide $[0.205,1]$
+at $0.242,0.272,0.29,0.305,0.32,0.34$. Write $[v_l,v_h]$ for
+the interval in use. The original test corresponds to $[0,1]$.
+Use $D'=G^-/e-P$ and recall that every remaining failure has
+$v<D'<1$.
+
+First, for $v_l=0$ retain $M_l=M_*$. For $v_l>0$ replace $M_*$
+throughout the joint test by
+\[
+ M_l=\min\left\{1.6,
+ \frac{P(1-v_l)}{\max(10^{-6},D'-v_l)}\right\}.
+\]
+Indeed $\mu,\lambda\ge F_m(v)\ge F_m(v_l)\ge M_l$ by the
+monotonicity proved in Section~\ref{joint}. This applies to the
+construction of the modified weights and the last interval list,
+as well as to the two cases for $\bar\ell$.
+For $v_l>0$ we use the constant $M_l$ or the clipped tangent at
+$v_0$ from Section~\ref{joint}, with the clipping interval
+$[M_l,M_l+d_m]$. The additional line through $(0,M_*)$ is used only
+when $v_l=0$.
+
+Second, form $b_0$ with the chosen reductions, and require $b_0>0$.
+Define
+\[
+ B_l=\frac{b_0+(1-D_a)v_l}{1-v_l}.
+\]
+It suffices to require $B_l\ge b_m$ in place of $b_0\ge b_m$.
+Indeed the new $q'$ decreases in $v$, so $q'B_l\le1$.
+Thus all bounds using $q'\le1/b_m$ remain valid. In \eqref{merged}
+the coefficient $b_0$ of $I$ may be raised to $B_l$ when we put
+$\eta_c I_*$ in place of $I$, as that term is nonnegative and
+$q'B_l\le1$. Use $C_m B_l/P-r_D k_0\ge0$, use $B_l$ in $H_*$
+and set $d_m=\eta_c\nu N_* B_l/p-M_l-L_*$.
+The cancellation of $d'$ and the comparison with $m(v)\bar\ell/\nu$
+now follow exactly as before. The coefficient $b_0$ in the formula
+for $q'$ itself is unchanged, so the scalar cost still uses
+$b_0/(1-D_a)$.
+
+Finally minimize each cost only over $[v_l,v_h]$. In \eqref{cost}
+evaluate the original expression at $v_l$ if $V\le(B'+v_l)^2$,
+and at $v_h$ if $V\ge(B'+v_h)^2$. Otherwise use the square-root
+formula, which still gives a lower bound if a comparison is undecided
+but $V\ge0$. This follows from the sign of
+$1-V/(B'+v)^2$ in the derivative. All subintervals must pass for
+the same slope box. They may use different witnesses.
+
+\newpage
+\lead{A further integral for the auxiliary row.}
+This option uses $s=0$, $x\le0$ and an admissible $\nu$ in the
+auxiliary test. It allows $\tau_0=0$. Put $r_\nu=Y_\nu$ and take
+$t_v/Y\in\{0.92,0.90,0.88,0.85\}$ with $r_\nu\le t_v$.
+In this calculation write $t=t_v$ for the endpoint, distinct from
+the function $t(Q)$. On $[r_\nu,t]$ neither weight has been frozen
+since $Q_B\ge Y$. Define
+\begin{align*}
+ D_V(Q)&=\frac{\nu(H-QH')-p_\nu}{L_s Q^2},&
+ J&=\int_{r_\nu}^t D_V\dd Q=1-\frac{\nu H(t)-p_\nu}{L_s t},\\
+ T_D&=\frac{\nu(H(t)-tH'(t))-p_\nu}{r_\nu}.&&
+\end{align*}
+This is the derivative of the fourth primitive for row $j$.
+By concavity, $0\le L_s Q D_V\le T_D$ and $0\le J<1$.
+With $A_0,B_0$ extended to $Y$, require
+\begin{align*}
+ \frac{\nu H'(t)}{D(r_\nu)}&\ge J A_0'(t),\\
+ \frac{p_\nu[(1-t)D(t)H'(t)/H(t)^2+a/H(t)]-\nu a}{D(r_\nu)^2}
+      &\ge J c_1 A_0'(t).
+\end{align*}
+Then $A'\ge J A_0'$ and $B_1'\ge J B_0'$ on this interval.
+Indeed $A'=\nu H'/D-x(\nu H-p_\nu)/D^2$, the numerator of
+$B_1'$ decreases as in Section~\ref{master}, $D$ is nonincreasing
+and $A_0'=L_s b/D^2$ is nondecreasing.
+
+In \eqref{affine} the integration for row $j$ can retain on the left
+\[
+ \int_{r_\nu}^t [A'E_0+B_1'E_1+D_V V_{1,j}]\dd Q .
+\]
+These terms are separate from \eqref{retained}, so \eqref{floor}
+still uses the full coefficient there. Equations \eqref{deriv} and
+\eqref{point} hold through $Y$ with the extended $A_0,B_0$. Hence
+\[
+ V_{1,j}(Q)\ge 1-\delta_{j,\nu}+L_sR_j(r_\nu)-L_s Q R_j'(Q)
+            -\int_{r_\nu}^Q(A_0'E_0+B_0'E_1)\dd q .
+\]
+The derivative guards pay for the last integral when integrated
+against $D_V$. Thus the retained expression is at least
+\[
+ J[1-\delta_{j,\nu}+L_sR_j(r_\nu)]-
+    \mathcal V,\qquad
+ \mathcal V=\int_{r_\nu}^t D_V L_s Q R_j'\dd Q.
+\]
+Multiply the first line of \eqref{auxpre} by $1-J$.
+On $[0,r_\nu]$ we have $\nu\omega_0-k_\nu\le L_s$, so
+\[
+ (1-J)(k_\nu-\nu\omega_0)R_j'
+ \le k_\nu R_j'-\nu\omega(1-U_{0,j})+J L_s R_j'.
+\]
+Both densities vanish later. The last term integrates to
+$J L_sR_j(r_\nu)$, exactly covered above.
+
+\newpage
+\lead{Paying for the integral.}
+Define $S_v=1-U_{0,i}+c_1\ell_j$ and require
+\[
+ s_v=\frac{(w-a r_\nu/(1-r_\nu))_+}{M_l}-e\ge0,\qquad
+ g_v=\frac{J L_s t}{M_l(1-t)} .
+\]
+By $S_0\ge0$, $(1-Q)V_{0,i}\ge aQU_{0,i}-\Delta$,
+\eqref{deltaplus} and $\mu\ge M_l$ we have
+\begin{align*}
+ R_j'&\le S_v-e+(w-V_{0,i})/\mu\\
+ &\le s_v+\frac{D_++ak_0d'}{M_l(1-t)}
+       +\left(1+\frac{at}{M_l(1-t)}\right) S_v.
+\end{align*}
+Thus the first two terms cost at most
+$J L_s t s_v+g_v(D_++ak_0d')$ in $\mathcal V$.
+
+For the last term keep the exact identity
+$c_1\ell_i=R_i'-(1-U_{0,i})$. The differential inequality
+preceding \eqref{two} now has right side
+$c_1[e(1+\mu)-\delta]+\mu S_v$. In the integral against
+$\mathfrak d$ the same substitution replaces $c_1\ell_j$ by $S_v$.
+The lower bound for $R_i$ and the integration against the decreasing
+weight $k_+$ thus retain on $[r_\nu,t]$ at least
+\[
+ \int_{r_\nu}^t\left(k_++\frac{\gamma\mu\mathfrak d}{c_1}\right)
+           \frac{\mu S_v}{\mu+c_1L_s Q}\dd Q
+ \ \ge\ \frac{(k_z(t)-H_c)M_l}{M_l+c_1L_st}\int_{r_\nu}^t S_v\dd Q .
+\]
+This is disjoint from $[0,t_*]$ since $t_*<r_\nu$. As the auxiliary
+bound enters with multiplier $Pq'/\nu\le P/(B_l\nu)$, require
+\[
+ \frac{(k_z(t)-H_c)M_l}{M_l+c_1L_st}\ge
+ \frac{P T_D}{B_l\nu}\left(1+\frac{at}{M_l(1-t)}\right).
+\]
+This suffices to absorb the entire last term, also if the earlier
+reductions are omitted.
+
+\lead{Final substitutions.}
+Require $R_v=C_m B_l/P-r_Dk_0-g_vak_0/\nu\ge0$. Put
+\[
+ H_*=\min\{(-C_\nu)_+,\nu R_v\},\qquad
+ G_*=G_\nu-(C_\nu)_+d_0-H_*m_c+g_vD_+-J(1-L_sts_v).
+\]
+Write $\mathcal E=T_D[1+at/(M_l(1-t))]\int_{r_\nu}^t S_v\dd Q$.
+Combining the retained bound with \eqref{affine} as in \eqref{auxlast}
+gives
+\[
+ (1-J)[e+\lambda(e-\bar\ell)]\le
+ G_*+(H_*+g_vak_0)d'+\nu(D_j-J_*)+\mathcal E.
+\]
+Only upon substitution into \eqref{merged} do we cancel
+$Pq'\mathcal E/\nu$ against the additional integral for $i$.
+The definition of $R_v$ gives
+$Pq'(H_*+g_vak_0)/\nu\le C_m-Pq'r_Dk_0$, canceling $d'$.
+For $\bar\ell\le e$ use
+$T(m)=[(1-J)e(1+m)-G_*]/\nu-O$ and the slope
+$(1-J)e s_1/\nu$. The same $d_m$ suffices since $1-J\le1$.
+For $\bar\ell>e$ continue to use the unmodified $J_c$.
+If this option is omitted, put $J=g_v=0$ and omit its guards.
+
+\newpage
+\sect{Exact verification of the scalar contradiction}\label{verify}
+The accompanying \texttt{JointBound.cpp} is part of this computer-assisted
+proof. Use a C++17 compiler supporting signed 128-bit integers.
+\begin{verbatim}
+g++ -O3 -std=c++17 JointBound.cpp -o cert
+./cert
+\end{verbatim}
+The input to the verifier consists only of constants in its source.
+The first step checks a sufficient condition for $W_s<0$. Use
+$Z_0=bZ=1/[T(1+u)^2]$ and
+\[
+ \mathcal A=a Z_0 W=u^2[bX+(bw-e)bY_w]+fZ_0(bk-e)
+                                   -e[1+a(1+Z_0)] .
+\]
+Since $s\le0.113\xi$, $\lambda\le5$ and $g\ge1+c-f\ge X/Z$,
+\begin{equation}
+ aZ_0 W_s\le \mathcal A+0.9\xi(ag)Z_0/b .\label{shortcut}
+\end{equation}
+\lead{Small $b$.}
+For $0<b\le0.45$ the quantities $c$, $l$, $bX$, $bY_w$ and $bZ$ depend
+only on $u$. Thus the quantity $\mathcal A$ is affine in $b$ and we can test its
+extension at $b=0$ and its value at $0.45$.
+To bound $u$ on the whole half-line, put
+\[
+ v=\frac1{1+u},\quad h=1-v,\quad r=\frac{2h}{3},\quad
+ Y_v=v^2+vr,\quad d_v=\sqrt{h^2+vr}+\sqrt{Y_v},\quad
+ l=2(\sqrt{Y_v}-v)/d_v.
+\]
+Write $A_b=h^2/d_v^2-be h^2/(1-l)+(kb-e)Y_v l/(1-l)-e$.
+At $b=0$ test $\mathcal A$ multiplied by $v$, namely
+$vA_0-e h^2(v+r)$. At $b=0.45$ test $\mathcal A$ multiplied by $v^2$,
+namely $v^2 A_b+h^2((wb-e)Y_v-be)$. Both are negative on $[0,1]$
+by the interval test.
+
+\lead{All other slopes.}
+For $0.45\le b\le5$, $a\le5$ implies $0<u<4$.
+Use coordinates $(a,b)$ with $u=\sqrt{a/b}$. Cross each knot interval
+with $[0,1]$, $[1,1.1]$ and $[1.1,5]$ in $a$. Discard boxes with
+negative upper bound in \eqref{shortcut}. On boxes touching $a=0$
+use the direct upper bounds $c\le u$,
+$l\le2(\sqrt{1+c}-1)$, $Z_0\le1/(1-l)$,
+$ag/b\le u^2(1+c)+f$ and
+$\mathcal A\le u^2[1+(1+c)b]+fZ_0 b-e$ there.
+
+For every remaining box the verifier checks
+\begin{equation}
+ G_z<e(1+D_1),\quad G_{\nu_h}<e(1+D_0),\quad
+ W<0\quad\text{or}\quad G^-<\mathcal L,\label{triple}
+\end{equation}
+where the disjunction applies only to the third check.
+Here $\mathcal L$ is one of the cost lower bounds from
+Sections~\ref{low}--\ref{actual}. We also check \eqref{lineguard} if $\nu_h<z$.
+We have $D_1<P$. The first two checks exclude \eqref{high} and both
+initial cases of Section~\ref{low}.
+The remaining case has $s=0$, so requires $W\ge0$ and
+$G^-\ge\mathcal L$ for every applicable test.
+This gives the desired contradiction independently of $\lambda$.
+
+\lead{Witness choices.}
+The basic tests use \eqref{cost} with $B'=b$ and $T_*=0$ or the
+short test of Section~\ref{low}. The additional tests of Section~\ref{joint} use the following choices.
+\begin{enumerate}
+\item $1000\nu/z$ is an integer from 540 through 920.
+The values for $100t_*/Y$ are $12,14,16,18,20$ or $24,28,32,36$.
+For \eqref{qrtest} use
+$q_r=Y_{\rm R}+\sigma_r(Q_A-Y_{\rm R})$ with
+$1000\sigma_r$ chosen among the integers $40$ through $200$, or take $q_r=Q_A$.
+\item Use an empty last interval list or put
+$q_i=Q_A-ih(Q_0-Q_A)$ for $h\in\{0.11,0.03,0.015,0.005\}$ and $ih\le0.66$,
+starting at $i=1$. Set $q_1'=Q_0$, and $q_i'=q_{i-1}$ for $i>1$.
+One may stop early, in particular before $q_i<Y_{\rm R}$.
+Integrate $H'$ by taking endpoint differences.
+\item The tests require the stated guards including $E'>0$
+in \eqref{cost}. A previous successful choice is sometimes
+tried first. Every acceptance checks the chosen witness over
+the full current box. The witness need not vary continuously,
+since it is used only in the proof.
+\end{enumerate}
+
+\newpage
+\lead{Interval arithmetic.}
+All real endpoints are enclosed by integers in units of $10^{-13}$.
+Products and divisions round outwards by signed floor and ceiling.
+Square roots are enclosed by checking integer squares. Floating point
+only initializes the integer square root or prints diagnostics.
+Every acceptance uses integer comparisons. Scaled endpoints are bounded
+by $10^{18}$, so their products fit in signed 128-bit integers.
+An inconclusive test causes another witness to be tried or the box
+to be split along its longer side. At depth 55 any unresolved box
+causes failure.
+
+For tighter bounds the verifier propagates partial derivatives in $a,b$
+by the sum, product, quotient and square-root rules. It intersects direct
+enclosures with the value at a central point plus the interval gradient
+times the displacement from that point. This follows by integration along the segment from the center. For a minimum or maximum with uncertain branch, take
+the hull of the derivative intervals. Along a segment the functions are
+absolutely continuous and this rule bounds derivatives almost everywhere.
+
+In \eqref{root} both the coefficient of $1/(1-v)^2$ and the right
+side have a decreasing effect on the root. Use 42 bisections on each
+extremal pair, updating the lower bound only on certified positive
+residual of left minus right, and the upper bound only on certified
+negative residual. The root interval is used directly to test
+$Q_B\ge Y_{\rm R}$ for auxiliary parameters. If this test is inconclusive
+or fails, use the guarded line formula or discard the candidate. In evaluating the composite $B_f$ its root derivative
+can be set to zero since the partial derivative of $B_1$ with respect to
+$v$ vanishes at the root. No intermediate derivative in this substitution
+is used to narrow a range before the complete expression for $B_f$.
+
+The same procedure applies to $B_f^p$ and to $M_s$ in Section~\ref{master}. In particular the extra summand used in $B_f^p$ is $a\Phi(1-xl_v)/[L_s(d-\psi l_v)]$.
+The tests $Q_B^p<Q_A$ and $q_r\le Q_B^p$ compare the root directly with the
+interval for $\psi Q/(dD(Q))$ at $Q_A$ or $q_r$.
+For indices $i\ge13$, the verifier distributes $h_r^2/2$ inside
+the minimum defining $c_r$, cancelling a factor $h_r$ in the second
+term. This avoids large intermediate derivatives.
+
+When verifying the high bound we may omit the outer maximum with
+zero in $D_0$ if the inner minimum is certified nonnegative. If
+$G_z<e$ and $\nu_h=z$, both upper bounds follow immediately since $D_0,D_1\ge0$.
+The verification visits $1\,634\,441$ nodes, including internal
+nodes and counting the small slopes once. The program accepts an
+optional argument $i$ to check just the small slopes and knot interval
+$i$ (zero based). The cache resets on each interval, so running
+all 30 intervals separately gives the same checks as the full run.
+The final contradictions are strict on the closed boxes, including
+their boundaries. The counts are from separate runs. The search was refined for some indices. The accompanying source
+uses the successful search for each index, including both partitions
+for indices 14 to 16.
+
+\lead{Checking the intervals for $v$.}
+In \texttt{trial}, \texttt{mode} 0 covers $[0,1]$ and modes 1 through
+5 cover the consecutive intervals with endpoints
+$0,0.15,0.205,0.25,0.29,1$.
+The variables \texttt{M} and \texttt{eff} are $M_l$ and $B_l$.
+Modes 6 through 12 cover the alternative seven parts of $[0.205,1]$
+and use the longer list of breakpoints for $\sigma_s$ when applicable.
+From mode 2 onward the extra line through $(0,M_*)$ is disabled.
+Success requires mode 0, modes 1--5 together, or modes 1, 2 and
+6--12 together, on the same box. Cached choices are tested again.
+The values \texttt{chiS}, \texttt{penalty}, \texttt{factor} and
+\texttt{GV} denote $\chi_s,\mathcal D,1-J$ and
+$g_vD_+-J(1-L_sts_v)$, respectively.
+
+\lead{Reading the computation.}
+The subroutine \texttt{low} returns true when the upper bound on
+$G^-$ minus the cost is strictly negative. The routine \texttt{pass}
+may also succeed using the preliminary contradiction. If a proposed
+test cannot be certified, a different test or a subdivision is required.
+Printed centers are for diagnostics only.
+\newpage
+\sect{Why the algorithm terminates in polynomial bit time}
+If unboundedly many stages could fail, even for different input games,
+Section 2 would give limiting payoffs satisfying all the necessary
+inequalities just contradicted. Hence some absolute stage bound works
+for every game. The algorithm need not know that bound. It tests successive stages and halts on the first feasible query. Each successful
+test is performed at the exact rational threshold $E$ on the original
+payoffs. In particular the limiting argument has introduced no positive
+slack into the asserted output guarantee.
+
+For every fixed stage all meshes, powers, and numbers of queries are
+absolute constants. The interval masses and feedback weights needed at trial vertices are
+computable to the prescribed accuracy independently of the game.
+The fixed-point computation enumerates finitely many simplices of
+dimension six and solves rational linear systems. Exact rational LPs
+of polynomial input size take deterministic polynomial bit time and
+admit polynomial-length rational outputs. There are $m$ initial fixed-row tests after relabelling. At each subsequent step all vector operations have
+polynomial cost and polynomial bit growth, since denominators of sums
+can be bounded by products of the summands' denominators. A constant
+number of compositions preserves both polynomial bounds, including total
+output length. This includes the one-action cases.
+\section*{\color{ink}Precision of the certificate}
+\small\lead{Reproduction data.}
+The small slopes need $123$ nodes. Each row below lists the five
+knot intervals in the indicated range, from left to right.
+{\small
+\[
+\begin{array}{c|rrrrr}
+i&\multicolumn{5}{c}{\text{Nodes per interval}}\\ \hline
+0\text{--}4&19\,363&5\,003&10\,217&16\,867&19\,509\\
+5\text{--}9&22\,141&119\,027&176\,639&63\,315&52\,987\\
+10\text{--}14&47\,851&54\,189&62\,159&83\,689&249\,713\\
+15\text{--}19&87\,473&44\,249&64\,465&37\,097&23\,977\\
+20\text{--}24&28\,547&168\,861&94\,931&32\,291&31\,891\\
+25\text{--}29&5\,771&2\,379&2\,723&3\,201&3\,793\\
+\end{array}
+\]
+}
+
+\lead{Scope of the computation.}
+All the checked inequalities concern only universal scalar variables.
+The box checks are rigorous even on shared faces of adjacent boxes.
+A failed choice of weights just calls for a different choice or a
+subdivision. Consequently, the choice of weights can even differ on the
+two sides of a face. The label-dependent distributions used by the
+algorithm are fixed in Sections 2, 3 and 6.
+Neither the number of boxes nor the depth of the verification
+is a bound on the number of queries needed to solve an input game.
+
+\lead{Limit of this parameter choice.}
+As a separate check, keeping the distributions and feedback formulas
+fixed but setting $e=0.17106$ fails at $a=0.94$, $b=0.92$.
+At this point the enclosures in units of $10^{-13}$ are
+\[
+\begin{array}{r|rr}
+ &\text{lower endpoint}&\text{upper endpoint}\\ \hline
+ W&2070121846141&2070121846178\\
+ G_z&2686922245617&2686922246398\\
+ P_0&6838468904987&6838468905224\\
+ G_z-e(1+D_1)&1498503177&1498503993
+\end{array}
+\]
+To check the point, set both numerators defining \texttt{e} to
+\texttt{1710600000000LL} in a separate copy.
+For an instance \texttt{bx} of \texttt{Box}, call
+\texttt{bx.pass(7, rat(94,100), rat(92,100))}.
+Immediately before the comparison with \texttt{D0}, read the
+integer endpoints of \texttt{W.r}, \texttt{OrigG.r}, \texttt{P0.r}
+and \texttt{range(OrigG - e*(1 + rat(5,6)*P0))}.
+Thus the preliminary test does not apply, and the
+first inequality of \eqref{triple} fails. This is a restriction of
+these sufficient conditions only.
+
+\lead{Dependencies.}
+The mathematical background used here consists of finite minimax,
+Brouwer's fixed-point theorem, weak sequential compactness on bounded
+sets in a Hilbert space, standard integration facts, and deterministic
+polynomial-time rational linear programming. No approximation guarantee
+for bimatrix games from another work is assumed.
+
+\end{document}

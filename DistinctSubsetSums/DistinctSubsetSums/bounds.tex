@@ -1,0 +1,1609 @@
+% XeLaTeX, run twice with Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=22mm,bottom=21mm,left=23mm,right=23mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]
+\setsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage{amsmath,amssymb,mathtools,array,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{132D45}
+\definecolor{jade}{HTML}{086558}
+\definecolor{wash}{HTML}{ECF6F2}
+\definecolor{copper}{HTML}{8A421D}
+\definecolor{muted}{HTML}{456476}
+\usepackage[colorlinks=true,linkcolor=jade,urlcolor=jade,unicode]{hyperref}
+\hypersetup{pdftitle={互异子集和问题的渐近上下界},pdfauthor={研究笔记}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}组合数论 \quad / \quad 互异子集和}
+\newcommand{\partnamecn}{阅读指引}
+\fancyhead[R]{\small\sffamily\color{jade}\hyperlink{guide}{\partnamecn\quad / \quad 目录}}
+\fancyfoot[L]{\small\sffamily\color{muted}研究手稿 \quad 2026 年 12 月}
+\fancyfoot[R]{\small\sffamily\color{muted}第 \thepage 页}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\baselinestretch}{1.25}
+\setlength{\emergencystretch}{1em}\raggedbottom
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\av}[2]{\langle #1\rangle_{#2}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\titleline}[3]{\pdfbookmark[1]{#1\space #2}{sec#1}\hypertarget{anchor#1}{}\label{pg#1}
+{\color{jade}\sffamily\bfseries #1\quad #3\par}
+{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{jade}\sffamily\large\bfseries #1\par}\nopagebreak}
+\newcommand{\tip}[1]{\par\medskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{ink}#1}}\endgroup\par}
+\newcommand{\key}[1]{\textcolor{copper}{\sffamily\bfseries #1}}
+\begin{document}
+\color{ink}
+
+\newcommand{\LIM}{\limsup_{n\to\infty}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ex}{\mathbf E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\pr}{\mathbb P}
+
+\newcommand{\grouphead}[2]{\renewcommand{\partnamecn}{#2}\pdfbookmark[0]{#2}{part#1}}
+\newcommand{\navrow}[3]{\noindent\hyperlink{anchor#1}{\makebox[29mm][l]{\sffamily\bfseries #2}#3}\nobreak\leaders\hbox to 5pt{\hss\textcolor{muted}{.}\hss}\hfill\nobreak\hyperlink{anchor#1}{\makebox[7mm][r]{\pageref*{pg#1}}}\par}
+\newcommand{\lowc}{(1+2.52\cdot10^{-5})\sqrt{2/\pi}}
+\newcommand{\upc}{\frac4{3^{5/3}}}
+\newcommand{\secondc}{\frac4{9^{2/3}}\left(\frac{z}{2(1-z)}-\frac5{12}\right)}
+
+\thispagestyle{empty}
+\pdfbookmark[0]{主要结论}{main}
+{\sffamily\bfseries\color{jade}组合数论\quad / \quad 研究手稿 \hfill 2026 年 12 月}\par
+{\color{jade}\hrule height 1.2pt}
+\vspace{7mm}
+{\sffamily\bfseries\fontsize{24}{32}\selectfont 互异子集和问题的渐近上下界\par}
+{\sffamily\large\color{muted}多步长的中点密度估计与三格外扩的相邻平均构造\par}
+\vspace{3mm}
+对正整数集 $A$，若不同子集的元素和总是不同，称 $A$ 为互异子集和集。记
+\[
+ f(n)=\min\{\max A: A\subset\Z_{>0},\ |A|=n,\ A\text{ 为互异子集和集}\}.
+\]
+二的幂给出可行集，故最小值存在。将两个子集消去公共元素可知，互异性等价于
+$\sum_{a\in A}\epsilon_a a=0$ 在 $\epsilon_a\in\{-1,0,1\}$ 中只有零解。反向只需将正、负系数分到两侧。
+
+\sub{定理 H \quad 下界的首项系数}
+\tip{\[
+ \liminf_{n\to\infty}\frac{\sqrt n\, f(n)}{2^n}
+   > c_-:=\lowc=0.797904667493797\ldots
+\]}
+对每个 $n$ 选一个达到 $f(n)$ 的集合，应用 H1--H12 针对任意集合序列的结论即可。相对于 $\sqrt{2/\pi}$，增益为 $2.52\cdot10^{-5}$，涵盖前稿的 $2.50\cdot10^{-5}$。
+
+\sub{定理 U \quad 上界的显式二阶项}
+设 $z$ 为 $z^3+z^2+3z-2=0$ 在 $(0,1)$ 中的唯一根，置 $c_+=4/3^{5/3}$。
+\tip{\[
+ \limsup_{n\to\infty}n^{1/3}\left(\frac{n^{1/3}f(n)}{2^n}-c_+\right)
+ \le c_1:=\secondc .
+\]}
+有 $c_+=0.640999809025514\ldots$ 和 $c_1=0.127662638177254\ldots$。由极限上、下界的定义，对所有充分大的 $n$ 同时有
+\[
+ \boxed{\quad c_-\frac{2^n}{\sqrt n}<f(n)
+ \le \left(\upc+0.127663\,n^{-1/3}\right)\frac{2^n}{n^{1/3}} .\quad}
+\]
+\key{结论的范围。}以上只给出渐近保证，没有指定起效的最小整数。指数仍相差 $1/6$，两个常数的最优性也尚未确定。本文为供独立审阅的证明稿，文末列出可复算的有限证书和仍需人工核查的推导。
+\newpage
+\hypertarget{guide}{}\pdfbookmark[0]{目录与证明路线}{road}
+{\color{jade}\sffamily\bfseries 阅读指引\quad / \quad 点击条目跳转，点击每页右上角返回\par}
+{\sffamily\bfseries\LARGE 目录与证明路线\par}
+\sub{第一部分 \quad 下界的反证法}
+\begingroup\setlength{\parskip}{3pt}
+\navrow{H1}{H1--H2}{归一化、正态替换与中点密度}
+\navrow{H3}{H3--H3d}{多步长耦合给出统计量的上界}
+\navrow{H4}{H4--H6}{端点傅里叶谱、热核与截断}
+\navrow{H7}{H7--H8a}{单个坐标的换位与逐阶误差}
+\navrow{H9}{H9--H10}{七阶多项式证书与宽窗下界}
+\navrow{H11a}{H11a--H12}{窄窗的奇偶损失与最终矛盾}
+\endgroup
+若最大元过小，中心附近的整数点几乎都被占用。对同一个带权平移量，H3d 从占用率推出上极限小于 $.252$，H12 从端点的平方谱推出下极限大于 $.252$。两端用到的步长参数不同，H12 在合并前比较两种概率。
+
+\sub{第二部分 \quad 上界的显式构造}
+\begingroup\setlength{\parskip}{3pt}
+\navrow{A0}{A0--A3}{相邻平均、局部递推与一次换向的损失}
+\navrow{B1}{B1--B3}{外扩顺序、比较轨道与访问计数}
+\navrow{B4}{B4--B7}{批次衔接、局部修正与累计平方误差}
+\navrow{C1}{C1--C3}{预算、取整、首项偏移的抵消}
+\navrow{D1}{D1--D4}{分流图、整数矩阵与互异性}
+\navrow{D5}{D5--D8}{初始化及辅助维数的控制}
+\endgroup
+先读 D1--D4 可看出前半程平均后的平方和为何控制 $f(n)/2^n$。A--C 估计这个平方和，D5--D8 则保证初值可达且整数化的开销足够小。
+
+\sub{复核附录}
+\begingroup\setlength{\parskip}{3pt}
+\navrow{V1}{V1}{两项积分的有理下界及舍入方向}
+\navrow{V2}{V2}{有限证书、程序入口与复核对象}
+\navrow{V3}{V3}{证明依赖与独立审阅清单}
+\endgroup
+\key{记号。}两部分独立使用局部记号。H3a--H3c 的括号编号 (C1)--(C5) 是下界的等式或不等式。无括号的 C1--C3 指上界章节。除另有说明，$\log$ 表示自然对数，带省略号的小数只供阅读。
+\newpage
+\grouphead{hl}{下界 · 中点密度}
+\titleline{H1}{用中点密度检验近满覆盖}{第一部分\quad /\quad 下界首项常数}
+设 $a_1,\ldots,a_n$ 为正整数，所有子集和互异。记
+\[
+ A=\max_i a_i,\quad \sigma^2=\sum_i a_i^2,\quad
+ r=A/\sigma,\quad \pi_i=a_i^2/\sigma^2,\quad
+ \rho_n=\sqrt{2/\pi}\,2^n/\sigma .
+\]
+\tip{\textbf{定理 H。}对任意这样的序列，
+\[
+ \boxed{\displaystyle
+ \liminf_{n\to\infty}\frac{A\sqrt n}{2^n}>
+     (1+2.52\cdot10^{-5})\sqrt{2/\pi}.}
+\]
+下面只用固定常数尺度的平移，保留误差项。所有有限小数表示精确有理数。}
+
+\sub{反设与归一化}
+记 $\delta=2.52\cdot10^{-5}$。若结论不成立，可取子列使左边比值收敛到至多 $(1+\delta)\sqrt{2/\pi}$ 的极限。均匀抽取 $x\in\{0,1\}^n$，置
+\[
+ S=\{\text{所有子集和}\},\qquad X=\sum_j a_jx_j,\qquad
+ t(z)=(2z-\textstyle\sum_j a_j)/\sigma .
+\]
+把 $N=2^n$ 个子集和排为 $s_1<\cdots<s_N$。由 $s_j-s_i\ge j-i$，
+\[
+ \sigma^2/4=\Var X=N^{-2}\sum_{i<j}(s_j-s_i)^2
+ \ge N^{-2}\sum_{i<j}(j-i)^2=(4^n-1)/12 .
+\]
+故 $r=O(n^{-1/2})$。可设 $\rho_n\to\rho$。因为 $\sigma\le A\sqrt n$，有 $\rho\ge1/(1+\delta)$。因最大标准化系数为 $r=o(1)$，独立有界符号和满足 Lindeberg 条件，故 $t(X)\Rightarrow N(0,1)$。长 $l$ 的归一化区间至多有 $l\sigma/2+1$ 个整数点，故极限密度不超过 $1/(\rho\sqrt{2\pi})$。在零点比较即得
+\[
+              \rho\le1,\qquad nr^2\le(1+\delta)^2+o(1).
+\]
+
+\sub{一个平移的统计量}
+给定方向 $i$、整数 $h$，令 $Y=X+ha_i$，$d=|h|a_i/\sigma$，$B=\{Y\in S\}$。在 $B$ 上设 $y$ 为 $Y$ 的唯一表示，定义
+\[
+ \eta_j=(-1)^{x_j+y_j},\quad s_i=(-1)^h\eta_i,\quad
+ v=\sum_j\pi_j\ind_{\{x_j=y_j\}},\qquad M=\tfrac12(t(X)+t(Y)).
+\]
+以下带 $\ind_B$ 的乘积在 $B$ 外定义为零。我们对同一个量
+\[
+     \Phi(v)=\frac{2-1/v}{\sqrt v}\,\ind_{\{v\ge .227\}}
+\]
+分别从整数点容量和傅里叶矩估计给出相反的界，中间保留位移权。在截断点以下直接定义为零。
+
+\newpage
+\titleline{H2}{两个端点决定中点密度的曲率}{第一部分\quad /\quad 任意固定平移}
+\sub{排除过小的未变方差}
+固定 $i,h$。若 $U=\{j:x_j=y_j\}$，则
+\[
+  2X+ha_i-\sum_j a_j=\sum_{j\in U}(2x_j-1)a_j .
+\]
+取 $\beta=.22705$，有 $H_2(\beta)+\beta<.9999$，其中 $H_2$ 为二元熵。由于 $X$ 决定 $x$，满足 $B$ 且 $|U|\le\beta n$ 的输入数至多
+$\sum_{j\le\beta n}\binom nj2^j=o(2^n)$。其余成功输入满足
+$v\ge1-(1-\beta)nr^2\ge .227$。因此被截掉的成功概率一致为 $o(1)$。
+
+给定 $i,h,B,y-x$，同步修改两侧未变位不影响平移等式，故这些位仍独立均匀，中点 $M$ 是这些位上独立符号乘 $a_j/\sigma$ 的和。对四阶导数有界的固定光滑检验函数，可把 $M$ 换成 $N(0,v)$，一致误差为 $O(\sum\pi_j^2)=o(1)$。这是逐项用正态替换后按三阶泰勒公式比较的结果。
+
+\sub{取极限并比较密度}
+对任意一列 $i,h$ 使 $d$ 有界，可再取子列使 $d$ 收敛，仍用 $d$ 记极限。同时成功且未截断的 $v$ 的次概率分布弱收敛到 $[.227,1]$ 上的 $\lambda$。由上述替换，成功中点的极限密度乘 $\sqrt{2\pi}$ 等于
+\[
+                     J(t)=\int v^{-1/2}\ee^{-t^2/(2v)}\dd\lambda(v).
+\]
+成功中点集等于 $t(S)+ha_i/\sigma$ 和 $t(S)-ha_i/\sigma$ 的交。它们位于同一网格。极限密度统一乘 $\sqrt{2\pi}$ 后，两者分别为 $\ee^{-(t\pm d)^2/2}$，并集密度至多 $1/\rho$。在小区间上先用容斥与包含关系，再用连续性，得
+\[
+       J(0)\ge 2\ee^{-d^2/2}-1/\rho\ge 1-d^2-\delta,\qquad
+       J(t)\le\ee^{-(t+d)^2/2}\quad(t\ge0).
+\]
+又 $J(0)\le1$。由 Jensen 不等式给出更精确的曲率限制。置 $J_0=J(0)$，$T=\int v^{-3/2}\dd\lambda$。若 $J_0>0$，则
+\[
+ J_0\e^{-t^2T/(2J_0)}\le J(t)\le\e^{-(t+d)^2/2}.
+\]
+若 $d>0$，令 $h_0=-2\ln J_0-d^2$，上式取任意小的 $t>0$ 知 $h_0>0$。再取 $t=h_0/d$，得
+\[
+     \int\Phi\dd\lambda=2J_0-T\le J_0(1-d^2/h_0).
+\]
+
+\newpage
+\titleline{H3}{随机步长与曲率上界}{第一部分\quad / \quad 对全部位移统一估计}
+记 $x=d^2$。上页估计给出
+\[
+           \int\Phi\dd\lambda\le \frac{2\delta}{x+2\delta}+x .
+\]
+事实上 $J_0=0$、$x=0$ 或 $x\ge1-2\delta$ 时直接用 $\Phi\le1$。其余情况下若上页括号为负则结论成立，否则以一代替前因子 $J_0$。由 $-2\ln(1-y)\le 2y+y^2/(1-y)$ 和 $J_0\ge1-x-\delta$，
+\[
+     h_0\le x+2\delta+\frac{(x+\delta)^2}{1-x-\delta}.
+\]
+把最后一项记为 $b$。用 $1-x/(x+2\delta+b)\le 2\delta/(x+2\delta)+x$ 即得，这等价于 $b\le(x+2\delta)(x+2\delta+b)$，由 $(x+\delta)^2\le(x+2\delta)^2$ 直接验证。此处 $x$ 只作临时标量使用。
+
+\sub{取方向与步长的平均}
+置 $D=.019$，$\tau=(r/D)^2$。按概率 $\pi_i$ 取方向 $i$，独立取两个均值为 $1/\tau$ 的泊松变量，令 $h$ 为它们的差。于是
+\[
+ F(z)=\E\e^{\ii h z}=\exp[-4\sin^2(z/2)/\tau],\qquad \E d^2\le2D^2.
+\]
+令 $b_i=a_i/A$，$z=|h|r/D$，则 $d=D b_i z$ 且 $z$ 依分布收敛于 $|N(0,2)|$。上面的非负上界对所有 $i,h$ 在加上 $o(1)$ 后一致成立。否则由 $\Phi\le1$ 只需考虑有界的 $d$，再取 H2 的收敛子列即得矛盾。故可以先将左侧乘以 $\e^{-12d^2/2}$，再取平均。
+
+令 $c=\sqrt{2\delta}/D$。利用 $\sum_i\pi_i/b_i^2=nr^2\le (1+\delta)^2+o(1)$，
+\[
+ \begin{aligned}
+ \LIM \E[\ind_B\Phi(v)\e^{-12d^2/2}]
+ &\le 2D^2+(1+\delta)^2\int_0^\infty
+                   \frac{c^2\e^{-z^2/4}}{\sqrt\pi(z^2+c^2)}\dd z\\
+ &\le 2D^2+(1+\delta)^2 c\e^{c^2/4}
+            \left(\frac{\sqrt\pi}2-\frac c2+\frac{c^3}{24}\right)
+              <.27219 .
+ \end{aligned}
+\]
+在积分中插入 $\int_0^\infty\e^{-t(z^2+c^2)}\dd t$ 代替分母的倒数，得到 $c\e^{c^2/4}\int_{c/2}^\infty\e^{-y^2}\dd y$。最后用 $\e^{-y^2}\ge1-y^2$ 处理删去的区间。
+
+\newpage
+
+\titleline{H3a}{从多个平移得到次可加性}{三点及多点约束\quad / \quad 短步长}
+对固定方向 $i$ 和任一整数步长 $h\ge0$，写
+\[
+ z=\frac{h a_i}{\sigma\sqrt\delta},\quad d=\sqrt\delta\,z,\qquad
+ G(z)=\frac{2}{2+z^2}+\delta z^2 .
+\]
+沿使 $z$ 有界的任意子列，按 H2 对有限多个步长再取共同子列，下文 $z,d$ 也表示它们的极限。记 $J_h(t)$ 为相应的极限中点密度，$T_h$ 如 H2 定义，并置
+\[
+ P_h=2J_h(0)-T_h,\qquad D_h=G(z)-P_h\ge0,\qquad
+ E_h=J_h(0)-(1-d^2-\delta)\ge0 .
+\]
+$P_h$ 是给定步长的 $\E_x[\ind_B\Phi(v)]$ 的极限。此节的 $D_h$ 表示损失量，和 H3 的固定参数 $D$ 不同。
+
+\sub{沿等差数列比较两个端点}
+对任意 $0,1$ 序列 $b_0,\ldots,b_k$，有
+$\sum_{j=1}^k b_{j-1}b_j\le b_0 b_k+\sum_{j=1}^{k-1}b_j$，
+由分成连续全一段可知。在归一化高度 $t-kd,t-(k-2)d,\ldots,t+kd$ 处取集合 $S$ 的指示函数。具体地，令起点在第一高度的小邻域内走遍整数网格，此后每步加 $ha_i$，求和再如 H2 先取极限、后缩小邻域，得
+\[
+ \sum_{j=1}^k J_h(t+(2j-k-1)d)\le
+ J_{kh}(t)+\sum_{j=1}^{k-1}\e^{-(t+(2j-k)d)^2/2}.                \tag{C1}
+\]
+每个相邻点对的中点测度都是同一测度的平移。这里在有限维中使用实际的 $d$，故无需把归一化网格点取整。
+
+\sub{保留曲率项}
+以下取 $t=1/10$、$2\le k\le 8$、$0\le z\le1$，记 $\beta=.227$。由 H2 的正态混合表示、$\e^{-x}\ge1-x$ 及 $\e^{-x}\le1-x+x^2/2$，有
+\[
+ \begin{aligned}
+ J_h(u)&\ge 1-d^2-\delta-u^2+\tfrac12u^2 P_h
+                    &&(|u|\le1),\\
+ J_{kh}(t)&\le 1-t^2+\tfrac12t^2 G(kz)+\frac{t^4}{8\beta}(2-G(kz)).
+ \end{aligned}
+\]
+第二式中先以 $T_{kh}/\beta$ 控制 $\int v^{-5/2}\dd\lambda$，再代入 $T_{kh}=2J_{kh}(0)-P_{kh}$，对系数均为正的 $J_{kh}(0),P_{kh}$ 用上界 $1,G(kz)$。
+
+\newpage
+\titleline{H3b}{短距离的增益与中距离的余量}{三点及多点约束\quad / \quad 两组独立估计}
+(C1) 左端各个高度的平方和为 $S_k=k(t^2+(k^2-1)d^2/3)$，右端内部高度的平方和为 $V_k=(k-1)(t^2+k(k-2)d^2/3)$。代入 H3a 的界，右端指数项展开到四次并将四次项的高度用 $t+(k-2)d$ 控制。由 $S_k-V_k=t^2+k(k-1)d^2$ 以及 $S_k\ge kt^2$ 整理得
+\[
+ \begin{aligned}
+ D_h&\ge U(z):=\max\{0,\max_{2\le k\le8}U_k(z)\},\\
+ U_k(z)&=G(z)-1+\frac{1-G(kz)}{k(1+(k^2-1)d^2/(3t^2))}
+             -\frac{(k+1)d^2+2\delta}{t^2}\\
+ &\qquad-\frac{t^2(k-1)}{4k}(1+(k-2)d/t)^4
+                    -\frac{t^2(2-G(kz))}{4k\beta}.
+ \end{aligned}                                                     \tag{C2}
+\]
+这是对 $0\le z\le1$ 的估计，以下改为 $1.42\le z\le16$。
+
+\sub{强化 H3 的单步长上界}
+置 $x=d^2$、$y=x+\delta$，$L=x+2\delta+y^2/(1-y)$。由 $J_h(0)=1-y+E_h$ 和对数导数，H2 中的 $h_0$ 满足 $0<h_0\le L-2E_h$。于是
+\[
+ P_h\le J_h(0)(1-x/h_0)
+    \le 1-x/L-2(1-y)xE_h/L^2 .
+\]
+这里 $1-x/L\ge0$。由 H3，$1-x/L\le G(z)$，又 $L\le(x+2\delta)/(1-y)$。故
+\[
+ D_h\ge A(z)\,e_h,\qquad
+ A(z)=2\left(\frac{z^2}{z^2+2}\right)^2(1-\delta(1+z^2))^3,
+ \qquad e_h=E_h/d^2.                                             \tag{C3}
+\]
+
+\sub{两个步长的耦合}
+取 (C1) 的 $k=2,t=0$，并用 $J_h(d)\ge J_h(0)(1-d^2)+d^2 P_h/2$。代入 $J_h(0)$ 和 $J_{2h}(0)$ 中的余量后整理得
+\[
+ D_h\ge H(z)+C(z)e_h-4e_{2h},\quad
+ H(z)=\frac2{2+z^2}-\frac1{z^2}+\delta(3z^2+2),\quad C(z)=2(1-d^2).
+                                                                    \tag{C4}
+\]
+\newpage
+\titleline{H3c}{对全部步长平均时保留奇数项}{三点及多点约束\quad / \quad 余量抵消}
+令 $I=[1.42,8]$，$I'=[1.42,16]$。可将 (C2)--(C4) 看成积分不等式。这里说明细节，以免仅在偶数步长上得到 (C4)。
+
+\sub{对步长取弱极限}
+任取一列 $i=i(n)$。网格间距 $\Delta=a_i/(\sigma\sqrt\delta)$ 趋于零。在 $[h\Delta,(h+1)\Delta)$ 内，以有限维数据定义分段常数函数 $D_n,e_n$，分别使用 $D_h,e_h$ 的公式，后者只在 $[1,17]$ 上定义。式中 $P_h$ 换成 $\E_x[\ind_B\Phi(v)]$，$J_h(0)$ 换成 $\E_x[\ind_B\ind_{v\ge.227}/\sqrt v]$，$z$ 用 $h\Delta$。$D_n$ 在 $[0,17]$ 上一致有界，$e_n$ 在 $[1,17]$ 上一致有界。再取子列，使它们对任意 $L^1$ 检验函数的积分收敛，记相应的弱星极限为 $D_0(z),e(z)$。这是有界函数列在有限区间上的弱星子列紧性，亦可先在可数稠密集上作对角选取。
+    
+H2 的子列论证表明 (C2)、(C3) 以及非负性界，对分段常数数据加上一致 $o(1)$ 误差即成立。否则选取违例，令 $z$ 及涉及的有限多个中点分布收敛，便与这些公式矛盾。取弱极限即得 $D_0\ge0$，且 $D_0\ge U$ 于 $[0,1]$，$D_0\ge A e$ 及 $e\ge0$ 于 $I'$，这里及下文均指几乎处处。
+
+\sub{混合相邻整数}
+对步长 $h,h+1$ 也可使用三个点的指示函数不等式。让端点中间高度中心为零，两个步长对应的归一化半距离都趋于同一 $d$。故极限中
+\[
+ J_h(d)+J_{h+1}(d)\le1+J_{2h+1}(0).
+\]
+实际中间点的高度趋于零，两个相邻点对的中点高度分别趋于 $-d,d$，且 $J$ 为偶函数。重复 (C4) 的代入，左端变成 $(D_h+D_{h+1})/2$，右端变成 $H+C(e_h+e_{h+1})/2-4e_{2h+1}$。在每格前半段用原来的 $h,h$，后半段用 $h,h+1$，最后一项恰为 $-4e_n(2z)$。取积分极限时，后半格上 $h+1$ 与 $h$ 数据的差贡献为零。事实上将积分变量平移一格，后半格仍为后半格，连续检验函数的变化一致趋零，再用稠密性即可。所以
+\[
+                   D_0(z)\ge H(z)+C(z)e(z)-4e(2z)\qquad(z\in I).
+                                                                    \tag{C5}
+\]
+
+\newpage
+\titleline{H3d}{两次使用余量的平均增益}{三点及多点约束\quad / \quad 上界完}
+仍取 $D=.019$。只考虑 $b_i=a_i/A\ge .99$ 的方向，再取子列使 $b_i\to b\in[.99,1]$。用 H12 首段的局部极限定理，$z=|h|\Delta$ 在有界区间上的点概率除以 $\Delta$ 一致趋于 $\sqrt\delta\exp(-\delta z^2/(4D^2 b^2))/(Db\sqrt\pi)$，单独忽略总概率趋零的零点。再乘 $\e^{-6d^2}$ 后所得密度至少为
+\[
+        f(z)=.149\exp\left[-\delta z^2\left(\frac1{4D^2\cdot.99^2}+6\right)\right].
+\]
+交换 $x,y$ 可知正负步长的贡献相同。由 $G-\e^{-6d^2}P_h=(1-\e^{-6d^2})G+\e^{-6d^2}D_h$，H3 中从 $\e^{-6d^2}P_h$ 放宽到 $G(z)$ 的平均损失至少为\par
+$\int_{[0,1]\cup I'} f(z)D_0(z)\dd z+o(1)$，其余区间用 H3 的一致上界。
+
+\sub{选择权重}
+定义 $w_0=0$，对 $j=0,1$ 定义
+\[
+ w_{j+1}(z)=\tfrac12\ind_I(z)\big[
+    f(2z)A(2z)+(C(2z)-A(2z))w_j(2z)\big],
+\]
+在 $I$ 外直接置零。由 $0\le A\le C\le2$ 及 $f$ 递减，$0\le w_1\le w_2\le f$。以 $f-w_2$ 乘 (C3) 的积分形式，以 $w_2$ 乘 (C5)，再以 $y=2z$ 换元。$e(y)$ 的总系数为
+\[
+      f(y)A(y)+(C(y)-A(y))w_2(y)-2w_2(y/2)\ge0\quad(y\in I').
+\]
+因此整个平均损失的下极限至少为
+\[
+            \int_0^1 f(z)U(z)\dd z +\int_I w_2(z) H(z)\dd z .
+\]
+此界对所选方向一致，因任意一列均可再取上述子列。
+
+方向权重之和至少为 $1-((1+\delta)^2-1)/(.99^{-2}-1)-o(1)>.997$，由 H3 的 $\sum\pi_i/b_i^2$ 界得到。附带程序 \texttt{lag\_bounds} 以有理区间下界计算这两个积分，在步长 $1/500$ 的各子区间上分别向下取整，所得分别大于 $.00435$ 与 $.01592$。因 $.997(.00435+.01592)>.02020$，有
+\tip{\[
+     \LIM\E[\ind_B\Phi(v)\e^{-6d^2}]<.27219-.02020<.252 .
+\]}
+
+\newpage
+\grouphead{hw}{下界 · 宽窗估计}
+\titleline{H4}{正的端点谱与两个中心弧积分}{第一部分\quad / \quad 傅里叶表示}
+令 $\gamma_i=a_i/\sigma$。下文 $\int$ 为圆周上对 $\dd\theta/(2\pi)$ 的积分。定义
+\[
+ \begin{aligned}
+  G_u(t)&=\e^{-ut^2/4},\qquad m_u=(1+u)^{-1/2},\\
+  f_{J,u}(\theta)&=2^{-n/2}\sum_x (-1)^{\sum_{j\in J}x_j}
+           G_u(t(X))\e^{\ii\theta(X-\sum a_i/2)},\\
+  \T&=\sigma^{-1}\partial_\theta,\qquad \mu_J=|f_{J,0}|^2 .
+ \end{aligned}
+\]
+若总和为奇数，居中谱为反周期函数，其模方、共轭乘积和分部积分的边界表达式仍为周期函数。由互异性，$\int\mu_J=1$。对各个固定 $u>0$，由 Parseval 公式和中心极限定理，一致于 $J$ 有
+\[
+ \int|f_{J,u}|^2\to m_u,\quad
+ \int|\T f_{J,u}|^2\to\frac{m_u}{4(1+u)},\quad
+ \int|\T^2 f_{J,u}|^2\to\frac{3m_u}{16(1+u)^2}.
+\]
+以下将 $f_{\varnothing,u}$ 简写为 $f_u$。
+
+\sub{中心弧的质量}
+在 $|\theta|\le2K/\sigma$ 上代入 $\theta=2w/\sigma$。固定 $K$，用有界收敛，再令 $K\to\infty$，得到
+\[
+ \lim_{K\to\infty}\lim_{n\to\infty}
+      \int_{|\theta|\le2K/\sigma}|f_u|^2
+ =\frac{\rho}{\sqrt{2\pi}}\int_\R|\E G_u(Z)\e^{\ii w Z}|^2\dd w
+ =\frac{\rho}{\sqrt{u+2}},
+\]
+其中 $Z\sim N(0,1)$。归一化后的 $w$ 密度为方差 $(u+2)/4$ 的中心正态密度。
+在同一弧上，$F(a_i\theta)=\exp[-4D^2 b_i^2 w^2]+o(1)$，误差对 $i$ 一致。用 $1-\e^{-hx}\ge x(1-\e^{-h})$ 于 $0\le x\le1$，并注意
+$\sum_i\pi_i b_i^2\ge1/(nr^2)$，可得
+\[
+ \liminf_{n\to\infty}\E_i\int(1-F(a_i\theta))|f_u|^2
+ \ge\frac{1-(1+2D^2(u+2))^{-1/2}}{(1+\delta)^3\sqrt{u+2}}.          \tag{H1}
+\]
+
+\sub{为什么需要两种窗}
+在 $u=12$ 时，用非负平方进行七阶矩估计。在 $u=144$ 时，用 (H1) 控制出现错误奇偶符号的平移。两个计算都使用同一个换位公式。
+
+\newpage
+\titleline{H5}{热核乘子及其导数}{第一部分\quad / \quad 控制接近极点的角度}
+本页固定方向 $i$，记 $C=\cos(a_i\theta/2)$、$S=\sin(a_i\theta/2)$，$\gamma=\gamma_i$，$\lambda_i=\gamma_i^2/\tau\le D^2$。置
+\[
+ y=4C^2/\tau,\quad l_i=F(a_i\theta-\pi)=\e^{-y},\quad
+ p_i=1-l_i,\quad g(y)=\int_0^1\e^{-ty}\dd t,\qquad
+ U_i=\frac{4 S^2}{\tau}g(y).
+\]
+则 $0\le U_i\le4/\tau$，$C^2U_i=S^2p_i$。定义 $W=\sum_i\pi_iU_i$。
+由 $(\T y)^2=4\lambda_i y S^2$，$\T^2y=2\lambda_i(S^2-C^2)$ 得
+\[
+ |\T l_i|\le .86D,\qquad |\T^2p_i|\le2D^2.
+\]
+第一式用 $\max 2\sqrt y\e^{-y}=\sqrt{2/\e}$。第二式在固定 $y$ 后对 $S^2$ 为仿射表达式，只须检验 $S^2=0,1$，用 $|4y-2|\e^{-y}\le2$。
+
+\sub{两个标量估计}
+\[
+       \sqrt y\,g(y)\le 2/3,\qquad
+       2\sqrt y\,|g'(y)|\le g(y).                                 \tag{H2}
+\]
+第一式令 $b=\sqrt y$，在 $[0,3/2]$ 检验 $(1-2b/3)\e^{b^2}\le1$。导数在 $1/2,1$ 变号，且 $\e/3<1$。第二式化为 $2(1-y/(\e^y-1))\le\sqrt y$。只须考虑 $0<b<2$。函数 $\ln(1+2b^2/(2-b))-b^2$ 的导数符号与 $(b-1)(2b-3)$ 相同，且函数在 $0$ 取零，在 $3/2$ 取 $\ln10-9/4>0$。
+
+\sub{乘积导数}
+由 (H2)，$|\T g(y)|\le D g(y)$。当 $4C^2\le2$ 时，$S^2$ 的相对导数为 $O(r)$。在其余区域 $g(y)\le1/y$，前因子 $4S^2/\tau$ 的导数乘以 $g(y)$ 为 $O(r)$。因此对充分大的 $n$，
+\[
+ |\T W|\le 1.001D(W+.001),\qquad
+ W(\theta+t/\sigma)+.001\le\e^{1.001D|t|}(W(\theta)+.001).
+\]
+此外，直接微分并用 $yg'=l_i-g$，得到
+\[
+ \begin{aligned}
+ |\gamma U_iCS|&\le (4/3)D S^2,\\
+ 2\gamma\T(U_i CS)&=3\gamma^2 p_i S^2+4\lambda_i S^4(g(y)-2l_i).
+ \end{aligned}                                                     \tag{H3}
+\]
+
+
+\newpage
+\titleline{H6}{加权平方谱上的截断误差}{第一部分\quad / \quad 只估计超过阈值的部分}
+对 $j=|J|$ 和正整数 $q$，有
+\[
+ \int W^q\mu_J\le\prod_{a=0}^{q-1}(1+4D^2(j+a))
+                \le\exp[2D^2q(q-1+2j)].                         \tag{H4}
+\]
+由未加窗的乘积公式
+$f_{J,0}=2^{n/2}(-\ii)^{|J|}\prod_{i\in J}\sin(a_i\theta/2)\prod_{i\notin J}\cos(a_i\theta/2)$，
+对任意非负检验函数 $H$，在展开 $\int H W\mu_J$ 时，若 $i\notin J$，则 $U_i\mu_J=p_i\mu_{J\cup\{i\}}\le\mu_{J\cup\{i\}}$。若 $i\in J$，则 $\pi_i U_i\le4D^2$。递推时每次至多增加一个指标，从 $\int\mu_J=1$ 出发即得上式。
+用二项展开可知，$W$ 换成 $W+.001$ 后，(H4) 右端只需再乘 $1.001^q$。
+
+\sub{把估计转到高斯窗}
+若 $t\sim N(0,2u)$，则由特征函数，
+$f_{J,u}(\theta)=\E_t f_{J,0}(\theta+t/\sigma)$。
+对加权 $L^2$ 范数用积分三角不等式，再作变量平移并用 H5，得到
+\[
+ \begin{aligned}
+ \left(\int(W+.001)^q|f_{J,u}|^2\right)^{1/2}
+ &\le \E_t \e^{1.001Dq|t|/2}
+          \left(\int(W+.001)^q\mu_J\right)^{1/2}.
+ \end{aligned}
+\]
+这里 $\E_t\e^{b|t|}\le2\e^{ub^2}$。对 $q\ge2$、$h>0$，直接极大化 $(w-h)/w^q$ 给出 $(w-h)_+\le(h/q)(w/h)^q$。于是
+\[
+ \int (W-h)_+ |f_{J,u}|^2
+ \le\frac{4h}{q}\left(\frac{1.001}{h}\right)^q
+ \exp\!\left[D^2\left(2q(q-1+2j)+\frac{1.001^2u q^2}{2}\right)\right].
+                                                                    \tag{H5}
+\]
+
+
+\sub{宽窗使用的截断参数}
+取 $D=.019$、$u=12$、$0\le j\le6$、$h=1.85$、$q=106$。代入 (H5) 得
+\[
+                 \int(W-1.85)_+ |f_{J,12}|^2<10^{-12}.
+\]
+下文先将 $W$ 换为 $\min(W,1.85)$，再直接控制多出的这一项。在 $u=144$ 的窄窗里，将改用热方程在三个时刻调低矩的阶数。
+
+\newpage
+\titleline{H7}{一位换位公式}{第一部分\quad / \quad 用分部积分保留二阶误差}
+令 $i\notin J$。本页沿用 H5 的 $C,S,\gamma$。记 $H$ 为删去第 $i$ 位后的 $f_{J,u}$，即用其余 $n-1$ 位的总和居中，归一化因子改为 $2^{-(n-1)/2}$，尺度仍为 $\sigma$。对固定 $u>0$，$H$ 和 $\T H$ 的平方积分分别趋于 $m_u$ 与 $m_u/(4(1+u))$，结论一致于 $J,i$。删位后任意两个子集和之差均不可能等于 $\pm a_i$，故
+\[
+ \int S^2|H|^2=\tfrac12\int |H|^2,\qquad
+ \int S^2|\T H|^2=\tfrac12\int |\T H|^2.                          \tag{H6}
+\]
+对 $G_u$ 在删位高度处作 Taylor 展开，利用 $G'_u(t)=-utG_u(t)/2$，得
+\[
+  f_{J,u}=\sqrt2(C H-\gamma u S\,\T H)+O_{L^2}(\gamma^2),
+ \qquad
+  f_{J\cup\{i\},u}=-\ii\sqrt2 S H+O_{L^2}(\gamma).
+\]
+第二式取一次 $\T$ 导数仍有 $O_{L^2}(\gamma)$ 误差。以上误差可由删位子集和互异及 Parseval 逐项估计，所需乘以高度的高斯导数也有界。
+
+令 $V$ 为实的周期 Lipschitz 函数，$|V|\le b$，$V\le a$，$|\T V|\le b_1D$ 几乎处处成立，其中 $a,b,b_1\ge0$ 固定。由 $C^2 U_i=S^2p_i$ 消去首项，交叉项分部积分给出
+\[
+ \begin{aligned}
+ \mathcal R&=\int V(p_i|f_{J\cup\{i\},u}|^2-U_i|f_{J,u}|^2)\\
+ &=-2\gamma u\int\T(V U_i CS)|H|^2
+    -2\gamma^2 u^2\int V U_i S^2|\T H|^2+o(1).
+ \end{aligned}                                                       \tag{H7}
+\]
+带 $\sqrt{U_i}$ 的第一个展开式余项范数为 $O(r^2/\sqrt\tau)=o(1)$，其主项范数一致有界，所以可平方。由 $0\le l_i\le g\le1$ 得 $|g-2l_i|\le1$。代入 (H3) 及 (H6)，并用 $\gamma^2 U_i\le4D^2$，得到
+\tip{\[
+ \boxed{\displaystyle \mathcal R\ge
+ -D^2 m_u\left[2u(b+\tfrac23 b_1)+\frac{u^2}{1+u}a\right]+o(1).}       \tag{H8}
+\]
+该式的误差对上述界内的 $V$ 以及指标一致。}
+\newpage
+\titleline{H8}{把误差保留在每一阶的正测度上}{第一部分\quad / \quad 七阶矩的比较}
+本节固定 $u=12$、$D=.019$。写 $w=\min(W,1.85)$，$\bar m=(1+u)^{-1/2}$。按 $\pi$ 独立抽取 $k$ 个指标 $i_1,\ldots,i_k$，记 $I_k$ 为其集合。$\E_\ne$ 表示乘以互异示性函数后取平均，未作条件归一化。对连续函数 $T$ 记
+\[
+ L_{kj}[T]=\E_\ne\int T(w)\prod_{a=1}^j l_{i_a}
+                \prod_{a=j+1}^k p_{i_a}|f_{I_k,u}|^2,\qquad 0\le j\le k.
+\]
+对一列函数 $T=(T_j)_{j=0}^k$ 定义正线性泛函
+\[
+           \mathcal N_k[T]=\sum_{j=0}^k\binom kj L_{kj}[T_j].
+\]
+当 $k=0$，取空指标集。下文在 $\mathcal N_k$ 中，$j$ 表示所取的分量，写 $x=j/k$（仅用于 $k\ge1$）。例如 $\mathcal N_k[x]=\sum_{j=1}^k\binom{k-1}{j-1} L_{kj}[1]$。
+
+\sub{用一个带符号的平移产生各阶矩}
+由 $l_i+p_i=1$ 及指标重复的概率为 $O(r^2)$，对固定的 $k$ 有
+\[
+ \mathcal N_k[1]=\bar m+o(1),\qquad
+ \mathcal N_k[x]=
+ \E[\ind_Bs_i(2v-1)^{k-1}\e^{-u(M^2+d^2)/2}]+o(1).
+\]
+第二式只展开后 $k-1$ 个指标的 $1=l_i+p_i$，保留第一个指标的 $l_{i_1}$。对其展开特征函数并积分，只留下位移为 $ha_{i_1}$ 的点对，符号是 $(-1)^h\prod_{a\le k}\eta_{i_a}$。端点权的乘积正是式中指数因子。再用 $2v-1=\sum_j\pi_j\eta_j$ 即得。
+
+取多项式 $P(z)=\sum_{k=1}^7 P_{k-1}z^{k-1}$、$Q(w)=\sum_{k=1}^7 Q_kw^k$，系数见 H9b。令
+\[
+ \mathcal L=\E[\ind_Bs_i P(2v-1)\e^{-u(M^2+d^2)/2}].
+\]
+则有恒等式
+\[
+ \boxed{\displaystyle
+    \mathcal L=Q(1)\bar m+\sum_{k=1}^7\mathcal N_k[xP_{k-1}-Q_k]+o(1).} \tag{H9}
+\]
+下文将其中一些项从 $k$ 阶移到 $k-1$ 阶。在转移中保留误差的正负和它所在的分量，使各项能够抵消。
+
+\newpage
+\titleline{H8a}{一位换位的有符号估计}{第一部分\quad / \quad 保留梯度和正部}
+设 $V$ 为 H7 的实乘子，且 $V\le a$，$|\T V|\le D Z$，其中 $a\ge0$ 为常数，$Z$ 为一致有界的非负函数。记 $F_i^J=|f_{J\cup\{i\},u}|^2$，$V^+=\max(V,0)$。以下两式适用于 $y\ge0$，
+\[
+       l_i\le g(y)\le l_i+\tfrac12 p_i,\qquad
+       \sqrt y\, g(y)\le\tfrac12 l_i+\tfrac34 p_i .
+\]
+第一式对 $\e^{-ty}$ 用端点连线控制。第二式置 $b=\sqrt y$，化为
+$(4-3b)\e^{b^2}\le4-b$，这里的化简适用于 $b>0$。当 $b\ge4/3$ 时，原式由 $(1-\e^{-b^2})/b\le(3/4)(1-\e^{-b^2})$ 得到。对 $0<b<4/3$ 考察
+\[
+                 J(b)=\ln\frac{4-b}{4-3b}-b^2 .
+\]
+导数符号由 $4-16b+16b^2-3b^3$ 决定，三个根分别在 $(.39,.40),(.82,.83),(4,5)$ 内。故只须比较 $J(0)=0$ 和第二个根处的值，后者大于 $\ln2-.83^2>0$。这里 $\ln2\ge 2(1/3+1/81)$。
+
+\sub{从分部积分式得到逐点系数}
+在 (H7) 右端把导数按乘积法则展开。由 (H3)、(H6) 和 H7 的删位展开，得
+\[
+ \begin{aligned}
+ \mathcal R\ge{}&
+  2\lambda_i u\int V S^2(2l_i-g) F_i^J
+   -\gamma u\int(\T V)p_i(S/C) F_i^J\\
+ &-D^2\bar m\,\frac{u^2}{1+u}a+o(1).
+ \end{aligned}
+\]
+这里 $\gamma p_i S/C$ 在 $C=0$ 处连续延拓为零，绝对值至多 $2D\sqrt y\,g(y)$，故用 $F_i^J$ 替换 $2S^2|H|^2$ 的误差一致为 $o(1)$。又 $C^2l_i=\tau y\e^{-y}/4\le\tau/(4\e)$，$V(2l_i-g)\ge V l_i-V^+ p_i/2$。利用 $0\le\lambda_i\le D^2$ 得
+\[
+ \begin{aligned}
+ \mathcal R\ge{}&
+ 2uD^2\int\!\left[
+   l_i(V-Z/2)-p_i(V^+/2+3Z/4)\right]F_i^J\\
+ &-\bar m a\left[2u(D^2-\lambda_i)+\frac{D^2u^2}{1+u}\right]+o(1).
+ \end{aligned}                                                       \tag{H8a}
+\]
+其中 $2u(D^2-\lambda_i)$ 只在把 $\lambda_i V l_i$ 换为 $D^2 V l_i$ 时需要。对负的 $V$，这个替换本身即给出下界。
+
+\newpage
+\titleline{H9}{逐阶转移与有限不等式}{第一部分\quad / \quad 利用交换对称性}
+取 H9b 的多项式 $B_{kj}(w)$，$1\le k\le7$、$0\le j<k$。越界时该多项式及下面的 $Z_{kj}$ 均记为零。给定前 $k-1$ 个指标及角度，临时取相互独立的二元变量，第 $a$ 个取一的概率为 $l_{i_a}$，记总和为 $N$。置
+\[
+ \begin{aligned}
+ Z_{kj}(w)={}&1.001(w+.001)|B'_{kj}(w)|\\
+ &+.86\left(j|B_{kj}-B_{k,j-1}|+(k-1-j)|B_{kj}-B_{k,j+1}|\right),\\
+ V={}&\E_{\rm temp} B_{kN}(w),\qquad Z=\E_{\rm temp}Z_{kN}(w).
+ \end{aligned}
+\]
+于是 $|\T V|\le D Z$ 几乎处处成立。事实上，关于单个概率求偏导，所得为强制该位取一、取零时两值之差的条件平均。在每种取值中，对当前为一的 $N$ 位与当前为零的 $k-1-N$ 位分别使用相邻差，再用 $|\T l_i|\le.86D$ 和 H5 的 $|\T w|$ 界即得。还有 $V^+\le\E_{\rm temp}B^+_{kN}$。
+
+\sub{把最后一位移到较低一阶}
+由置换对称性和 $\binom kj (1-x)=\binom{k-1}j$，
+\[
+     \mathcal N_k[(1-x)B_{kj}]=\E_\ne\int V p_{i_k}|f_{I_k,u}|^2 .
+\]
+对右侧取 (H8a) 中 $i=i_k$，$J=I_{k-1}$。其中 $\int V U_i |f_{J,u}|^2$ 对最后一位求平均时，先允许重复，给出 $W$。减去重复项的损失至多对应 $4(k-1)D^2 V^+$，因为 $\pi_iU_i\le4D^2$。由 H6，$W$ 换成 $w$ 的损失至多 $10\cdot10^{-12}$，用到了 $|V|\le10$。故此项至少为
+\[
+ \mathcal N_{k-1}[w B_{kj}-4(k-1)D^2 B_{kj}^+]-10^{-11}.
+\]
+对 (H8a) 的 $l_i,p_i$ 项用对称性分别产生因子 $x,1-x$。最后一行的损失至多为 $A_k\bar m\,\Lambda+o(1)$，其中 $A_k$ 是 $B_{kj}$ 的非负上界，
+\[
+          \Lambda=D^2\left(\frac{u^2}{1+u}
+                  +2u\big(1-(1+\delta)^{-2}\big)\right).
+\]
+这里用到 $\E_i\lambda_i\ge D^2/(nr^2)$，删去互异限制只会增大非负损失的上界。
+
+\newpage
+\titleline{H9a}{证书的不等式与检验方法}{第一部分\quad / \quad 每个分量独立检验}
+从 (H9) 的 $k$ 阶中减去 $\mathcal N_k[(1-x)B_{kj}]$，再加上 H9 得出的下界。汇总从 $k+1$ 阶进入的项，得到如下系数，
+\[
+ \begin{aligned}
+ C_{kj}(w)={}&xP_{k-1}-Q_k-(1-x)B_{kj}+w B_{k+1,j}-4kD^2B_{k+1,j}^+\\
+      &+2uD^2\left[x(B_{k,j-1}-Z_{k,j-1}/2)
+                  -(1-x)(B_{kj}^+/2+3Z_{kj}/4)\right].
+ \end{aligned}
+\]
+于是
+\[
+ \begin{aligned}
+ \mathcal L\ge{}&Q(1)\bar m+\mathcal N_0[wB_{10}]
+                  +\sum_{k=1}^7 \mathcal N_k[C_{kj}]\\
+         &-\bar m\Lambda\sum_{k=1}^7 A_k-7\cdot10^{-11}+o(1).
+ \end{aligned}
+\]
+H9b 的系数在 $0\le w\le1.85$ 上满足
+\[
+ \begin{gathered}
+     -10\le B_{kj}\le A_k,\qquad w B_{10}\ge-1.2911,\\
+     (A_1,\ldots,A_7)=10^{-4}(1,1,85850,1,37710,1440,1090),\\
+     C_{kj}\ge-2\cdot10^{-5}\quad(1\le k\le7,\ 0\le j\le k).
+ \end{gathered}
+\]
+
+\sub{如何用有理数检验全部不等式}
+把区间等分为 $512$ 段。在每段上置 $w=37(i+t)/(20\cdot512)$，其中 $0\le i<512$，$0\le t\le1$。若代入后多项式为 $\sum_{a=0}^8 c_a t^a$，则其第 $b$ 个八次 Bernstein 系数为
+\[
+                     \sum_{a\le b} c_a\binom ba/\binom8a .
+\]
+在每个系数上计算上面的表达式，$wB$ 与 $(w+.001)B'$ 均先作多项式乘法。取正部或绝对值时，逐个系数取正部或绝对值，所得是相应函数的上界，因为 Bernstein 基非负且和为一。它们在 $C_{kj}$ 中的系数均非正，故给出下界。按 $k=1,\ldots,7$，所有 $j$、所有段及所有系数上所得的下界依次至少为
+\[
+                  -10^{-7}(55,\ 103,\ 89,\ 8,\ 4,\ 1,\ 1).
+\]
+这些整数界可由 H9b 直接复算。附带程序的 \texttt{broad\_transfer7} 只做整数运算。
+
+\newpage
+\titleline{H9b}{七阶正测度比较的系数表}{第一部分\quad / \quad 全部为精确整数}
+下列每行所列整数均须乘以 $10^{-7}$，按常数项到高次项排列。$P$ 的幂从零到六，$Q$ 的幂从一到七。表中 $B_{kj}$ 记为 $k,j$。未列出的高次系数均为零。
+\begingroup
+\renewcommand{\arraystretch}{1.12}
+\footnotesize
+\[
+\begin{array}{r|l}
+P&-4930755,91283596,-92670255,67759743,-37442610,13154080,-1098385\\
+Q&-17849305,90409693,-101100129,66968091,-37720819,11397374,-1088991\\
+\midrule
+1,0&-38246970,246300503,-600000000,398957534,330663684,-600000000,301359880,-51887868\\
+\midrule
+2,0&-91466604,90629125,6379095,-146727804,199935121,-111807153,22520425\\
+2,1&-91466604,170687678,99125193,-579816081,600000000,-246428842,35240179\\
+\midrule
+3,0&84361311,31907107,-193649989,243459840,-131819979,26143264\\
+3,1&79525378,100792273,-475349098,600000000,-321056979,62677529\\
+3,2&27941965,309824528,-600000000,75896051,309429132,-122417783\\
+\midrule
+4,0&-67294635,37315343,-10918400,722053,60537\\
+4,1&-73819388,97048168,-125571904,83853614,-19782236\\
+4,2&-67439132,75970463,-36157020,5346541,193155\\
+4,3&-68188968,156440775,-96174671,-2837873,10748250\\
+\midrule
+5,0&37554655,-11480249,1079255,3689\\
+5,1&37706847,-13988273,1599582,18036\\
+5,2&37706847,-16997424,1584437,391667\\
+5,3&37706847,-19624428,-5801909,4635071\\
+5,4&33207108,-3087456,-51315125,26048234\\
+\midrule
+6,0&-11415853,1071367,0\\
+6,1&-11091000,1284608,0\\
+6,2&-10604402,1603578,3\\
+6,3&-9795578,2132879,-196\\
+6,4&-8185278,3171558,18036\\
+6,5&-3661201,8294325,-3372099\\
+\midrule
+7,\,0\ldots6&1084294\\
+\end{array}
+\]
+\endgroup
+
+\sub{与中点曲率函数的比较}
+写 $p(v)=P(2v-1)$，则在 $.227\le v\le1$ 上
+\[
+       p(v)\le(2-1/v)\sqrt{12+1/v},\qquad
+       vp(v)^2\le2.41^2(1+12v).                                    \tag{H13}
+\]
+记 $H(v)=v^3p(v)^2-(2v-1)^2(12v+1)$，$K(v)=2.41^2(1+12v)-vp(v)^2$。将下列每个区间等分为 $256$ 段，按 H9a 的公式取各自多项式次数的 Bernstein 系数，全部非负，
+\[
+ \begin{array}{c|cccc}
+ \text{多项式}&H&-p&-H&K\\\midrule
+ \text{区间}&[.227,.5]&[.227,.52]&[.52,1]&[.227,1].
+ \end{array}
+\]
+于是在 $.5$ 左侧利用 $p\le0$ 和 $H\ge0$，右侧先用 $p\le0$ 再用 $-H\ge0$，即得第一式。程序中的 \texttt{broad\_comparison7} 检验这四组符号。
+
+\newpage
+\titleline{H10}{宽窗下界与窄窗换位}{第一部分\quad / \quad 两个端点权的作用}
+在 H4 的中心弧上，固定 $K$ 时 $W=o(1)$ 一致成立，因为各 $\tan^2(a_i\theta/2)=o(1)$。于是 $\mathcal N_0[wB_{10}]$ 在此弧上的贡献趋零。在其余部分用 $wB_{10}\ge-1.2911$。先令 $n$ 再令 $K$ 趋于无穷，H9a 的总估计给出
+\[
+ \begin{aligned}
+ \liminf\mathcal L\ge{}&
+        \left(Q(1)-7\cdot .000020-\Lambda\sum_{k=1}^7 A_k\right)\bar m
+                 -7\cdot10^{-11}\\
+ &-1.2911\left(\bar m-\frac1{(1+\delta)\sqrt{14}}\right)>.2784 .
+ \end{aligned}                                                       \tag{H10}
+\]
+末尾的数值下界对 $0\le\delta\le2.52\cdot10^{-5}$ 都成立。
+
+\sub{负系数的舍入方向}
+这里 $\bar m=1/\sqrt{13}$。将同一因子前的系数合并，记
+\[
+ T=Q(1)-7\cdot.000020-\Lambda\sum A_k-1.2911<0 .
+\]
+令 $s_b=10^{-16}\lfloor\sqrt{10^{32}b}\rfloor$。则 (H10) 右端至少为
+\[
+ \frac{T}{s_{13}}+\frac{1.2911\,s_{14}}{14(1+\delta)}-7\cdot10^{-11}
+ >.27846725 .
+\]
+第一项使用 $1/\sqrt{13}$ 的上界，第二项利用 $1/\sqrt{14}=\sqrt{14}/14$ 的下界。代入 H9a--H9b 中的整数，以上比较只需乘去正分母。程序 \texttt{broad\_bound7} 同时检查 $T$ 的符号和较保守的 $.2784$ 阈值。
+
+\sub{从宽窗到窄窗}
+目前估计的是带符号量 $\mathcal L$。在事件 $s_i=-1$ 上，丢掉符号会引入一个由 $Q_0(v)$ 控制的误差，见 H12。为使误差足够小，下一步在端点高度上采用更窄的高斯权，并把乘子的导数余量保留到对方向取平均之后。
+\newpage
+\grouphead{hn}{下界 · 窄窗估计}
+\titleline{H11a}{用热方程分段降低矩的阶数}{第一部分\quad / \quad 窄窗的非中心弧}
+以下到 H11d 将 H3--H7 中的步长参数改为 $D_*=.020$，$\tau,p_i,l_i,\lambda_i,W$ 均作相应改变。置 $U=144$，$f=f_U$，$f_i=f_{\{i\},U}$，$m=1/\sqrt{145}$。这一页证明
+\[
+                 \LIM \int W|f|^2\le .000670.                    \tag{N1}
+\]
+记 $Z=W+.001$，$Y_k(s)=(\int Z^k |f_s|^2)^{1/k}$。由定义有 $\partial_s f_s=\T^2 f_s$。对 $k\ge1$，用分部积分和配方可得
+\[
+\begin{aligned}
+ \partial_s Y_k^k
+ &=-2\int Z^k|\T f_s|^2
+     -2k\Re\int Z^{k-1}(\T Z)\overline{f_s}\,\T f_s\\
+ &\le \tfrac{k^2}2\int Z^{k-2}|\T Z|^2 |f_s|^2
+ \le \tfrac{k^2}2(1.001D_*)^2 Y_k^k.
+\end{aligned}
+\]
+因此从 $s$ 到 $t$，$Y_k$ 至多放大 $\exp((1.001D_*)^2 k(t-s)/2)$ 倍。
+
+\sub{在三个时刻更换矩阶}
+记 $r_0=(1+\delta)^{-1}$，$M_s=(1+s)^{-1/2}-r_0/\sqrt{s+2}$。H4 的中心弧上 $W=o(1)$，其外的 $|f_s|^2$ 质量在 H4 的两重极限中至多为 $M_s$。因此 $l<k$ 时，弧外用 Hölder 不等式，弧内用 $Z=.001+o(1)$，得到
+\[
+ \limsup Y_l(s)\le M_s^{1/l-1/k}\limsup Y_k(s)+.001.
+\]
+末步 $l=1$ 只估计 $\int W|f_s|^2$ 时，删去 $.001$。这里先固定弧参数 $K$ 取上极限，再令 $K\to\infty$，无需假定指数矩收敛。
+
+由 (H4)，$Y_{28}(0)\le1.001\exp(54D_*^2)$。按表中各行先传播再更换矩阶，得到 (N1)。下表数字均为向上取整的界。
+\[
+ \begin{array}{c|r|r|c|c}
+  [s,t]&k&l&M_t&\text{更换后的上界}\\\midrule
+ {[0,16]}&28&13&.0068395&.9122\\
+ {[16,64]}&13&8&.0009464&.7407\\
+ {[64,144]}&8&1&.0002870&.000670
+ \end{array}
+\]
+\newpage
+\titleline{H11b}{保留窄窗中的两项抵消}{第一部分\quad / \quad 换位与端点乘积}
+固定方向 $i$。沿用 H5 的 $y$，对 $0\le z\le1$ 记
+\[
+  L_z=\e^{-zy},\quad I_i(z)=\int(1-L_z)|f_i|^2,\quad
+  I_i=I_i(1),\quad R_i=\int y\e^{-y}|f_i|^2,\quad I=\E_i I_i .
+\]
+由 $L_z\ge l_i(1+(1-z)y)$，有 $I_i(z)\le I_i-(1-z)R_i$。取 (H7) 中 $V=1$、$J=\varnothing$、$u=U$，由 (H3) 得
+\[
+ \begin{aligned}
+ I_i={}&\int U_i|f|^2+
+      2\lambda_i U\int(2l_i-g)|f_i|^2
+        -4\lambda_i U^2\int g|\T f_i|^2+o(1).
+ \end{aligned}\tag{H11}
+\]
+事实上，$C^2g\le\tau/4$，$l_i\le g$，故将 H7 中删位表达式里的 $S^4$ 替换为 $S^2$ 只产生 $o(1)$ 误差。再用 $f_i=-\ii\sqrt2 S H+O_{L^2}(\gamma)$ 及其导数式即可。由于 $g=\int_0^1 L_z\dd z$，上式第二项中的积分至多为
+\[
+            2(m-I_i)-\int_0^1(m-I_i(z))\dd z+o(1)
+                  \le m-I_i-R_i/2+o(1).
+\]
+
+\sub{用一个连续参数平均端点乘积}
+令 $\E_z$ 平均均匀起点和两个均值为 $z/\tau$ 的独立泊松变量之差。记 $G=\e^{-U(M^2+d^2)/2}$ 以及 $B_-=\{B,s_i=-1\}$。端点乘子给出
+\[
+ \begin{aligned}
+ \E_z[\ind_Bs_iG]&=\int L_z|f_i|^2=m-I_i(z)+o(1),\\
+ 4\int L_z|\T f_i|^2&=\E_z[\ind_Bs_iG(M^2-d^2)] .
+ \end{aligned}
+\]
+第二式来自两个导数各带一个端点高度的一半，且 $t(X)t(Y)=M^2-d^2$。无符号的 $\E_z[\ind_B G]$ 至多为 $m+o(1)$，因为无符号步长乘子不超过一。因此 $\E_z[\ind_{B_-}G]\le I_i(z)/2+o(1)$。所有误差对 $i,z$ 一致。
+
+\newpage
+\titleline{H11c}{从端点高度到标量不等式}{第一部分\quad / \quad 保留正的导数余量}
+令
+\[
+ \alpha=\frac{U}{U+1/.227},\quad \beta=\frac U{U+1},\quad
+ c_0=\frac{\alpha+\beta}{2},\quad q_i=\lambda_i U,\quad q=D_*^2 U.
+\]
+给定方向、步长和成功差向量，由 H2 的正态替换，$G$ 与 $UGM^2$ 的条件均值分别为
+\[
+       \frac{\e^{-Ud^2/2}}{\sqrt{1+Uv}}+o(1),\qquad
+       \frac{\e^{-Ud^2/2}}{\sqrt{1+Uv}}\frac{Uv}{1+Uv}+o(1).
+\]
+忽略总概率一致为 $o(1)$ 的截断事件，第二个表达式的额外因子在 $[\alpha,\beta]$ 内。因此对正号取下界、负号取上界，得
+\[
+ \begin{aligned}
+ \E_z[\ind_B s_i UGM^2]
+ &\ge \alpha (m-I_i(z))-(\beta-\alpha) I_i(z)/2+o(1)\\
+ &\ge\alpha m-c_0 I_i+c_0(1-z)R_i+o(1).
+ \end{aligned}
+\]
+对有界 $d$，以 H2 的 $J(0)\le1$ 控制未截断部分，得一致估计
+\[
+ \E_x[\ind_B G]\le U^{-1/2}\E_x[\ind_B\ind_{\{v\ge.227\}}/\sqrt v]+o(1)\le U^{-1/2}+o(1).
+\]对无界部分先截断 $d$，再利用 $d^2\e^{-Ud^2/2}$ 的尾部一致趋于零。由于 $\E_z d^2=2z\lambda_i$，H11b 的导数式从零到一积分可得
+\[
+ 4U\int g|\T f_i|^2
+      \ge\alpha m-c_0 I_i+\tfrac12c_0 R_i-q_i/\sqrt U+o(1).
+\]
+代入 (H11) 并用 H11b 第二项的估计，得到
+\[
+ I_i\le \int U_i|f|^2+q_i(2-\alpha)m+\frac{q_i^2}{\sqrt U}
+   -q_i(2-c_0)I_i-q_i(1+c_0/2)R_i+o(1).
+\]
+\sub{对方向求平均}
+记 $R=\E_i R_i$，$C_0=.000670+q(2-\alpha)m+q^2/\sqrt U$。因 $0\le y\e^{-y}\le1-\e^{-y}$，有 $0\le R_i\le I_i$。由 $q_i\le q$、$\liminf\E_i q_i\ge q r_0^2$ 和 $0\le R_i\le I_i\le m+o(1)$，用 (N1) 即得
+\[
+ (1+q(2-c_0))I+q(1+c_0/2)R
+       \le C_0+q(3-c_0/2)m(1-r_0^2)+o(1).                        \tag{N2}
+\]
+若在平均之前舍去 $R_i$ 项，右侧的 $3-c_0/2$ 可换成 $2-c_0$。由此先得到 $\limsup I<.005547$。
+
+\newpage
+\titleline{H11d}{用分部积分找回正的余量}{第一部分\quad / \quad 窄窗的奇偶损失}
+上页的 $R_i$ 量度谱在 $y$ 接近一时的贡献。用一次分部积分，可由谱的导数范数保证它的平均值不太小。记 $\xi=2C/\sqrt\tau$，$\xi^2=y$。由 $\T\xi=-\sqrt{\lambda_i}S$，有
+\[
+ \T(\xi S l_i)
+  =-\sqrt{\lambda_i}\,S^2 (1-2y) l_i
+                      +(\gamma/2)\xi C l_i
+  =-\sqrt{\lambda_i}(1-2y)l_i+o(1).
+\]
+最后等号对角度一致，因为 $C^2=\tau y/4$ 且多项式乘 $\e^{-y}$ 有界。$\xi S l_i$ 为周期函数，故乘以 $|f_i|^2$ 积分后，分部积分和 Cauchy 不等式给出
+\[
+ \sqrt{\lambda_i}\,(m-I_i-2R_i)
+ \le 2\sqrt{R_i}\,\|\T f_i\|_2+o(1).
+\]
+这里用了 $\xi^2 S^2 l_i^2\le y l_i$。由 H4 的导数范数、$R_i\le I_i$ 和 $\E_i\sqrt{\lambda_i}\ge\E_i\lambda_i/D_*$，对方向平均，得
+\[
+ D_*(r_0^2m-3 I)\le \sqrt{mR/(U+1)}+o(1).
+\]
+代入上页的初步界，括号下极限为正，故
+\[
+ \liminf R\ge\frac{D_*^2(U+1)}{m}
+            (r_0^2m-3\cdot.005547)^2>.003079.
+\]
+把这个下界放回 (N2)，得 $\limsup I<.005298$。
+
+\sub{与中心弧上的无符号损失比较}
+下标 $*$ 表示取步长参数 $D_*$ 及 $z=1$，并平均方向。H11b 的有符号恒等式与无符号式相减，利用两个平方积分精确相等，可得
+\[
+ I-2\E_*[\ind_{B_-}G]=\E_i\int(1-F(a_i\theta))|f|^2.
+\]
+由 (H1)，右侧的下极限至少为
+$r_0^3(1-(1+2D_*^2(U+2))^{-1/2})/\sqrt{U+2}>.004446$。所以
+\[
+                \boxed{\LIM\,2\E_*[\ind_{B_-}G]<.000852.}         \tag{H12}
+\]
+
+\newpage
+\titleline{H12}{匹配两个步长分布并合并估计}{第一部分\quad / \quad 首项常数的证明完}
+以下 $\E$ 回到 $D=.019$。对参数 $D_0=D$ 或 $D_*$，记相应步长概率为 $p_{D_0}(k)$。在任意固定的 $|rk|\le K$ 上有一致局部极限
+\[
+ p_{D_0}(k)=\frac{r}{2D_0\sqrt\pi}
+          \exp\left(-\frac{r^2 k^2}{4D_0^2}\right)+o(r).
+\]
+事实上在 H3 的特征函数反演中置角度为 $rt$，在 $|rt|\le\pi$ 上由 $\sin(|rt|/2)\ge |rt|/\pi$ 得到可积的高斯控制，核在 $L^1$ 中收敛，故误差对 $k$ 一致。
+
+因为 $d=|rk|b_i$，$b_i\le1$，且 $D^{-2}-D_*^{-2}\ge2(U-12)$，有
+\[
+       p_D(k)\e^{-12d^2/2}\le (D_*/D)p_{D_*}(k)\e^{-Ud^2/2}+o(r).
+\]
+先在 $|rk|\le K$ 上求和，再由 $\E(rh)^2=2D^2$ 令 $K\to\infty$。给定 $i,h,y-x$ 后 $s_i$ 固定。H2 的正态替换给出 $\E_x[\ind_{B_-}G]=\E_x[\ind_{B_-}\e^{-Ud^2/2}/\sqrt{1+Uv}]+o(1)$，故
+\[
+       \LIM\,2\E\!\left[\frac{\ind_{B_-}\e^{-12d^2/2}}{\sqrt{1+Uv}}\right]
+                    \le (D_*/D)\cdot.000852 .
+\]
+
+
+\sub{消去奇偶符号}
+置 $p(v)=P(2v-1)$，$Q_0(v)=p(v)/\sqrt{1+12v}$。在 $.227\le v\le1$ 上，由 (H13) 有
+\[
+ \Phi(v)\ge Q_0(v),\qquad
+ Q_0(v)\ge-\frac{2.41}{\sqrt v}
+      \ge-\frac{2.41\sqrt{U+1/.227}}{\sqrt{1+Uv}} .
+\]
+截断点以下各项有界，事件概率为 $o(1)$。H2 的正态替换给出
+$\mathcal L=\E[\ind_Bs_i Q_0(v)\e^{-12d^2/2}]+o(1)$。由 $\ind_B=\ind_Bs_i+2\ind_{B_-}$ 和 (H10) 得
+\tip{\[
+ \liminf\E[\ind_B\Phi(v)\e^{-12d^2/2}]
+ \ge .2784-2.41\sqrt{U+1/.227}\,(D_*/D)\cdot.000852>.252 .
+\]}
+这与 H3d 的 $.252$ 上界矛盾，定理 H 成立。\hfill$\square$
+
+证明只使用固定的数值参数。随附的 \texttt{verify.py} 以整数或有理数核验多项式和有限不等式，不依赖求解器的浮点输出。
+\newpage
+\grouphead{a}{上界 · 换向代价}
+\titleline{A0}{互异子集和上界的显式二阶系数}{第二部分\quad / \quad 端点每次前进三格}
+设 $f(n)$ 是所有子集和互异的 $n$ 个正整数所能达到的最小最大元。设 $z$ 是
+\[
+                   z^3+z^2+3z-2=0
+\]
+在 $(0,1)$ 中的根。左侧严格递增且在两端异号，故根存在且唯一。
+
+\tip{\textbf{定理 U。}对一般的互异子集和问题有
+\[
+ \boxed{\displaystyle
+ \limsup_{n\to\infty} n^{1/3}
+ \left(\frac{n^{1/3}f(n)}{2^n}-\frac4{3^{5/3}}\right)
+ \le \frac4{9^{2/3}}\left(\frac{z}{2(1-z)}-\frac5{12}\right).}
+\]
+$z=0.525957480649296\ldots$，右端为 $0.127662638177254\ldots$。因此对充分大的 $n$，可将括号外的二阶系数向上取为 $0.127663$。}
+
+\sub{系数从哪里来}
+把可用的前半段操作数写成约 $K^3/18$。每完成一个来回，两侧端点各前进三格。每次换向造成的平方损失为
+\[
+          C=\frac{2z}{1-z}-\frac53 .
+\]
+总换向次数的首项为 $K^2/8$。能量恒等式把这一损失换成平方和中的 $C/K^2$。再用 $K=(9n)^{1/3}$ 就得到 $C/9^{2/3}$。本稿专门证明衔接、取整和内层误差之和为 $o(K^2)$，单独解出三次方程不足以得到定理。
+
+\sub{阅读顺序}
+A1--A3 是关键恒等式与局部递推。B1--B7 处理有限扫描、误差和总次数。C1--C3 回到所有整数维数。附录 D 重述初始构造及整数转移，包含全部所需细节。
+\key{与所给材料的关系。}二阶系数与所给英文稿 \texttt{periodic-final(1).pdf} 的定理 1 相同。以下使用三格外扩与逐批校正，所有用到的构造和估计都在本稿给出。
+
+\newpage
+\titleline{A1}{相邻平均与两条平方恒等式}{化简\quad / \quad 正整数位置}
+从 $h=e_1$ 出发，一步操作 $P_j$ 把 $h_j,h_{j+1}$ 换成两者的平均。记
+\[
+ q_j=\sum_{i=1}^j h_i,\quad q_0=0,\quad
+ \delta=(h_j-h_{j+1})/2=q_j-(q_{j-1}+q_{j+1})/2 .
+\]
+该步只使 $q_j$ 减少 $\delta$。实际操作序列从 $1,2$ 开始，相邻下标相差一。附录 D1--D4、D8 证明，前半段长 $l$ 时可构造
+\[
+ n'=m+O(\log^2 m),\quad m=2l-2,\qquad
+ f(n')/2^{n'}\le(1+O(m^{-4}))\|h\|_2^2 .
+\]
+且 $f(n)/2^n$ 非增。这里 $h$ 表示前半段结束时的向量。
+
+\sub{长度与平方损失}
+记 $E(h)=\sum h_i^2$，$M(h)=\sum(i-1/2)h_i$。一步有 $\Delta E=-2\delta^2$，$\Delta M=\delta$。若一批内的尺度 $a>0$ 固定，则逐步相加得
+\[
+ \boxed{\quad N=\frac2a\Delta M+\frac1{2a^2}\Delta E+
+                     \sum_{\rm steps}(1-\delta/a)^2 .\quad}      \tag{1}
+\]
+$N$ 是本批操作数。连续重复同一下标时，后一步 $\delta=0$，删去该步就同时从 $N$ 和损失中各减一。
+
+\sub{局部误差只需平方可和}
+构造一条比较轨道 $\widehat q$，每一步也只改变同一个 $q_j$，但允许更新后的残差
+\[
+      e=\widehat q_j^{\,\rm new}
+       -(\widehat q_{j-1}+\widehat q_{j+1})/2 .
+\]
+设 $\widehat h_i=\widehat q_i-\widehat q_{i-1}$，$u=h-\widehat h$，$b_j=e_j-e_{j+1}$（此处 $e_i$ 是单位向量）。有 $u^{\rm new}=P_j u-e b_j$。两项正交，因此
+\[
+ \|u^{\rm new}\|^2+\tfrac12\langle u,b_j\rangle^2=\|u\|^2+2e^2 .
+\]
+实际下降量和比较下降量之差为 $\langle u,b_j\rangle/2+e$。从相同初值开始，任意时刻的 $\|u\|^2$ 及全部下降量之差的平方和都至多是 $\sum e^2$ 的常数倍。
+
+\newpage
+\titleline{A2}{三次方程来自端点附近的递推}{局部计算\quad / \quad 速度为三}
+在 $Q(j,L)=1-(1-j/L)_+^2$ 的二次部分，用 $a=2/L^2$ 归一化累计下降量 $D_j=(Q(j,L)-q_j)/a$。精确更新为
+\[
+                 D_j\gets (1+D_{j-1}+D_{j+1})/2 .
+\]
+设同侧端点每次外移三格。把到新端点的内侧距离记为 $i\ge0$。向外走到该位置后的局部值记为 $A_i$，折返走过它之后记为 $B_i$。上一次同侧折返后的值为 $B_{i-3}$，约定 $B_i=0$ 于 $i<0$。于是考虑
+\[
+      2A_i=1+A_{i+1}+B_{i-4},\qquad
+      2B_i=1+A_{i+1}+B_{i-1}\quad(i\ge0).                        \tag{2}
+\]
+第一式中已更新的是内侧邻点，外侧邻点还在上次的位置系中。第二式中已更新的是外侧邻点。特别地 $A_0=B_0$。
+
+由 $A_i=B_i-(B_{i-1}-B_{i-4})/2$ 消元，得
+\[
+ 5B_i=2+2B_{i+1}+2B_{i-1}+B_{i-3},\qquad
+ \sum_{i\ge0}B_i u^i
+  =\frac{2B_0-2u/(1-u)}{2-5u+2u^2+u^4}.
+\]
+关键分解为
+\[
+             2-5u+2u^2+u^4=(u-1)(u^3+u^2+3u-2).
+\]
+要消除单位圆内部的极点，取 $B_0=z/(1-z)$。其他两根互为共轭且模为 $\sqrt{2/z}>1$。用这个有理函数的系数定义 $B_i$，再按上式恢复 $A_i$，即满足 (2)。
+
+\sub{远离端点的线性部分}
+在 $u=1$ 作部分分式展开，双极点项为 $\frac23(1-u)^{-2}$，单极点项为 $(10/9-2B_0/3)(1-u)^{-1}$。故对某个 $0<\rho<1$，
+\[
+ B_i=\tfrac23 i+c+O(\rho^i),\qquad A_i=\tfrac23 i+c-1+O(\rho^i),
+ \qquad c=\tfrac{16}9-\tfrac23 B_0 .                              \tag{3}
+\]
+
+\newpage
+\titleline{A3}{一个换向点的精确代价}{局部计算\quad / \quad 离散分部求和}
+向外和折返时的归一化增量分别为
+\[
+        r_i^+=A_i-B_{i-3}\quad(i\ge0),\qquad
+        r_i^-=B_i-A_i\quad(i\ge1).
+\]
+(3) 说明两者以指数速度趋于一。折返点只需操作一次，所以不计 $r_0^-=0$。我们求
+\[
+          C=\sum_{i\ge0}(1-r_i^+)^2+\sum_{i\ge1}(1-r_i^-)^2.
+\]
+
+\sub{有限截断}
+在 $0\le i\le J$ 上从 $D_i=B_{i-3}$ 开始，固定两边界 $D_{-1}=0$ 和 $D_{J+1}=A_{J+1}$。依次从 $J$ 走到 $0$，再从 $1$ 走回 $J$。由 (2) 最终 $D_i=B_i$。若某一步的增量为 $r$，则
+\[
+       \mathcal E=\sum_{i=0}^{J+1}(D_i-D_{i-1})^2
+       \quad\text{的变化为}\quad 2r-2r^2 .
+\]
+这是将该点的两条边展开并代入更新式得到的。因此有限损失为
+\[
+       2J+1-\sum_{i=J-2}^J B_i-\tfrac12\Delta\mathcal E .
+\]
+对 $0\le i\le J$ 的边，能量之差按平移消去，只余末三条边，极限为 $3(2/3)^2=4/3$。最后一条边的能量差趋于
+\[
+ (1/3)^2-(-5/3)^2=-8/3 .
+\]
+故 $\Delta\mathcal E\to-4/3$。又 $\sum_{i=J-2}^J B_i=2J-2+3c+o(1)$，得到
+\tip{\[
+      \boxed{\displaystyle
+      C=\frac{11}3-3c=\frac{2z}{1-z}-\frac53
+                           =0.5523641551\ldots .}                \tag{4}
+\]}
+以下需证明使用有限扫描时，其余损失对二阶系数没有影响。
+
+
+\newpage
+\grouphead{b}{上界 · 误差控制}
+\titleline{B1}{交替外扩的有限扫描}{构造\quad / \quad 一批的下标}
+取大实数 $K$，先固定 $0<\varepsilon<1/4$。以 $L_0=\lfloor\varepsilon K\rfloor$ 为初始宽度，以后各批用
+\[
+         t=2/3,\qquad L_i=L_0+it,\qquad a_i=2/L_i^2 .
+\]
+只考虑 $L_i\le 2K$，下文隐常数可依赖固定的 $\varepsilon$。令 $v_i$ 为非负整数 $i$ 的二进制位倒置到小数点后的数，$y_i=v_i/2$。任意前 $N\le 4K$ 项在任意区间 $I\subseteq[0,1/2]$ 内的个数为
+\[
+                    2N|I|+O(\log K).
+\]
+事实上，对齐的长 $2^b$ 的下标块在 $2^b$ 个等分区间内各有一点，初段分解成 $O(\log K)$ 个这样的块即可。对有界变差函数求和，也有总误差 $O(\log K)$ 乘总变差。
+
+\sub{单批算法}
+简写 $L=L_i$，$y=y_i$，$R=\lfloor L\rfloor+1$，取
+\[
+       p=\min\{\lfloor Ly/3\rfloor+1,\ \lfloor R/6\rfloor-1\}.
+\]
+于是 $p\ge1$，$3p=Ly+O(1)$。令
+\[
+   l_k=1+3(p-k),\qquad r_k=R-3(p-k)\qquad (1\le k\le p),
+   \qquad l_0=1 .
+\]
+第 $2k-1$ 趟从 $l_{k-1}$ 走到 $r_k$，第 $2k$ 趟从 $r_k$ 走到 $l_k$，每趟下标连续并含两端。全批从一开始也在一结束。令 $\ell=l_1$，$r=r_1$，称 $[\ell,r]$ 为中段，其余为左右两段。
+
+分析时保留每趟开头的重复操作，实际算法删去连续重复下标。除整段的第一个下标外，每趟恰删一次。于是每批有 $2p$ 个被删的零下降量，边界处至多差一个。本构造不需要随机选择初始端点。
+
+\newpage
+\titleline{B2}{比较轨道在批次边界的取值}{误差控制\quad / \quad 低偏差序列}
+对 $0\le x\le1$ 记
+\[
+ P_y(x)=\min(x,1-x,y),\qquad P(x)=x(1-x)
+          =2\int_0^{1/2} P_y(x)\,\dd y ,
+\quad S_i=\sum_{h<i}(P_{y_h}-P).
+\]
+在 $0<x<1/2$ 上，$P_y'$ 几乎处处等于 $\ind_{\{y>x\}}$，另一半对称。由 B1，$S_i$ 的 Lipschitz 常数为 $O(\log K)$，两端为零。把这些函数关于两个端点作奇延拓并以周期二重复。取固定非负、偶、积分一、支撑于 $[-1,1]$ 的光滑核。用其宽度 $\omega=K^{-2/5}$ 的缩放卷积，以横线表示。置
+\[
+      M_0=K^{3/5},\qquad b=K^{1/5},\qquad B=K^{1/4}.
+\]
+于是 $\|\bar S_i'\|_\infty\ll\log K$，$\|\bar S_i''\|_\infty\ll\omega^{-1}\log K$。奇延拓使平滑后的端点值仍为零。
+
+\sub{目标与一批所需的下降量}
+在宽度 $L_i$ 的批首，规定
+\[
+ \widehat q_{i,j}=Q(j,L_i)-a_i t L_i\bar S_i(j/L_i)
+                  \quad(0\le j\le L_i),\qquad
+ \widehat q_{i,j}=1\quad(j>L_i).
+\]
+批末要到达下一边界。令 $T_j=(\widehat q_{i,j}-\widehat q_{i+1,j})/a_i$。有 $T_0=T_{R+1}=0$。写 $\nabla^2 f_j=f_{j-1}-2f_j+f_{j+1}$，则
+\[
+ \begin{aligned}
+ |T_j|&\ll p+B,\quad |T_{j+1}-T_j|\ll \log K,\\
+ |\nabla^2 T_j|&\ll (\log K)/M_0\qquad(2\le j\le R-2),\\
+ |T_j-t L P_y(j/L)|&\ll B
+        \quad\text{若 }1\le j\le L,\ \operatorname{dist}(j,\{\ell,r\})>4M_0 .
+ \end{aligned}                                                     \tag{5}
+\]
+最后一式去掉距离条件时右端改为 $O(M_0)$。以下给出验证。
+
+\newpage
+\titleline{B3}{验证目标下降量与访问次数}{误差控制\quad / \quad 取整与端部}
+若 $j\le L$，置 $x=j/L$，$x'=j/(L+t)$。直接相减得
+\[
+ T_j=tL P(x)+tL(\bar P_y(x)-\bar P(x))+O(\log K).
+\]
+事实上，$[Q(j,L)-Q(j,L+t)]/a_i=tL P(x)+O(1)$，而涉及 $S_i$ 的部分是
+\[
+       tL\{(L/(L+t))\bar S_{i+1}(x')-\bar S_i(x)\}.
+\]
+用 $x'-x=O(1/K)$ 和 Lipschitz 界即可。奇延拓后的 $P$ 一阶导数 Lipschitz，故 $L|\bar P-P|\ll L\omega^2=O(K^{1/5})$。$P_y$ 在两处折角的卷积邻域外保持原值，靠近端点时还要计入反射的折角，但在 $[0,1]$ 内这些邻域仍被 (5) 的两个区间覆盖。又 $\|\bar P_y\|_\infty\le y$。这证明了幅度估计。对原始相减式直接取差分，两个平滑项分别贡献至多 $O(\log K)$ 的一阶差和 $O(\log K/M_0)$ 的二阶差。$Q$ 的差除以 $a_i$ 后是二阶差 $O(K^{-1})$ 的二次式。最后几个位置用 $|T_j|\ll\log K$，由端点为零及 Lipschitz 界即知。
+
+\sub{访问计数}
+以 $k_j$ 记全批含重复的访问次数，$v_j$ 为任意时刻已完成的次数，$d_j=\min(j,R+1-j)$。对 $1\le j\le R$，
+\[
+ k_j=2\min(p,\lceil d_j/3\rceil),\quad
+ |k_{j+1}-k_j|+|v_{j+1}-v_j|\ll1\qquad(1\le j<R).             \tag{6}
+\]
+右段每次右端点覆盖该点就贡献来回两次。左段将每次返回与下一次出发配对，末次返回与首趟出发配对，亦得此式。特别地 $k_j\asymp\min(p,d_j)$。两侧端点各次相差三，故相邻下标被连续覆盖的起始趟数相差至多二，未完成的一趟只增加一次差异。
+
+由 B1 的计数，$p\le u$ 的批数为 $O(u+\log K)$，因为 $y_i\ll u/K$。按二进区间相加，所有考察的批次有
+\[
+                        \sum_i p_i^{-1}=O(\log K).              \tag{7}
+\]
+
+
+\newpage
+\titleline{B4}{把两个局部递推放入一批扫描}{误差控制\quad / \quad 未校正的轨道}
+在本批用 $D_j=(\widehat q_{i,j}-\widehat q_j)/a_i$ 表示下降量，从全零开始。先给出临时轨道 $D^0$，只在当前下标赋新值。设趟数为 $s$。
+
+\textbf{中段。} $\ell\le j\le r$ 时取 $D_j^0=s$。
+
+\textbf{左段。} $j<\ell$ 时，首趟取一。第 $2k$ 趟取 $1+A_{j-l_k}$，第 $2k+1$ 趟取 $1+B_{j-l_k}$。
+
+\textbf{右段。} $j>r$ 时，第 $2k-1$ 趟取 $A_{r_k-j}$，第 $2k$ 趟取 $B_{r_k-j}$。上式只在当趟访问的位置使用。
+
+记临时轨道各步的增量为 $u^0$。实际操作计数中删去的重复位置不计入下式，则
+\[
+                    \sum(1-u^0)^2=2p C+O(1) .                  \tag{8}
+\]
+事实上，在左右段第 $k$ 次同侧换向中，从距离零到 $3(k-1)-1$ 的向外及折返增量恰为 A3 的 $r_i^\pm$，折返不计距离零。省略的尾和为 $O(\rho^{\, 2\cdot 3(k-1)})$，对全部 $k$ 可求和。中段、首趟左段增量为一。最末左端转向缺少整个折返，用 $O(1)$ 计入即可。若最后一批只取前缀，损失至多为 $O(p)$。
+
+\sub{直接检查更新}
+对有两个同段邻点且远离接口的更新，(2) 或中段的线性公式给出 $2D_j^{0,\rm new}-D^0_{j-1}-D^0_{j+1}=1$。左段在第一趟全取一时也成立（首点除外）。两个接口附近每趟只有常数个例外，且误差有界，因为 (3) 的斜率为 $2/3$。两个最外端点共只访问常数次。下面将使接口处的平方误差总量成为 $o(K^2)$。
+
+\newpage
+\titleline{B5}{先消除中段两端的折角}{误差控制\quad / \quad 短尺度修正}
+定义分段函数
+\[
+ G(x)=
+ \begin{cases}
+   c-2-\tfrac23(\ell-x),&x<\ell,\\
+   0,&\ell\le x\le r,\\
+   c-2-\tfrac23(x-r),&x>r .
+ \end{cases}
+\]
+由 (3)，在首次向右穿过左段以后，当趟赋值总可写成
+\[
+      D_j^0=s+G(j)+\xi_{s,j}.
+\]
+中段 $\xi=0$，两侧 $|\xi_{s,j}|\ll\rho^{\,d}$，$d$ 为到当次同侧转向处的距离。特别地批末
+\[
+        D_j^{0,\rm end}=2p+G(j)+\xi_j,\qquad
+             |\xi_j|\ll\rho^{\min(j-1,R-j)} .                  \tag{9}
+\]
+
+当 $p>100M_0$，在实轴上用 B2 的偶核以宽度 $b$ 平滑 $G$，记为 $G_b$。设 $V_j=G_b(j)-G(j)$，它只在两接口各 $b$ 格内非零，且 $|V_j|\ll b$，$|G_b'|\ll1$，$|G_b''|\ll1/b$。这些界分别来自分段线性部分和有界跳跃的卷积。自 $s_0=\lceil10 b\rceil$ 趟起，在每次赋值上加 $V_j$，称所得轨道为 $D^1$。此前不加。若 $p\le100M_0$，一直取 $D^1=D^0$。
+
+\sub{局部平方误差的代价}
+在大批内，切换前接口处只有 $O(b)$ 个有界误差。切换这一趟的变化及更新残差平方和为 $O(b^3)$，因为只有 $O(b)$ 处发生 $O(b)$ 的改变。此后接口邻域内两邻点均在上趟和本趟被访问，局部公式为 $s+G_b(j)+O(\rho^{s/2})$。一个邻点已更新、一个尚未更新，故每次更新对常数一的残差为 $O(1/b+\rho^{s/2})$。合计平方和 $O(p/b+1)$。其余位置仍满足 B4 的检查。小批每批只用 $O(p)$ 的界。因 $K b^3+K^2/b+M_0^2=o(K^2)$，全程这种残差及相对 $u^0$ 的增量改变的平方和为 $o(K^2)$。
+
+\newpage
+\titleline{B6}{按每个位置的访问次数分摊剩余量}{误差控制\quad / \quad 跨批次的精确衔接}
+令
+\[
+     H_j=T_j-D_j^{1,\rm end},\qquad
+     D_j=D_j^1+\frac{v_j}{k_j}H_j\quad (1\le j\le R).
+\]
+两端下标 $0,R+1$ 始终置零。由于只有当前下标的 $v_j$ 增加，比较轨道仍只更新一个位置。批末 $D_j=T_j$，故与 B2 的下一批初值精确吻合。
+
+设 $u$ 为此轨道单步的 $D$ 增量。每一步新添的增量是 $H_j/k_j$，对更新残差 $2D_j^{\rm new}-D_{j-1}-D_{j+1}-1$ 的改变量至多为
+\[
+             |\nabla^2H_j|+O\left(\frac{|H_{j-1}|+|H_{j+1}|}{k_j}\right).
+\]
+因为新值与邻点的访问比例相差 $O(1/k_j)$，见 (6)。将 $H$ 在两端补零。因相邻 $k_j$ 可比，只需证全程
+\[
+             \sum_{i}\sum_{j=1}^R
+                  \left(k_j|\nabla^2 H_j|^2+H_j^2/k_j\right)=o(K^2).    \tag{10}
+\]
+
+\sub{第一项}
+由 (5)，$T$ 对第一项的贡献至多为
+$O(K^3\log^2 K/M_0^2+K\log^2 K)$，两端有限个例外用 $k_j=O(1)$。由 (9)，指数尾每批贡献 $O(1)$，因为 $k_j\ll d_j$。大批的 $G_b$ 贡献 $O(p/b)$，小批的 $G$ 贡献 $O(p)$，同 B5 求和即可。把 $D^{1,\rm end}$ 在两端补零时，临近两端的值为 $O(1)$，每批只多 $O(1)$。
+
+\sub{第二项的区域分解}
+令 $J$ 为距 $\ell$ 或 $r$ 至多 $4M_0$ 的下标集合。由 (9) 和 $3p=Ly+O(1)$，$2p+G(j)$ 与 $tL P_y(j/L)$ 在 $j\le L$ 相差 $O(1)$。因此 (5) 给出
+\[
+      |H_j|\ll B\quad(j\notin J),\qquad
+      |H_j|\ll B+\min(p,M_0)\quad(j\in J).
+\]
+这里也用到了平滑 $G$ 只在 $J$ 内改变 $O(b)$，且只对大批作此改变。
+
+\newpage
+\titleline{B7}{平方误差确实是低阶量}{误差控制\quad / \quad 传回实际轨道}
+由 (6)，$\sum_j 1/k_j\ll\log K+K/p$。故 (10) 第二项中的 $B^2$ 部分对全部批次的贡献由 (7) 给出
+\[
+        O\left(B^2 K\log K\right)=o(K^2).
+\]
+对大批，$J$ 内 $k_j\asymp p$，每批其余部分至多为 $O(M_0^3/p)$。对小批，$\sum_{j\in J}1/k_j\ll\log K+M_0/p$，每批其余部分至多为 $O(p^2\log K+pM_0)$。小批只有 $O(M_0+\log K)$ 个，故两种总计为 $O(M_0^3\log K)=o(K^2)$。这就证明了 (10)。
+
+\sub{归一化与实轨道}
+B4--B6 合起来给出
+\[
+ \sum_{\rm steps}\big((u-u^0)^2+
+                  |2D_j^{\rm new}-D_{j-1}-D_{j+1}-1|^2\big)=o(K^2).
+\]
+实际比较轨道为 $\widehat q_j=\widehat q_{i,j}-a_i D_j$。在 A1 的残差中，常数一应替换为 $-\nabla^2\widehat q_{i,j}/a_i$。由 B2，除最右侧常数个位置外，该量与一相差 $O(\log K/M_0)$，最右侧误差为 $O(\log K)$。总计平方和仍为 $o(K^2)$。由于 $a_i\asymp K^{-2}$，A1 的 $\sum e^2=o(K^{-2})$。
+
+从 $q=Q(\cdot,L_0)$ 开始实际执行，令 $h$ 是其相邻差，$g_L$ 是 $Q(\cdot,L)$ 的相邻差。A1 证明
+\[
+ \sup_{\rm time}\|h-\widehat h\|_2=o(K^{-1}),\qquad
+ \sum_{\rm steps}(\delta/a_i-u^0)^2=o(K^2).                        \tag{11}
+\]
+而在任意一批中途也有 $\|\widehat h-g_L\|_2=o(K^{-1})$。事实上，批首校正项的差分除以 $a_i$ 后逐项为 $O(\log K)$。临时轨道 $D^0$ 的相邻差为 $O(1)$，由 B4 逐段可见，未访问的外部与新扩出的部分交界处距端点只有常数格。$V$ 的平方和为 $O(b^3)$，且 $\sum_j H_j^2=O(KB^2+M_0^3)=o(K^2)$。相邻差算子的二范数至多二，故结论成立。
+
+
+\newpage
+\grouphead{c}{上界 · 合并估计}
+\titleline{C1}{预算、截断与换向总数}{合并估计\quad / \quad 先固定初始宽度占比}
+给定 $n$，令 $K=(9n)^{1/3}$，预留附加维数，取前半段长度
+\[
+           l=\left\lfloor (n-\lceil\log^3 n\rceil)/2\right\rfloor
+              =K^3/18+o(K^2).
+\]
+先按 D5--D7 达到 $q_j\le Q(j,L_0)$，再以单位步移到位置二，初始总成本
+\[
+                 l_0=L_0^3/18+O(L_0^2)
+\]
+中隐常数绝对。随后按 B1 扫描至恰用完预算，可在一批中途停下。初始构造在位置二结束，接下来的第一步在位置一，正好相邻。在各趟衔接处按 B1 删除重复下标。这不改变实际平均的结果。对比较轨道，保留全部步骤作 (11) 的估计，再把平方和限制到未删除的步骤上。
+
+\sub{确定终止宽度}
+一批长度按各趟的两端相减为 $2pL-6p^2+O(K)=\frac23 L^2y(1-y)+O(K)$。$y$ 在 $[0,1/2]$ 均匀时 $y(1-y)$ 的均值为 $1/6$，故由 B1 和分部求和，到宽度 $L$ 时新用步数为
+\[
+       \sum_{i:L_i<L} L_i^2/9+O(K^2\log K)
+              =(L^3-L_0^3)/18+O(K^2\log K).
+\]
+一批只用 $O(K^2)$ 步，故一定在宽度 $2K$ 前结束。以 $L_f$ 表示截断所在批的起始宽度，得到 $L_f=K+O(\log K)$。
+
+\sub{平方损失}
+各完整批的 $2p$ 之和为 $\sum_i L_i/6+O(K\log K)=(L_f^2-L_0^2)/8+O(K\log K)$。末批只多 $O(K)$ 次换向。对删重后的步，(8)、(11) 与 Cauchy 不等式给出
+\[
+     \mathcal D:=\sum (1-\delta/a_i)^2
+               = C (L_f^2-L_0^2)/8+o(K^2) .                     \tag{12}
+\]
+此处和下页只算初始构造之后、从 $Q(\cdot,L_0)$ 开始的实际平均过程，首步按上面约定计入。
+
+\newpage
+\titleline{C2}{把步数换成平方和}{合并估计\quad / \quad 消除一阶偏移}
+在各批首及截断点，令 $L$ 为相应宽度。对截断点取 $L_f$，与该批起点相同。由 (11) 及 B7，$\|h-g_L\|_2=o(K^{-1})$。记
+\[
+      m_L=M(h)-L/3,\qquad a_L=2/L^2.
+\]
+三角形序列 $g_L$ 有 $E(g_L)=4/(3L)+O(L^{-3})$ 和 $M(g_L)=L/3+O(1/L)$。这可由它是密度 $2(L-x)_+/L^2$ 在各单位区间的积分得到，用中点近似即可。两序列均支撑在前 $\lfloor L\rfloor+2$ 项内，由 Cauchy 不等式，$|m_L|\le O(1/L)+O(K^{3/2})\|h-g_L\|_2=o(\sqrt K)$。于是
+\[
+           E(h)=4/(3L)-2a_L m_L+o(K^{-2}).                     \tag{13}
+\]
+事实上在支撑上 $g_{L,j}=a_L(L-j+1/2)$，只在最后常数个位置有 $O(a_L)$ 偏差。将 $E(h)$ 按 $h-g_L$ 展开，用两者总质量相同即得。
+
+\sub{逐批使用 (1)}
+令 $L'=L+t$（截断批取 $L'=L$），写 $e_L=E(h)-4/(3L)+2a_L m_L$。将 (13) 代入 (1)，主项为
+\[
+ \frac{2(L'-L)}{3a_L}+
+ \frac{2}{3a_L^2}(1/L'-1/L)
+       =\frac{(L')^3-L^3}{18}+O(1).
+\]
+$m$ 项为 $m_{L'}/a_{L'}-m_L/a_L+O(|m_{L'}|)$，因为 $2/a_L-a_{L'}/a_L^2-1/a_{L'}=O(1)$。余项为 $(e_{L'}-e_L)/(2a_L^2)$，按分部求和，总计 $o(K^{-2})O(K^4)=o(K^2)$。这里末批的撇号表示下一状态，宽度可以相同。初值 $m_{L_0}=O(1/L_0)$，故
+\[
+   l-l_0=(L_f^3-L_0^3)/18+\mathcal D+
+                      m_{L_f}/a_{L_f}+o(K^2).
+\]
+特别地，读出 $m_{L_f}/a_{L_f}$ 后再代回 (13)，便可把宽度误差抵消。
+
+\newpage
+\titleline{C3}{显式二阶上界}{合并估计\quad / \quad 证明完}
+由 $l-l_0=(K^3-L_0^3)/18+O(\varepsilon^2K^2)+o(K^2)$，上页与 (13) 给出
+\[
+ E(h)=\frac4{3L_f}+
+ \frac8{L_f^4}\left(\frac{L_f^3-K^3}{18}+\mathcal D\right)
+                +O(\varepsilon^2 K^{-2})+o(K^{-2}).
+\]
+此处 $O(\varepsilon^2 K^{-2})$ 的常数可取绝对常数，$o$ 项先对固定 $\varepsilon$ 取极限。因 $L_f=K+O(\log K)$，线性偏移恰消去，
+\[
+         \frac4{3L_f}+\frac{8(L_f^3-K^3)}{18L_f^4}
+                    =\frac4{3K}+O(K^{-3}\log^2 K).
+\]
+代入 (12)，
+\[
+              E(h)\le \frac4{3K}+
+               \frac{C+O(\varepsilon^2)+o(1)}{K^2}.
+\]
+
+\sub{从比较初值回到原始序列}
+D5--D7 后的真实前缀和逐点不超过 $Q(\cdot,L_0)$，后续操作保序。设真实终点相邻差为 $h^{\rm act}$。它非负、非增，故分部求和给出
+$\langle h^{\rm act},h^{\rm act}-h\rangle\le0$，从而 $E(h^{\rm act})\le E(h)$。
+
+镜像补全并应用 D1--D4、D8，得到 $n'=2l-2+O(\log^2 n)\le n$。由 $f(n)/2^n$ 非增以及 $m=2l-2\asymp n$，
+\[
+    f(n)/2^n\le(1+O(m^{-4}))E(h^{\rm act}).
+\]
+先令 $n\to\infty$，再令 $\varepsilon\downarrow0$，用 $K=(9n)^{1/3}$ 和 (4) 即得
+\tip{\[
+ \boxed{\displaystyle
+ \limsup_{n\to\infty} n^{1/3}
+ \left(\frac{n^{1/3}f(n)}{2^n}-\frac4{3^{5/3}}\right)
+ \le\frac{C}{9^{2/3}}
+ =\frac4{9^{2/3}}\left(\frac{z}{2(1-z)}-\frac5{12}\right).}
+\]}
+\hfill$\square$
+
+
+\newpage
+\grouphead{d}{附录 D · 整数构造}
+\titleline{D1}{从二元分流图得到整数集合}{附录 D\quad /\quad 控制原始整数关系的公因数}
+设有 $m\ge2$ 个按次序排列的内部点，每点有两个带顺序的子点。子点可以是后面的内部点或单独的叶子。除末点外，每个内部点恰有一个子点是紧邻的下一内部点。首点为根。从根出发，在每个内部点以相同概率选择左右两条边，直到走到叶子。指定一部分叶子为保留叶，记最终落到这类叶子的概率为 $W$。要求末点至少有一个保留叶 $*$。
+
+给点赋实数势 $p$，要求根的势为一，非保留叶的势为零，每个内部点的势是两子点势的平均，并且两子点的势之差 $\alpha=p_{\rm left}-p_{\rm right}$ 属于 $\{-1,0,1\}$。对保留叶的势没有其他限制。
+\tip{\textbf{转移引理。}若 $W\ge m^{-2}$，则存在
+\[
+ n=m+O(m/\log m),\qquad
+        \frac{f(n)}{2^n}\le \frac{W}{2}\,(1+O(m^{-4})).
+\]
+若对所有充分大的 $m$ 构造出 $W\le(C+o(1))m^{-\beta}$ 且 $W\ge m^{-2}$，其中 $0<\beta<2$，则
+\[
+                    f(n)\le(C/2+o(1))\frac{2^n}{n^\beta}
+\]
+对所有充分大的 $n$ 成立。这里并未构造出 $\beta>1/3$ 的图。}
+
+\sub{预先分出一小股流}
+向附加点链的首点送入整数 $k$。取 $L=\lceil 6\log_2 m\rceil$。先经 $L$ 个附加点连续向左分流，记送入第 $j$ 点的量为 $h_j$，送向左、右两侧的量分别为整数变量 $z_j$ 和 $h_j-z_j$。这些点的所有右侧流量汇入原图根，最后剩下的左侧流量 $t=z_L$ 直接作为新保留叶。各附加点和两侧目的地的势均为一，故各 $\alpha=0$。
+
+将原图内部点继续编号到 $M=L+m$。同样送入量是 $h_j$，两个输出是 $z_j,h_j-z_j$。每个内部点的输入等于汇入它的全部流量。记保留叶流量总和为 $w$，包括 $t$，并以 $h_*$ 记末点的指定叶流量。令 $e_j=2z_j-h_j$。势差沿边相消，给出
+\[
+            \sum_{j=1}^M \alpha_j e_j
+               =2\sum_{\ell\text{ 为保留叶}} p_\ell h_\ell - 2k .
+\]
+
+\newpage
+\titleline{D2}{整数矩阵的排除性与原始性}{附录 D\quad /\quad 一个辅助二进制参数}
+引入 $T\ge L$ 个新整数变量 $s_1,\ldots,s_T$，置
+\[
+ g_1=2s_1-h_*,\qquad g_j=2s_j-s_{j-1}-\epsilon_j t\quad (2\le j\le T),
+ \qquad \epsilon_j\in\{0,1\}.
+\]
+取 $n=M+T+2$，将下面的整数线性映射记为矩阵 $B$，
+\[
+ (k,z_1,\ldots,z_M,s_1,\ldots,s_T)
+ \longmapsto (e_1,\ldots,e_M,g_1,\ldots,g_T,2w,\sum_j\alpha_j e_j+s_T).
+\]
+
+\sub{排除短向量}
+假设全部输出绝对值至多为一。可同时变号使 $k\ge0$。由 $|2z_j-h_j|\le1$，若 $h_j$ 为非负整数，则 $0\le z_j\le h_j$，故所有流量非负。由 $|2w|\le1$ 得 $w=0$，所有保留叶流量为零，特别有 $t=h_*=0$。依次使用 $|g_j|\le1$ 得 $s_j=0$。最后由势差等式得 $2k\le1$，所以 $k=0$，全部输入随之为零。
+
+\sub{消除奇素因子}
+在有理数域令全部 $e,g$ 等于零，以 $k=1$ 作归一化。此时
+\[
+ w=W'=(1-2^{-L})W+2^{-L},\quad h_*=H,\quad
+ s_T=2^{-T}(H+b2^{-L}),\qquad b=\sum_{j=2}^T\epsilon_j2^{j-1}.
+\]
+$2^M W'$ 和 $2^M H$ 都是整数。对任一奇素数，给定 $k$ 后，由 $e=g=0$ 可模该素数唯一地恢复其余输入。因此 $B$ 在某奇素数下不满列秩，等价于这个素数同时整除
+\[
+                    R=2^M W',\qquad 2^M H+2^m b.
+\]
+令 $r$ 为 $R$ 的不同奇素因子数。每个这样的素数对 $b/2$ 禁止恰好一个剩余类。由中国剩余定理和容斥，$0\le b/2<2^{T-1}$ 中的可用数至少为
+\[
+              2^{T-1}\prod_{p\mid R,\,p>2}(1-1/p)-2^r.
+\]
+取 $T=\max(L,2r+2)$ 即为正。由于 $(r+1)!\le R\le2^M$，有 $T=O(m/\log m)$。
+\newpage
+\titleline{D3}{用带符号余子式控制最大元}{附录 D\quad /\quad 转移引理的证明完}
+模二时，若 $e=g=0$，则由 $e_1$ 确定 $k=0$，再依次由 $e_2,\ldots,e_M$ 确定 $z_1,\ldots,z_{M-1}$ 全为零。这里用到每一对相邻点间恰有一条边，包括附加点与原图根之间的那条右边。由 $g_1$ 确定 $z_M=0$，由后续 $g_j$ 确定 $s_1,\ldots,s_{T-1}$ 全为零，最后一行确定 $s_T=0$。
+
+\sub{原始法向量}
+以 $a$ 记 $B$ 的带符号最大阶余子式向量。由模每个素数满列秩可知这些分量的最大公因数为一。删去最后一行得到的行列式绝对值为
+\[
+                     |a_n|=2^{M+T}\cdot 2W' .
+\]
+这是因为给定 $k$ 后 $e,g$ 关于 $z,s$ 的矩阵为对角元均为二的下三角矩阵，消去这些变量后 $2w$ 对 $k$ 的系数为 $2W'$。由 $a^\top B=0$ 及秩可知，若整数向量 $u$ 满足 $a\cdot u=0$，则 $u=Bv$ 对某有理向量 $v$ 成立。若 $v$ 的最小公分母大于一，乘以此公分母后模其任一素因子，即与满列秩矛盾。因此 $v$ 为整数。由 D2，$a$ 不存在非零三元整数关系，故各分量的绝对值组成互异子集和集合。
+
+\sub{其余余子式}
+将 $k,e,g$ 视为自由的实变量。任何一个指定的叶集的总流量，关于 $e_j$ 的系数均在 $[-1/2,1/2]$ 内，因为等于从该点两个子点出发落到叶集的概率差的一半。记 $D=2^{-T}(H+b2^{-L})$，则 $0\le D\le2^{-T}+2^{-L}$。置
+\[
+               J=s_T-(D/W')w
+                 =2^{-T}(h_*+bt)+\sum_{i=1}^T 2^{i-1-T}g_i-(D/W')w.
+\]
+$J$ 中 $k$ 的系数为零。原图的每个 $e_j$ 在 $J$ 中的系数绝对值至多 $(2^{-T}+D/W')/2=O(m^{-4})$，因为 $t$ 与其无关。附加点则至多再增加 $1/2$，但这些点 $\alpha_j=0$。由最后一行等于 $\sum\alpha_j e_j+J+(D/(2W'))(2w)$，得到 $\max|a_i|\le(1+O(m^{-4}))|a_n|$。最后，$W'/W=1+O(m^{-4})$，且集合 $A$ 可按奇偶性补维为 $\{1\}\cup\{2a:a\in A\}$，故 $f(n)/2^n$ 非增，对指定的大 $n$ 取 $m=n-\lceil n/\sqrt{\log n}\rceil$ 即可。\hfill$\square$
+
+
+\newpage
+\titleline{D4}{把存活概率精确化为平方和}{附录 D\quad / \quad 对称次序}
+在正整数位置上放一个非负、有限支撑、总和为一的向量 $h$，初始为 $e_1$。令 $P_j$ 把第 $j,j+1$ 个数都换成它们的平均值，其余不动。写 $q_j=\sum_{i\le j} h_i$，$q_0=0$，则恰有一个前缀和更新，
+\[
+             q_j\gets(q_{j-1}+q_{j+1})/2.
+\]
+任何操作都保持 $h$ 非增，因此每个 $q_j$ 只降不升。更新对全部初值保序，并且不放大两组前缀和的最大绝对误差。
+
+\sub{给定扫描如何产生分流图}
+操作序列 $j_1,\ldots,j_m$ 满足 $j_1=1,j_m=2$，所有相邻两项之差的绝对值为一。每个操作对应一个内部点。第 $t$ 个操作的两个子点，分别取此前最后一次更新 $j_t-1,j_t+1$ 的操作。若不存在，就用相应初值的叶子代替，叶子取初值一时保留，零时不保留。按时间倒序给内部点编号。
+
+操作 $t-1$ 总是操作 $t$ 的一个子点。对下标 $j$（包括初值）赋势 $j/2$，于是根的势为一，子势之差为一或负一，末点的下标为一且有保留叶。取 $\alpha$ 为左势减右势，即符合 D1。存活概率 $W$ 是操作完成后的 $q_2$。又由势的平均性质，根势为所有叶势的概率平均，叶势至多为 $(m+1)/2$，故 $W\ge2/(m+1)$。
+
+\sub{只设计前一半}
+先走 $l\ge2$ 步，前两步依次在 $1,2$，相邻步下标差为 $\pm1$。记
+\[
+   P=P_{j_l}\cdots P_{j_1},\qquad h=P e_1 .
+\]
+之后追加 $j_{l-1},\ldots,j_2$，总步数 $m=2l-2$。当 $l=2$ 时追加为空。由于 $P_j$ 对称且幂等，将完整序列再补上最后的 $1$ 就相当于 $P^\top P$。补上的操作不改变 $q_2$，但把第一项变成 $q_2/2$。因此
+\tip{\[
+            \boxed{W=2\|h\|_2^2,\qquad
+               f(n)/2^n\le(1+O(m^{-4}))\|h\|_2^2,}
+\]
+其中 $n=m+O(m/\log m)$。以下只需使前半段的平方和尽可能小。}
+
+
+\newpage
+\titleline{D5}{按目标降幅设计嵌套区间}{附录 D\quad / \quad 每批把宽度增加一}
+给定整数 $K\ge3$。我们将构造一条前半段操作序列，长度为 $l$，且
+\[
+    \boxed{\displaystyle
+       l=K^3/18+O(K^2),\qquad \|h\|_2^2\le\frac{4K^2-1}{3K^3}.}    \tag{D4}
+\]
+对宽度 $L$ 定义目标前缀和 $Q(j,L)=1-(1-j/L)_+^2$。初始恰有 $q_j=Q(j,1)$。依次执行 $L=1,\ldots,K-1$ 各批，下面写 $H=L+1$。一批的任务为
+\[
+    q_j\le Q(j,L)\quad\text{对所有 }j
+    \quad\Longrightarrow\quad
+    q_j^{\rm new}\le Q(j,H)\quad\text{对所有 }j.
+\]
+在 $0\le j\le H$ 的整数点定义需求
+\[
+ d_j=H^2[Q(j,L)-Q(j,H)],\qquad k_j=\left\lceil d_j/2\right\rceil .
+\]
+有 $k_0=k_H=0$。当 $1\le j\le L$ 时，
+\[
+          d_j=\frac{2HLj-(2L+1)j^2}{L^2}>0 .
+\]
+因此 $I_s=\{j:k_j\ge s\}$，$1\le s\le M:=\max k_j$，是依次嵌套的非空整数区间，$I_1=[1,L]\cap\Z$。
+
+\sub{实际操作次序}
+先走最小的区间 $I_M$，从左到右逐点更新。再从右到左走 $I_{M-1}$，如此交替，最终走最外层 $I_1$。单点区间也算一次。用单位步移到每个区间的起点，沿途更新。连续重复的同一位置只更新一次，因为相邻平均幂等。第一批只更新 $1$，第二批 $I_1=\{1,2\}$ 且 $M=1$，故整个序列的开头为 $1,2$。
+
+\tip{分析时可以删去所有连接步，保留每个区间的一次完整穿越，包括理论上重复的端点。事实上，任意当前前缀和都是凹序列，额外更新只使其下降，又因更新保序，删去连接步给出逐点上界。也可先把重复端点恢复，再作删除。}
+
+\newpage
+\titleline{D6}{倒序读出一条停止的随机游走}{附录 D\quad / \quad 每批没有累积误差}
+分析删去连接步后的序列，初值可以取上界 $Q(\cdot,L)$。对任意 $1\le j\le L$，从 $j$ 出发，按时间倒序读操作，依次看到 $I_1,\ldots,I_M$。每读到与当前所在位置相同的下标，独立等概率向左或向右走一步，否则不动。以 $X$ 表示最后位置，$N$ 表示实际走过的步数。把每次更新 $q_i\gets(q_{i-1}+q_{i+1})/2$ 逐项展开可知
+\[
+           q_j^{\rm new}\le \E Q(X,L),\qquad
+           0\le X\le H,\quad \E X=j,\quad \E X^2=j^2+\E N.
+\]
+最后两式分别对各个读入时刻的条件一阶矩和二阶矩求和。是否走步在抛出本次硬币之前已经决定，且操作总数有限。
+
+\sub{一次穿越究竟贡献几步}
+把与当前倒读方向相反的一步称为反向步，记反向步总数为 $B$。每次实际走步时成为反向步的条件概率是 $1/2$，故 $\E N=2\E B$。关键是逐条路径上都有
+\[
+                            B\ge k_X .
+\]
+事实上，若在读 $I_s$ 时开始位置在区间外，则余下所有区间都碰不到它，终点必在 $I_s$ 外。若开始位置在区间内，在该次穿越中第一次反向走后，位置就已在当前扫描点的后方，本次不再移动。若从未反向走，就会顺着扫描方向一直走出区间，也再不会移动。故只要 $X\in I_s$，在读 $I_s$ 时一定贡献了一次反向步。计数即得上式。
+
+\sub{用二次项精确消去步数}
+由 $Q(x,H)=2x/H-x^2/H^2$ 在 $[0,H]$ 上成立，
+\[
+ \begin{aligned}
+ \E Q(X,L)&=\E Q(X,H)+H^{-2}\E d_X\\
+          &=Q(j,H)+H^{-2}(\E d_X-\E N)\le Q(j,H).
+ \end{aligned}
+\]
+最后由 $\E d_X\le2\E k_X\le2\E B=\E N$。区间外的前缀和自动满足界。归纳即得 $q_j\le Q(j,K)$，没有逐批误差。
+
+\newpage
+\titleline{D7}{计算步数与平方和}{附录 D\quad / \quad 明确控制误差}
+每批在不算连接步且保留重复端点时，共有
+\[
+ \sum_s|I_s|=\sum_{j=1}^L k_j,\qquad
+ 0\le\sum_{j=1}^L k_j-\tfrac12\sum_{j=1}^L d_j\le L .
+\]
+二次式求和给出
+\[
+           \tfrac12\sum_{j=1}^L d_j
+              =\frac{L^2}6+\frac L3+\frac1{12}-\frac1{12L}.
+\]
+每批前移到最小区间的起点至多 $L$ 步。批内方向交替，故连接距离是同侧端点的差，左右两边的所有差之和至多 $L$。又 $M=O(L)$，删除重复位置造成的减量至多为区间数。于是
+\[
+     l=\sum_{L=1}^{K-1}\left(\frac{L^2}6+O(L)\right)
+       =\frac{K^3}{18}+O(K^2).
+\]
+更具体地，记 $m=2l-2$，由上面的上界直接得到
+\[
+                    m\le K^3/9+(19/6)K^2+O(K).
+\]
+
+\sub{平方和不再需要左端平滑}
+令 $g_j=Q(j,K)-Q(j-1,K)$，则 $1\le j\le K$ 上有 $g_j=(2K-2j+1)/K^2$，其他位置为零。$h$ 非增，由分部求和及 D6，
+\[
+       \|h\|_2^2-\langle h,g\rangle
+         =\sum_{j\ge1}(h_j-h_{j+1})(q_j-Q(j,K))\le0.
+\]
+故由 Cauchy 不等式和 D4，
+\tip{\[
+      W/2=\|h\|_2^2\le\|g\|_2^2
+       =\frac{4K^2-1}{3K^3}<\frac4{3K}.
+\]}
+这证明了 (D4)。这里只需要前缀和控制与步数估计。
+
+\newpage
+\titleline{D8}{得到所有维数的上界}{附录 D\quad / \quad 把扫描转回整数}
+上述序列镜像补全后严格满足 D4 的下标条件。由 D1--D3 可得 $n_K=m+O(m/\log m)$。为了保留刚证明的余项，需要进一步控制辅助维数。
+
+\sub{把附加维数降至对数平方量级}
+D2 最后的容斥可提前截断。设 $r$ 个奇素数递增排列为 $p_i$，$S=\sum_i1/p_i\le\ln(r+1)$，$\prod_i(1-1/p_i)\ge1/(r+1)$，均由 $p_i\ge i+1$ 得到。取奇数 $d$ 为不小于 $10\ln(r+2)$ 的最小奇数。若 $r=0$ 直接取 $T=L$。否则对 $X=2^{T-1}$ 个候选，按排除事件的容斥截到 $d$ 阶得到下界。主项偏差至多
+\[
+        X\sum_{j>d}\frac{S^j}{j!}
+        \le 2X\left(\frac{\mathrm e S}{d+1}\right)^{d+1}
+        <X/(2(r+1)).
+\]
+每一项整数计数的误差不超过一，总计至多 $(r+1)^{d+1}$。故取 $T=\max(L,\lceil(d+3)\log_2(r+1)\rceil+3)$ 足够，附加维数为 $O(\log^2 m)$。
+\sub{二阶预算为什么足够}
+由于 $r\le M$，上述 $T$ 是 $O(\log^2 m)$，故实际集合的大小为
+\[
+ n'=m+L+T+2=2l+O(\log^2 m).
+\]
+在 C1 的选择下，$2l\le n-\lceil\log^3 n\rceil$，所以对充分大的 $n$ 一定有 $n'\le n$。D3 的奇偶补维保持归一化上界。由 $W\ge2/(m+1)$ 也保证 D1 的假设成立，因而
+\[
+ \frac{f(n)}{2^n}\le\frac{f(n')}{2^{n'}}
+ \le(1+O(m^{-4}))\|h^{\rm act}\|_2^2 .
+\]
+最后的相对误差对 C3 的二阶项没有贡献。这也说明不必假设 $n$ 落在某个特殊子列上。\hfill$\square$
+
+\newpage
+\grouphead{v}{复核附录}
+\titleline{V1}{两项增益如何向下估计}{数值证书\quad / \quad H3b--H3d}
+这里的 $f$ 只指 H3d 的密度下界。以下给出 \texttt{lag\_bounds} 的逐区间规则，所有分点均为 $1/500$ 的整数倍，记一小段为 $[l,r]$。
+\sub{短距离}
+在 $[0,8]$ 上，
+\[
+ G'(z)=2z\left(\delta-\frac2{(2+z^2)^2}\right)\le0.
+\]
+故在 (C2) 中，以 $G(r)$ 代替 $G(z)$，正分式分子用 $1-G(kl)\ge0$，分母用右端点的值。其后三项都是应扣除量，在 $r$ 取值均给出上界。四次项另用 $\sqrt\delta/t<.0502$，因为 $.0502^2>100\delta$。对 $2\le k\le8$ 的所有结果及零取最大，再乘 $f(r)$，得到 $fU$ 的下界。
+
+\sub{中距离}
+在 $I'$ 上 $x=\delta z^2\le.0064512$，故 $0\le A(z)\le2(1-x)=C(z)$。在 $I$ 上 $z^2\ge2$，从而 $H(z)\ge0$。记
+\[
+ a(s,t)=2\left(\frac{s^2}{s^2+2}\right)^2\!\left(1-\delta(1+t^2)\right)^3.
+\]
+于是 $a(l,r)\le A(z)\le a(r,l)$。把 H3d 的 $w_2$ 展开，在 $[l,r]\subset I$ 上有
+\[
+ \begin{aligned}
+ H(z)&\ge\frac{2}{2+r^2}-\frac1{l^2}+\delta(3l^2+2),\\
+ w_2(z)&\ge\tfrac12 a(2l,2r)f(2r)\\
+ &\quad+\tfrac14\ind_{\{2r\le8\}}\big[C(2r)-a(2r,2l)\big]_+
+                  a(4l,4r)f(4r).
+ \end{aligned}
+\]
+第二项只在 $2r\le8$ 时求值。把第一行与零取最大再与后两行相乘，所得为 $w_2 H$ 的下界。
+
+\sub{指数函数与求和}
+由 $.149^2 D^2(22/7)<\delta$ 及 $\pi<22/7$，H3d 采用的密度系数可取 $.149$。写 $f(s)=.149\,\e^{-32x}$，其中 $0\le x<1$。取 $\e^{-x}$ 在零点的十七次泰勒多项式，交错级数余项保证这是正下界。向下取到 $10^{-16}$ 的网格上，再连续平方五次，每次都向下取整。乘 $.149$ 以及计算每格被积函数下界后也向下取整。对各格累加并乘 $1/500$ 即得 H3d 所用数值。
+\newpage
+\titleline{V2}{有限证书与可重复计算}{核验说明\quad / \quad Python 3.10 或更高版本}
+将 \texttt{bounds.tex} 与 \texttt{verify.py} 放在同一目录，运行 \texttt{python3 verify.py}。脚本只用标准库，所有断言均以整数或有理数判断。日志中的小数用于显示，不能用显示值替代有理数参与严格比较。
+
+\sub{下界用到的计算}
+\begingroup\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{36mm}p{39mm}p{79mm}@{}}
+\toprule
+程序入口 & 正文位置 & 核验内容\\
+\midrule
+\texttt{check\_table} & H9a、H9b & 对照源文的 $A_k,P,Q,B_{kj}$ 与程序系数。\\
+\texttt{lag\_bounds} & H3b--H3d、V1 & 两项积分分别大于 $.00435$ 和 $.01592$，加权和大于 $.02020$。\\
+\texttt{broad\_bound7} & H9a--H10 & 两组 Bernstein 检验及宽窗下界 $>.2784$。\\
+\texttt{cert} & H2、H3、H5、H6 & 熵、单步上界、导数常数及尾项。\\
+\texttt{cert} & H11a--H12 & 三次降阶、奇偶损失、窄窗校正及最终 $>.252$。\\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\sub{初等常数的包围}
+平方根用整数平方根向下取整，再加一个网格单位得上界。$\pi$ 用
+$16\arctan(1/5)-4\arctan(1/239)$ 计算，恒等式由正切倍角、差角公式和角度范围确定。反正切用交错级数。对 $\log x$ 先取倒数或除以二，归约到 $1\le x\le2$，再令 $v=(x-1)/(x+1)$，使用
+\[
+ 0\le\log x-2\sum_{j=0}^{31}\frac{v^{2j+1}}{2j+1}
+ \le\frac{2v^{65}}{65(1-v^2)} .
+\]
+对 $0\le x\le30$，用指数级数的前 $101$ 项，余项至多为第 $100$ 次项乘 $x/(101-x)$，这是对后续项比值作几何级数估计。负自变量取倒数时交换端点。非整数幂的比较通过两侧同升正整数次幂完成。
+
+\sub{上界的闭式}
+\texttt{up\_constants} 对三次多项式作二分，以 $C=2z/(1-z)-5/3$ 的单调性及 $c_1^3=C^3/81$ 确认
+\[
+ .127662638177254<c_1<.127662638177255<.127663 .
+\]
+A3 的收敛性来自 (3)。程序另算 $J=120$ 的有限损失，作为递推与下标的交叉检查。
+\newpage
+\titleline{V3}{哪些结论仍需人工复核}{审阅清单\quad / \quad 解析证明与有限测试}
+\sub{构造的有限测试}
+\texttt{up\_heat} 验证 D5--D7 初始化到宽度 $24$ 的前缀和与能量。\texttt{up\_energy} 从宽度 $18$ 开始执行 B1 的十六批扫描，核验访问次数、去重和 A1 的两条平方恒等式。正交恒等式用一组人为指定的有理残差测试。
+
+\texttt{up\_graph} 对从 $1$ 出发在 $2$ 结束、长度为 $2,4,6,8,10$ 的全部 $64$ 条正整数路径构造矩阵。测试中为穷举子集和取短附加链 $L=2$，逐图检查余子式、原始性、总数及互异性。另有三个镜像算例使用 D1 的规定链长，独立检验 $W=2\|h\|_2^2$。短链算例不用于估计渐近误差。
+
+\sub{建议独立复核的推导}
+\textbf{一、从离散计数取极限。}H2 的正态替换是在固定 $y-x$ 后进行的。H3c 对混合步长 $h,h+1$ 使用半格拆分，需核对测试函数平移后的抵消，并确认 H3d 的一致性允许再按方向加权。
+
+\textbf{二、换位与正测度。}H6--H9 的删位、分部积分和截断均要保留误差方向。特别要核查 H9a 中每一个正部和绝对值的系数，以及 H11b--H12 中负号事件的因子二与两种高斯窗的比较。代码只检查推导所得的有限不等式。
+
+\textbf{三、有限扫描到二阶项。}B4--B7 需要对全部批次及任意截断点控制平方误差。C1--C3 先固定 $\varepsilon$，令 $n$ 趋于无穷，再令 $\varepsilon$ 趋于零。有限递推的吻合无法给出这一一致估计。
+
+\textbf{四、整数转移。}D2--D3 需要对所有素数满足秩条件，D8 需要保证容斥所需的附加维数是 $O(\log^2 m)$。有限图测试无法涵盖任意图。
+
+\sub{与前稿的数值对照}
+下表依次给出 H3 的上界、H3d 的增益下界和 H10 的下界。两行均以同一套多项式检验。新版同步调整步长密度系数和 (C2) 的四次项，H12 仍给出 $>.252$。
+\[
+ \begin{array}{c|ccc}
+ 10^5\delta & \text{H3}&\text{H3d}&\text{H10}\\\midrule
+ 2.50&.27132&.01970&.27846733\\
+ 2.52&.27219&.02020&.27846725
+ \end{array}
+\]
+\sub{版本和材料}
+本文据本次讨论中的下界曲率稿和上界三格外扩稿合编。所给 \texttt{progress.pdf} 与 \texttt{periodic-final(1).pdf} 用作对照，正文不要求读者另行查阅。文中采用标准的中心极限定理、傅里叶反演、Parseval 公式、弱星紧性等基础结果。上述程序未将解析证明形式化，稿件也未经过同行评议。
+\end{document}

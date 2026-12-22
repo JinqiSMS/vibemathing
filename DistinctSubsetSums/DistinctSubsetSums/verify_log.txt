@@ -1,0 +1,36 @@
+[下界] 系数表、区间运算和有理证书
+H9a/H9b: A, P, Q and all 28 B polynomials match the LaTeX source.
+C1 and H8a: all binary strings for 2 <= k <= 8 and root brackets passed.
+upper bounds on coefficient deficits in 1e-7: [55, 103, 89, 8, 4, 1, 1] lower for w B10: -1.2909870047937022
+polynomial comparison passed
+本稿 delta = 63/2500000
+short, medium lag certified gains 0.004354970712637621 0.015929827102025028
+combined gain 0.020223943421218662
+certified wide-window lower: 0.2784672510493431
+H3 midpoint upper bound 0.27218900537075996
+H3d: midpoint upper after both gains 0.2519650619495413
+H1: 10^15 times the lower coefficient lies strictly between 797904667493797 and 797904667493798
+H6 transfer tail 1.1198617967417795e-15
+H11a heat bounds verified
+initial I upper, R lower, final I upper, central lower 0.0055467976865601395 0.003079300028904903 0.005297382476844583 0.004446890523017777
+H12 midpoint lower bound 0.25206958418258096
+rational certificates passed
+前稿对照 delta = 1/40000
+short, medium lag certified gains 0.004345296633072277 0.015954832281837143
+combined gain 0.020239228528164694
+certified wide-window lower: 0.27846733217702785
+H3 midpoint upper bound 0.27131087315208713
+H3d: midpoint upper after both gains 0.25107164462392245
+H1: 10^15 times the lower coefficient lies strictly between 797904507916885 and 797904507916886
+H6 transfer tail 1.1198617967417795e-15
+H11a heat bounds verified
+initial I upper, R lower, final I upper, central lower 0.005546795846281629 0.0030793031096473535 0.005297377942257839 0.004446893191085923
+H12 midpoint lower bound 0.25206958418258096
+rational certificates passed
+[上界] 代数常数、局部递推、有限扫描与小型整数矩阵
+A2–A3: 0.127662638177254 < C/9^(2/3) < 0.127662638177255
+A3: J = 120, |truncated loss - C| < 10^(-60)
+D5–D7: exact prefix and energy checks through width 24
+A1/B1: exact identities for 16 batches, 1219 steps after merging
+D1–D4: all cofactors and subset sums for 64 small graphs, 3 full-prefix mirror checks
+PASS: 所选有限核验已通过。解析证明与一致渐近估计仍需独立审阅，见文稿 V3。

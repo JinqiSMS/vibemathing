@@ -1,0 +1,679 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+% 建议用 XeLaTeX 编译两次。无思源字体时改用 ctex 的 Fandol 字体。
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+  \setsansfont{Noto Sans CJK SC}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip=0pt plus 1pt
+}{\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{123B54}
+\definecolor{link}{HTML}{006A70}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarks=false]{hyperref}
+\hypersetup{pdftitle={深度线性神经网络梯度流的几乎处处全局收敛}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}深度线性网络\quad / \quad 梯度流}
+\fancyhead[R]{\small\sffamily\color{ink}证明稿\quad 2026.12.15}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.8em}
+\setlength{\parskip}{2.8pt}
+\linespread{1.17}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\renewcommand{\proofname}{\normalfont\bfseries 证明}
+\renewcommand{\refname}{参考文献}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\step}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\quad}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}深度线性神经网络梯度流的几乎处处全局收敛}\\[6pt]
+{\small 关于 Bah 等人猜想 41(a) 的一份证明稿}
+\end{center}
+
+\noindent\textbf{说明。}
+本文使用 Ding 的预印本 \cite{ding} 中的非振荡定理。
+文中的负曲率估计和零测集论证是本稿的推导，尚未经独立同行评审。
+为便于核对，特别列出从变分方程过渡到两条轨道之差的步骤。
+这一过渡在 Hessian 有不同量级的特征值时很重要。
+
+\begin{theorem}\label{thm:main}
+设 $L\ge3$，$d_0,\ldots,d_L,n$ 为正整数，
+$X\in\R^{d_0\times n}$，$Y\in\R^{d_L\times n}$，且 $XX\T\succ0$。
+在 $\Theta=\prod_{i=1}^L\R^{d_i\times d_{i-1}}$ 上取标准欧氏度量。令
+\[
+ f(\theta)=\tfrac12\norm{W_L\cdots W_1 X-Y}_F^2,\qquad
+ \dot\theta=-\nabla f(\theta).
+\]
+对 Lebesgue 几乎处处的初值，解在 $[0,\infty)$ 上存在，并且收敛到某个全局极小点。
+\end{theorem}
+
+\section{证明结构与所用的外部结果}
+记 $N=\dim\Theta$，矩阵空间取 Frobenius 范数，有限维坐标中的向量用 $|\cdot|$ 表示其欧氏范数。令
+\[
+ S_X=(XX\T)^{1/2},\qquad Q=YX\T S_X^{-1},\qquad
+ V_1=W_1 S_X,\quad V_i=W_i\quad(i>1).
+\]
+配方得到
+\[
+ f=\tfrac12\norm{V_L\cdots V_1-Q}_F^2+
+       \tfrac12(\norm{Y}_F^2-\norm{Q}_F^2).
+\]
+下文只在计算函数值及其微分时更换坐标。梯度流、沿轨道的 Hessian 特征值和负曲率估计均以原来的 $\theta$ 坐标为准。
+
+设 $b_*=\min_{0\le i\le L} d_i$，$k_*=\min(b_*,\rank Q)$。
+每个秩至多 $b_*$ 的矩阵都可分解为这些层宽的矩阵之积，方法是把它的奇异值分解通过各隐藏层中的相应维数子空间传递。
+故最优乘积是 $Q$ 的最佳秩至多 $k_*$ 逼近。
+
+Bah、Rauhut、Terstiege 和 Westdickenberg 的定理 5、28、39(a) \cite{bah} 给出以下事实。
+每个初值产生一条有界的全局轨道，并收敛到临界点 $p$。
+除去零测集后，$\nabla^2 f(p)\succeq0$，且极限乘积是 $Q$ 在其自身秩 $k$ 下的最佳逼近，$0\le k\le k_*$。
+这里可逆右乘 $S_X$ 保秩。待排除的是 $k<k_*$。
+对这类极限，本文分别处理两种速度。
+\begin{itemize}
+\item 指数收敛时，用局部临界集的维数和一个直接的差分估计排除正测度吸引域。
+\item 非指数收敛时，先证明沿轨道最终有
+$\lambda_{\min}(\nabla^2 f)\le -c/t$，其中 $c>0$ 可依赖轨道。
+再证明一般的多项式梯度流中，这样的收敛轨道来自零测集。
+\end{itemize}
+
+\step{非振荡性。}
+按 Ding \cite[定理 1.1]{ding}，实解析梯度轨道若收敛到一点，则沿轨道每个实解析函数芽的符号最终固定。
+把变量 $u=1/t$ 加到 $t\ge1$ 的轨道中，因 $\dot u=-u^2$，增广轨道仍是势函数 $f+u^3/3$ 的负梯度轨道。
+由半代数集的有限符号描述，任何关于 $(t,\theta)$ 的半代数条件最终恒真或恒假。
+特别地，沿轨道的实值半代数表达式在扩充实轴上有极限，比较它与每个有理数即可。
+这里仅对单条轨道使用此定理，不需要一致的过零次数上界。
+
+置 $s=\log t$，用 $D$ 表示沿轨道对 $s$ 求导。
+在需要求导的半代数表达式上可以反复使用上述性质。
+确切地说，对任意固定的有限阶数，取半代数光滑分层使表达式在各层上有相应阶数的连续导数。
+轨道尾部落在其中一层，向量场在轨道点切于该层，故各阶沿轨道导数仍可由半代数表达式给出。
+也可在切空间上投影向量场后反复求导。
+若某表达式有有限极限，则其每一固定正阶的 $D$ 导数均趋于零，因为各导数都有扩充极限。
+又若 $1\le w(s)\le C e^s$ 最终成立，且 $w$ 来自这样的表达式，则
+\begin{equation}\label{eq:lograte}
+ D\log w\longrightarrow\ell\in[0,1],\qquad
+ D^j w=O(w)\quad(j\ge1).
+\end{equation}
+事实上 $Dw/w$ 有极限，积分并用两侧界即可限制该极限。再对 $Dw/w$ 反复求导即得第二式。
+
+\section{非全局极限附近的局部坐标}
+固定上面 $k<k_*$ 的一个极限 $p$。对输入和输出取正交基，使
+\[
+ Q=\begin{pmatrix}S&0\\0&T\end{pmatrix},\qquad
+ (V_L\cdots V_1)_p=\begin{pmatrix}S&0\\0&0\end{pmatrix},
+\]
+其中 $S$ 为正的 $k$ 阶对角阵，$T\ne0$ 为矩形对角阵。允许截断处奇异值重合。
+当 $k=0$ 时，下文所有涉及前 $k$ 个坐标的块均删去。
+
+用 $E_0,E_L$ 表示前 $k$ 个坐标的嵌入。对 $1\le i<L$，令
+\[
+ U_i=V_i\cdots V_1 E_0,\qquad
+ J_i=E_L\T V_L\cdots V_{i+1},\qquad C=J_iU_i.
+\]
+在 $p$ 附近 $C$ 可逆。从 $\ker J_i$ 的局部 Grassmann 坐标光滑地选一组基 $N_i$，
+记 $G_i=[U_i,N_i]$。在这些基下有
+\begin{equation}\label{eq:chart}
+ G_1^{-1} V_1=\begin{pmatrix}I&B\\0&A_1\end{pmatrix},\quad
+ G_i^{-1} V_iG_{i-1}=\begin{pmatrix}I&0\\0&A_i\end{pmatrix}\ (1<i<L),\quad
+ V_LG_{L-1}=\begin{pmatrix}C&0\\ F&A_L\end{pmatrix}.
+\end{equation}
+中间等式利用了 $V_iU_{i-1}=U_i$ 及 $J_{i-1}=J_iV_i$。
+$\alpha=(C-S,B,F)$，$A=(A_1,\ldots,A_L)$ 和 $\beta=(U_i,\ker J_i)_{1\le i<L}$ 是独立的光滑局部坐标。
+事实上，任取邻近值，由 \eqref{eq:chart} 恢复各层，再算出的前向像与后向核正好是所选的 $U_i,\ker J_i$。
+记逆坐标映射为 $\Phi$，并令
+\[
+ P=A_L\cdots A_1,\qquad K=A_{L-1}\cdots A_2,\qquad
+ V_L\cdots V_1=\begin{pmatrix} C&CB\\ F&FB+P\end{pmatrix}.
+\]
+在 $p$ 处 $\alpha=0$，$A=A^*$，$P(A^*)=0$。
+略去常数后，有
+\begin{align}
+ \widetilde f=f\circ\Phi
+ &= f_0(\alpha)-\ip{T}{P}+\tfrac12\norm P_F^2+\ip{FB}{P},\label{eq:loss}\\
+ f_0(\alpha)
+ &=\tfrac12\big(\norm{C-S}_F^2+\norm{CB}_F^2+\norm F_F^2+\norm{FB-T}_F^2\big).\nonumber
+\end{align}
+这里 $\ip{U}{V}=\tr(U\T V)$。函数不依赖 $\beta$。
+
+\begin{lemma}\label{lem:kernel}
+在上述临界点有 $K^*=0$，且对 $A$ 的 Hessian 为
+$\widetilde f_{AA}(p)=\dd P(A^*)\T\dd P(A^*)$。此外，$p$ 不是局部极小点。
+\end{lemma}
+\begin{proof}
+只考虑 $\alpha=0$ 的限制。以下各层取在 $A^*$。
+任取 $i<j$，置 $C_0=A_{i-1}\cdots A_1$，$B_0=A_L\cdots A_{j+1}$，
+$M=A_{j-1}\cdots A_{i+1}$，$X_0=B_0 A_j$，$Y_0=A_iC_0$。空积为恒等映射。
+下面证明
+\begin{equation}\label{eq:pivot}
+ C_0T\T B_0\ne0\quad\Longrightarrow\quad M=0 .
+\end{equation}
+若 $x\in\ker(X_0M)$，取第 $i$ 层变化 $xv\T$。乘积一阶变化为零，单层二阶变化也为零。
+由 Hessian 半正定，这个方向与任意第 $j$ 层变化 $uy\T$ 的混合二次型为零，即
+\[
+ (v\T C_0T\T B_0u)(y\T Mx)=0 .
+\]
+第一因子可取非零。于是 $\ker(X_0M)=\ker M$。
+同理有 $\ker((MY_0)\T)=\ker M\T$。
+于是 $\rank M=\rank(X_0MY_0)=\rank P=0$。
+令 $i=1,j=L$ 得 $K^*=0$。
+对每一对层，或 $C_0 T\T B_0=0$，或 $M=0$，所以 $\ip{T}{\dd^2P}=0$，得到所述 Hessian。
+
+若 $p$ 为局部极小点，则当中间积 $K^*=0$ 时，任意充分小的两端扰动均保持乘积为零，仍为局部极小点。
+更一般地，若某连续子积 $A_j\cdots A_i=0$，可任意微扰它外面的层而不改变乘积。
+可使 $C_0 T\T B_0\ne0$，因为这是一个不恒为零的矩阵多项式，各剩余层宽均至少为一，可沿一维方向传递 $T$ 的非零分量。
+若 $i<j$，式 \eqref{eq:pivot} 迫使再去掉两端后的子积也为零。
+如此递推，长度二时得到恒等映射为零的矛盾，长度一时该层的一阶梯度非零，也矛盾。
+\end{proof}
+
+\section{非指数收敛迫使出现负曲率}
+\begin{lemma}\label{lem:curv}
+若轨道趋于第 2 节的 $p$，且对任何 $\gamma>0$ 都没有
+$|\theta(t)-p|=O(e^{-\gamma t})$，则存在 $c>0$，使充分大时
+\[
+ \lambda_{\min}(\nabla^2 f(\theta(t)))\le -c/t .
+\]
+\end{lemma}
+\begin{proof}
+\step{径向估计。}
+写 $r=|\theta-p|$，$g=|\nabla f(\theta)|$。轨道非常值，故 $r,g>0$。
+由非振荡性，$\nabla f/g$ 有单位极限向量 $v$。
+对 $\theta(t)-p=\int_t^\infty \nabla f(\theta(u))\,\dd u$ 取与 $v$ 的内积，
+可知 $\int_t^\infty g(u)\,\dd u\sim r$，并且
+\begin{equation}\label{eq:radial}
+ \ip{\nabla f}{\theta-p}\sim rg,\qquad \dot r\sim-g,\qquad g=o(r).
+\end{equation}
+最后一式用到 $g/r$ 有极限，若极限为正就至少指数收敛。
+又有 $r=O(t^{-\eta})$ 对某 $\eta>0$ 成立。确实，解析梯度不等式
+$g\ge c_0(f-f(p))^\nu$ 可取 $1/2<\nu<1$，
+由 $\dot f=-g^2$ 得 $f-f(p)=O(t^{-1/(2\nu-1)})$，
+而尾长至多为 $C(f-f(p))^{1-\nu}$。
+$\frac{\dd}{\dd t}(r/g)$ 在扩充实轴上有极限。若趋于 $+\infty$，
+则 $g/r=o(1/t)$，积分 $-\frac{\dd}{\dd t}\log r\sim g/r$ 与上述幂次上界矛盾。
+因此 $r/g=O(t)$。下面只须证明最终有 $\lambda_{\min}\le-c_1g/r$。
+
+\step{反设负曲率过小。}
+否则存在趋于无穷的时刻序列使 $\nabla^2 f\succeq-o(g/r)I$。
+以下估计均沿此序列。在局部坐标 $z=(\alpha,A,\beta)$ 中，记 $z^*=\Phi^{-1}(p)$。
+因为 $\Phi$ 有界的二阶导数只贡献 $O(g)$ 的 Hessian 误差，故
+\begin{equation}\label{eq:change}
+ \nabla^2\widetilde f\succeq-o(g/r)I,\qquad
+ |\nabla\widetilde f|=O(g),\qquad
+ \dd\widetilde f[z-z^*]\sim rg .
+\end{equation}
+最后一式用 $\dd\Phi(z)[z-z^*]=\theta-p+O(r^2)$。
+
+取 $K$ 的最大奇异值 $\kappa$ 及相应单位向量 $Kx=\kappa y$，
+并取 $u\T Tv=\norm T_{\rm op}>0$ 的单位向量。
+仅在两端取变化 $H_1=xv\T,\ H_L=uy\T$。则
+$\dd P[H]=O(\kappa)$，$\dd^2P[H,H]=2\kappa uv\T$。
+因 $K^*=0$，$\kappa\to0$，于是
+\[
+ \dd^2\widetilde f[H,H]\le C_1\kappa^2-c_2\kappa,\qquad
+ \norm P_F=O(\kappa)=o(g/r).
+\]
+若 $\kappa=0$，结论直接成立。
+另一方面，记 $\delta=A-A^*$，$J=\dd P(A^*)$。
+由引理 \ref{lem:kernel} 及 $\widetilde f_{\alpha A}(p)=0$，
+$J\T J\delta=O(g+r^2)$，从而 $J\delta=O(g+r^2)$，因为 $J$ 是固定线性映射。
+于是 $\norm P_F=O(g+r^2)=o(r)$，用 $\norm P_F^2=O(g\norm P_F+r^2\norm P_F)$ 可得
+\begin{equation}\label{eq:err}
+ \norm P_F^2+r^2\norm P_F=o(rg).
+\end{equation}
+
+\step{已拟合的奇异方向。}
+有 $\partial_\alpha f_0=O(g+r\norm P_F)=O(g)$。说明
+$\dd f_0[\alpha]=o(rg)$ 时需要考虑重奇异值。
+在坐标 $(C-S,U=CB,F)$ 中，$f_0$ 在原点的 Hessian 二次型为
+\[
+ \norm{\Delta C}_F^2+\norm U_F^2+\norm F_F^2-2\ip T{F S^{-1}U}.
+\]
+对角展开表明，核仅由 $S_{ii}=T_{jj}>0$ 时 $U_{ij}=F_{ji}$ 的成对变化张成。
+在相同奇异值对应的左右子空间中同时旋转已选和未选奇异向量，得到一族秩 $k$ 最优矩阵。
+以这些成对旋转角为参数，在零点的导数恰好张成该核，且线性无关。
+故在 $\alpha$ 坐标有一张过原点的光滑临界子流形，切空间等于 Hessian 的核。
+沿核的正交补将它表示为图，由法向 Hessian 可逆性，$\alpha$ 到该图的距离为 $O(|\partial_\alpha f_0|)=O(g)$。
+在图上相应的点处，$\alpha$ 距该点的切空间为 $O(g+r^2)$；
+$\partial_\alpha f_0$ 的切向分量为 $O(g^2)$，这由在该图上作 Taylor 展开、Hessian 消灭切向量而得。
+所以 $\dd f_0[\alpha]=O(g(g+r^2)+rg^2)=o(rg)$。
+式 \eqref{eq:err} 也控制了交叉项对 $\alpha$ 的径向微分。
+由 \eqref{eq:change} 和 $\beta$ 方向的独立性得到
+\begin{equation}\label{eq:delta}
+ \dd_A\widetilde f[\delta]\sim rg .
+\end{equation}
+
+\step{把剩余各层接成一个环。}
+在 $\bigoplus_{i=0}^L \R^{d_i-k}$ 上定义算子 $\mathcal A$，依次用
+$A_1^*,\ldots,A_L^*,R=T\T$ 把各个直和分量映到下一个，最后回到第零个。
+每个连续 $L$ 个箭头的乘积都为零。
+去掉 $R$ 得到 $P(A^*)=0$，去掉 $A_i^*$ 得到
+$A_{i-1}^*\cdots A_1^* R A_L^*\cdots A_{i+1}^*=0$，
+正是 $\partial_{A_i}\widetilde f(p)=0$ 的转置。因此 $\mathcal A^L=0$。
+
+取 $\mathcal A$ 的 Jordan 链基，使每个基向量属于一个直和分量。
+这里可直接证明这种基存在。若最长链长为 $l$，取齐次向量 $x$ 使
+$x_j=\mathcal A^j x$ 在 $0\le j<l$ 均非零。
+因 $l\le L$，这些向量处在不同分量。取只支撑在最后一个分量上的线性泛函 $\varphi$，
+$\varphi(x_{l-1})=1$。则
+$\sum_{j=0}^{l-1}x_j\varphi\mathcal A^{l-1-j}$ 是保持分量、与 $\mathcal A$ 交换的链上投影。
+在其核上归纳即可。各分量内的基不必正交，固定的换基只影响估计常数。
+
+把 $\delta$ 分成同一链内部的分量 $\delta_0$ 和不同链之间的分量 $\delta_1$。
+每条链至多占据 $L$ 个连续顶点，环有 $L+1$ 个顶点。
+故同一链上可能出现的矩阵元只在该链相邻的两项之间，且相应原矩阵元等于一。
+
+在每个顶点上取可逆对角变换 $H_i$，使 $H_0 R=RH_L$，作用为
+$A_i\mapsto H_i A_i H_{i-1}^{-1}$。
+此时 $P\mapsto H_L P H_0^{-1}$，$\tr(RP)$ 不变。
+考虑 $H_i(\tau)=\exp(\tau B_i)$，其中 $B_i$ 为这些基下的对角生成元。
+当生成元有界时，由 \eqref{eq:loss} 和 \eqref{eq:err}，沿此作用的函数值在 $\tau=0$ 的一、二阶导数均为 $o(rg)$。
+
+先在各链上从零开始逐项指定对角权，使相邻权之差等于 $\delta_0$ 中相应的矩阵元，
+遇到 $R$ 的边则差为零。这些权为 $O(r)$，作用在 $A$ 上的速度为
+$\delta_0+O(r^2)$。由 \eqref{eq:change} 得 $\dd_A\widetilde f[\delta_0]=o(rg)$，所以
+$\dd_A\widetilde f[\delta_1]\sim rg$。
+
+再对每条链 $j$ 单独取权一，其余链取权零。这种变化固定 $A^*$ 和 $R$。
+设诱导在 $\delta$ 上的线性生成元为 $D_j$。从链 $a$ 指向链 $b$ 的矩阵元的权是
+$\mathbf1_{b=j}-\mathbf1_{a=j}$，故 $\sum_j D_j^2\delta=2\delta_1$。
+沿这些曲线的二阶导数求和，得到
+\[
+ o(rg)=\sum_j\dd^2_{AA}\widetilde f[D_j\delta,D_j\delta]
+                  +2\dd_A\widetilde f[\delta_1].
+\]
+但 $\sum_j |D_j\delta|^2=O(r^2)$。由 \eqref{eq:change}，右边至少为
+$-o(rg)+(2+o(1))rg$，矛盾。这证明了负曲率估计。
+\end{proof}
+
+\section{指数收敛到非极小临界点的情形}
+\begin{lemma}\label{lem:exp}
+对实解析函数的负梯度流，指数收敛到 Hessian 半正定、但不是局部极小点的临界点的初值构成零测集。常值轨道也包括在内。
+\end{lemma}
+\begin{proof}
+固定一个这样的点 $p_0$，以 $H_0=\nabla^2 f(p_0)$ 的像 $E$ 与核 $Z$ 作正交分解，记相应投影为 $\Pi_E,\Pi_Z$。
+由解析隐函数定理，$\Pi_E\nabla f=0$ 在小邻域中是一张关于 $Z$ 坐标的解析图。
+函数在图上的限制不可能局部常值，否则沿 $E$ 方向的正定性会使 $p_0$ 为局部极小点。
+故局部临界点的 $Z$ 坐标在 $Z$ 中为零测集，因为它们包含在某个非恒零实解析偏导数的零集中。
+
+固定指数下界 $\gamma>0$，考虑极限 $p$ 在小球中且
+$|x(t)-p|\le\epsilon e^{-\gamma t}$ 的轨道，时间起点可平移。
+取两条这样的轨道 $x,y$，极限为 $p,q$，并写 $w=(x-p)-(y-q)$。
+由积分中值公式，若球半径及 $\epsilon$ 充分小，则
+\[
+ w'=-H_0w+R(t),\qquad
+ |R(t)|\le \delta |w(t)|+C\epsilon e^{-\gamma t}|p-q|
+\]
+其中 $\delta$ 可任意小。确实，对 $\nabla f(p+u)-\nabla f(p)$ 先改变 $u$ 再改变 $p$，
+后者的导数为 $O(|u|)$。
+取 $0<\gamma'<\gamma$ 且小于 $H_0$ 的全部正特征值。若 $E=\{0\}$，则只要求 $0<\gamma'<\gamma$。
+令 $M=\sup_{t\ge0}e^{\gamma't}|w(t)|<\infty$。
+$E$ 分量从零向前积分，$Z$ 分量从无穷向后积分，得
+\[
+ M\le |\Pi_Ew(0)|+C_{\gamma',H_0}(\delta M+C\epsilon |p-q|).
+\]
+吸收右侧的 $M$ 项可知，$x(0)$ 是 $(\Pi_E x(0),\Pi_Z p)$ 在所得参数集上的 Lipschitz 函数，
+这里用到极限点所在图局部 Lipschitz。该参数集在 $E\times Z$ 中为零测集，故像也为零测集。
+
+对每个正有理数 $\gamma$ 取上述邻域的可数子覆盖，再对整数起始时刻取可数并。
+任意有限时间流映射在其定义域内是局部微分同胚，零测集的原像仍为零测集，结论成立。
+\end{proof}
+
+\section{多项式梯度流的负曲率与零测集}
+以下引理独立于神经网络。证明中需要控制两条轨道的差。只考察单条轨道的线性化，
+并不能直接给出正测度集合在流下的行为。
+
+\begin{lemma}\label{lem:avoid}
+设 $f:\R^N\to\R$ 是多项式。考虑 $\dot x=-\nabla f(x)$ 的全局正向收敛轨道。
+其中满足
+\begin{equation}\label{eq:neg}
+ \liminf_{t\to\infty}\big[-t\lambda_{\min}(\nabla^2 f(x(t)))\big]>0
+\end{equation}
+的轨道，其初值集为 Lebesgue 零测集。
+\end{lemma}
+
+\subsection{时间变换与变分方程}
+下文证明引理 \ref{lem:avoid}。使用 $s=\log t$，把 $x(e^s)$ 简写为 $x(s)$，$D=\dd/\dd s$。
+令
+\[
+ A(t,x)=-t\nabla^2 f(x),\qquad
+ F_0(t,x)=x,\qquad F_{j+1}=t\partial_t F_j-t(\partial_x F_j)\nabla f(x).
+\]
+$F_j$ 为多项式，$D^j x=F_j(t,x)$。第 1 节的非振荡性说明，沿每条收敛轨道
+$F_j\to0$ 对 $j\ge1$ 成立。
+把对称矩阵 $A$ 的有序特征值记为 $a_i$，取半代数的正交单位特征基 $e_i$。
+这可由半代数选择，或在各重数类型中对坐标轴的投影按固定顺序正交化得到。
+每个 $a_i$ 有扩充极限，每个 $e_i$ 有单位极限 $e_i^\infty$，且 $D^j e_i=o(1)$ 对 $j\ge1$ 成立。
+
+记 $I$ 为 $|a_i|\to\infty$ 的指标集，$m=|I|$。令
+\[
+ B_\infty=\sum_{i\notin I} a_i^\infty e_i^\infty(e_i^\infty)\T,\quad
+ \Pi_\infty=\sum_{i\in I}e_i^\infty(e_i^\infty)\T,\quad
+ A_0=\sum_{i\notin I}a_i e_i e_i\T,\quad \Pi=\sum_{i\in I}e_i e_i\T .
+\]
+对 $i\in I$，记 $b_i=1/a_i$，则 $b_i\to0$ 且由 \eqref{eq:lograte}，
+$D^j a_i=O(|a_i|)$，$D\log|b_i|$ 有有限极限。
+定义多项式及其系数绝对值的上界
+\begin{equation}\label{eq:poly}
+ P_b(X)=\prod_{i\in I}(1-b_i X)=\sum_{k=0}^m p_k X^k,\qquad
+ \prod_{i\in I}(1+|b_i|X)=\sum_{k=0}^m c_k X^k .
+\end{equation}
+所以 $|p_k|\le c_k$，$c_0=1$，$c_{k+1}=o(c_k)$。所有多项式作用于 $D$ 时，
+先求导再左乘当前系数，除非明确写出对整个表达式的导数。下文空积等于一。
+
+在一条固定轨道的某个时刻取任意变分 $v$，令 $q_j=\partial_x F_j(t,x)v$，特别地 $q_0=v$。
+把 $v$ 延拓成变分方程 $Dv=Av$ 的解，则 $q_j=D^jv$，这是对流关于初值求导得到的。
+记
+\[
+ \mathcal N_b(q)=|q_0|+\sum_{k=0}^m c_k |q_{k+1}|.
+\]
+我们先证明以下三个估计，其中 $o(1)$ 在该轨道上对所有 $v$ 一致。
+\begin{align}
+ |\Pi q_0|&\le o(1)\mathcal N_b(q),\label{eq:jet1}\\
+ |(1-\Pi)q_1-A_0 q_0|&=0,\label{eq:jet2}\\
+ \left|\sum_{k=0}^m p_k q_{k+1}-A_0 q_0\right|&\le o(1)\mathcal N_b(q).\label{eq:jet3}
+\end{align}
+这里和以下 $1-\Pi$ 中的 $1$ 表示恒等算子。
+前两式来自 $e_i\T q_1=a_i e_i\T q_0$。
+若 $i\notin I$，将此等式求 $k$ 次导数，利用 $a_i,e_i$ 的各阶导数有界，得
+$|e_i\T q_{k+1}|\le C\sum_{j=0}^k|q_j|$。乘 $c_k$ 后，$k\ge1$ 的各项均为 $o(\mathcal N_b(q))$。
+
+若 $i\in I$，写 $P_b=(1-b_i X)\sum_{k=0}^{m-1}p_{ik} X^k$，$|p_{ik}|\le c_k$。
+需控制 $e_i\T(q_{k+1}-b_i q_{k+2})$。
+对 $e_i\T q_1=a_i e_i\T q_0$ 求 $k+1$ 次导数，再乘 $b_i$，得
+\begin{align*}
+ e_i\T(q_{k+1}-b_iq_{k+2})
+ =\sum_{l=1}^{k+1}\binom{k+1}{l}
+ \big[b_i(D^l e_i)\T q_{k+2-l}
+       -b_i D^l(a_i e_i\T)q_{k+1-l}\big].
+\end{align*}
+第一项系数均为 $o(1)$，第二项系数有界。
+当 $k\ge1$，乘 $c_k$ 后，第二项只涉及 $q_0,\ldots,q_k$，故为 $o(\mathcal N_b(q))$。
+当 $k=0$，其中 $b_i(Da_i)e_i\T q_0=o(\mathcal N_b(q))$ 由 \eqref{eq:jet1} 得到，
+另有 $(De_i)\T q_0=o(\mathcal N_b(q))$。
+对 $k$ 以 $p_{ik}$ 为系数求和，便得 \eqref{eq:jet3}。
+这个消去步骤允许不同的 $|a_i|$ 以完全不同的速度趋于无穷。
+
+\subsection{从变分不等式到两条轨道之间的不等式}
+先说明选取常数的顺序。这也说明下面的分组只需可数次。
+固定 $I$ 和其中各 $a_i$ 的最终符号，固定整数 $M_0\ge 1$ 来界定
+$\norm{B_\infty}_{\rm op}+1$。记 $a_{\max}=\max_i a_i$。
+根据 \eqref{eq:neg}，可取正有理数 $\rho$，使 $a_{\max}\ge4\rho$ 最终成立。
+取有理数 $0<\sigma<\rho$ 与有理数 $d>0$，使
+$\operatorname{dist}(\sigma,\operatorname{spec} B_\infty)>2d$。
+这是可能的，因为谱是有限集。
+在后面的估计中，精度 $\varepsilon>0$ 可根据 $N,M_0,d,\sigma$ 预先取得任意小。
+
+用固定的正交投影 $\Pi_*$ 和固定对称矩阵 $B_*$ 充分逼近 $\Pi_\infty,B_\infty$。要求
+\[
+ B_*\Pi_*=\Pi_*B_*=0,\qquad
+\norm{B_*}_{\rm op}\le M_0,\qquad \operatorname{dist}(\sigma,\operatorname{spec} B_*)\ge d.
+\]
+可用正交基的可数稠密集逼近极限基，再以有理数逼近有限特征值。把这两个固定量代入
+\eqref{eq:jet1}--\eqref{eq:jet3} 中的 $\Pi,A_0$，三式的右边可同时取为
+$\eta\mathcal N_b(q)$，其中 $\eta$ 可按需预先取得很小。
+以下固定这样的一组常数和矩阵。
+
+\step{带参数的半代数分解。}
+对于参数 $t>0$ 和非零实数组 $z=(z_i)_{i\in I}$，用 $z$ 代替 $b$ 定义 \eqref{eq:poly} 中的系数。
+记 $\mathcal L_z(q)$ 为以下三个向量组成的元组
+\[
+ \left(\Pi_*q_0,\ (1-\Pi_*)q_1-B_*q_0,\
+                   \sum_{k=0}^m p_k(z)q_{k+1}-B_*q_0\right),
+\]
+元组取最大范数。
+只保留满足下式的点 $x$。
+\begin{equation}\label{eq:admiss}
+ |\mathcal L_z(q)|\le 2\eta\mathcal N_z(q)
+ \quad\text{对所有 }q_j=\partial_x F_j(t,x)v,\quad v\in\R^N .
+\end{equation}
+在此集合上考虑图
+\[
+ \Gamma_{t,z}(x)=
+ \big(x,F_1(t,x),c_1(z)F_2(t,x),\ldots,c_m(z)F_{m+1}(t,x)\big).
+\]
+当 $m=0$ 时只有前两项。
+条件 \eqref{eq:admiss} 与图均为半代数的，因为量词可消去。
+对这族图用 Kurdyka--Parusiński 的一致拟凸分解 \cite[定理 1.2]{kp}，
+在半代数结构中得到有限个半代数分片。每组固定参数下，同片任意两点可用片内分段光滑曲线连接，
+曲线长度至多为两点欧氏距离的 $C_N$ 倍，$C_N$ 只需依赖于环境维数。
+沿曲线在图的第一坐标上取导数 $v$，其余坐标的导数正是相应的加权 $q_j$。
+对 \eqref{eq:admiss} 积分，由 $\mathcal L_z$ 的线性和范数等价得到
+\begin{equation}\label{eq:sec}
+ |\mathcal L_z(\Delta F)|\le C'_N\eta\,\mathcal N_z(\Delta F)
+\end{equation}
+对同片的任意两点成立。这里 $\Delta F_j=F_j(t,x)-F_j(t,y)$，$\Delta F_0=x-y$。
+
+\step{怎样让两条轨道使用同一分片。}
+在各自轨道上，若 $z_i=b_i v_i$、$|v_i-1|<\delta$ 且 $\delta$ 足够小，则 \eqref{eq:admiss} 最终成立，
+这一点对这样的 $v_i$ 一致。事实上把相对误差 $\delta$ 代入各单项式，得到
+\[
+ |p_k(z)-p_k(b)|\le C_N''\delta c_k(b),\qquad
+ |c_k(z)-c_k(b)|\le C_N''\delta c_k(b).
+\]
+可先用 $\eta$ 的一半作轨道上的误差，再缩小 $\delta$。
+
+图上一点所属的片由有限个多项式 $H(t,x,z)$ 的符号决定，已在这里代入了图的参数化。
+沿轨道把 $H(t,x,bv)$ 视为 $v$ 的多项式。它的系数为 $(t,x)$ 的半代数函数。
+由非振荡性，它要么最终是零多项式，要么最终可以除以系数绝对值的最大值。
+在后一情形，各归一化系数均有极限，极限多项式非零。
+在 $|v_i-1|<\delta$ 内可选一个有理端点开盒 $U$，其闭包在该开集内，
+并避开全部这些非零极限多项式的零集。
+于是从某时刻起，\textbf{对每个 $v\in U$，点 $\Gamma_{t,bv}(x)$ 均属于同一编号的片}。
+这是有限个多项式在闭盒上一致收敛的直接结果。
+盒与片编号只有可数种可能。若 $m=0$，直接用非振荡性固定片号。
+
+固定一组盒和片号，在盒内取一点 $v^0$。
+可选 $\xi>0$，使当两条轨道的 $b_i,\widehat b_i$ 满足
+\begin{equation}\label{eq:bin}
+ |\log|b_i|-\log|\widehat b_i||\le\xi\quad(i\in I)
+\end{equation}
+时，$z=bv^0$ 也属于 $\widehat b U$，这里乘法按坐标进行，两组符号相同。
+两点因而可以在完全相同的参数 $(t,z)$ 下使用 \eqref{eq:sec}。
+再把 $z$ 换回第一条轨道的 $b$，并在开始时取足够小的 $\eta,\delta$，
+则对轨道差 $h=x-y$ 有
+\begin{equation}\label{eq:pair}
+ |\mathcal L_b(h,Dh,\ldots,D^{m+1}h)|
+ \le \varepsilon\left(|h|+\sum_{k=0}^m c_k|D^{k+1}h|\right).
+\end{equation}
+整个过程没有对连接两点的直线段上的 Hessian 作任何假设。
+
+\step{分组数量。}
+固定上面的可数选择，还可把轨道分成可数族，使在每族中，从一个固定整数 $s=a$ 起，
+对任意 $b'>a$，只需不超过 $C\exp(\sigma(b'-a)/2)$ 组就能保证同组任意两条轨道在整个 $[a,b']$ 上满足 \eqref{eq:bin}。
+证明如下。记 $u_i=\log|b_i|$，由 \eqref{eq:lograte}，$Du_i$ 收敛。
+取足够大的固定步长 $H>0$，使 $m\log(5)/H<\sigma/2$。
+对每个指标取一个有理斜率 $\ell_i$，并把 $a$ 取得足够大，使
+$|Du_i-\ell_i|\le \xi/(10H)$ 对 $s\ge a$ 成立。
+把 $u_i(a)$ 限制在一个固定有界区间，这也只需可数并。
+在格点 $a+jH\le b'$ 记录 $u_i(s)-\ell_i(s-a)$ 所在的长度为 $\xi/3$ 的区间编号。
+初始编号只有有限种，每一步每指标最多五种选择。
+相同记录保证格点间的差至多 $\xi/3+2\xi/10<\xi$，也覆盖最后一段。
+这就证明了所称的组数界。空指标集只需一组。
+
+\subsection{带权上界与不同量级的特征值}
+令 $[a,b']$ 为上述区间，以下所有系数沿同组中的第一条轨道取值。
+定义
+\[
+ \norm{u}_\sigma=\sup_{a\le s\le b'} e^{-\sigma(s-a)}|u(s)|,\quad
+ H_0=\norm h_\sigma,\qquad W=\sum_{k=0}^m\norm{c_k D^{k+1}h}_\sigma,\quad
+ E=e^{-\sigma(b'-a)}.
+\]
+这里 $H_0$ 是标量。再用可数并固定以下各界。两轨道在 $s\ge a$ 时的 $x,F_1,\ldots,F_{m+1}$ 有共同界，
+$|Db_i|\le 2|b_i|$，$|b_i|\le\zeta$，其中 $\zeta$ 可预先任意小。
+这些条件都能按前述极限实现。
+在固定时刻 $a$，各个 $F_j$ 关于 $x$ 在相应有界球内 Lipschitz。故对 $0\le j\le m+1$，各 $D^j h(a)$ 均至多为
+$C_a|h(a)|$，而 $D^j h(b')$ 一致有界。下文 $C_a$ 可依赖于固定的族和 $a$，但与 $b'$ 及记录无关。
+
+对每个子集 $J\subseteq I$，设
+\[
+ P_J(X)=\prod_{i\in J}(1-b_iX)=\sum_k p_{J,k}X^k,\qquad
+ Y_J=\sum_k p_{J,k}D^{k+1}h .
+\]
+由 \eqref{eq:pair}，
+$\norm{Y_I}_\sigma\le M_0 H_0+\varepsilon(H_0+W)$。
+若 $i\notin J$，直接微分得
+\begin{equation}\label{eq:invert}
+ Y_J-b_i DY_J=Y_{J\cup\{i\}}-b_i\sum_k (D p_{J,k})D^{k+1}h .
+\end{equation}
+最后一项的带权范数至多 $C_N\zeta W$，因为
+$|Dp_{J,k}|\le 2k c_k$。
+
+若 $Y-b_i DY=G$，则 $D(e^{-\sigma(s-a)}Y)=(a_i-\sigma)e^{-\sigma(s-a)}Y-a_i e^{-\sigma(s-a)}G$。
+取 $\zeta$ 小到 $|a_i|>2\sigma$。对 $a_i<0$ 从左端向前积分，对 $a_i>0$ 从右端向后积分，
+利用 $|a_i|\le 2|a_i-\sigma|$ 得
+\[
+ \norm Y_\sigma\le 2\norm G_\sigma+|Y(a)|+E|Y(b')|.
+\]
+将这个不等式用于 \eqref{eq:invert}，从全集向下递推，得到
+\[
+ \max_J\norm{Y_J}_\sigma
+ \le C_N\big(\norm{Y_I}_\sigma+\zeta W\big)+C_a(|h(a)|+E).
+\]
+又由多项式恒等式
+$\sum_{K\subseteq J}(-1)^{|K|}P_K(X)=(\prod_{i\in J}b_i)X^{|J|}$
+可知 $W\le C_N\max_J\norm{Y_J}_\sigma$。
+故取 $\zeta,\varepsilon$ 充分小后有
+\begin{equation}\label{eq:W}
+ W\le C_{N,M_0} H_0+C_a(|h(a)|+E).
+\end{equation}
+
+由于 $B_*\Pi_*=\Pi_*B_*=0$，可直接使用 \eqref{eq:pair} 的前两项，无需求 $\Pi_*h$ 的导数。
+令 $h_0=(1-\Pi_*)h$，得
+\[
+ \norm{\Pi_*h}_\sigma\le\varepsilon(H_0+W),\qquad
+ \norm{Dh_0-B_*h_0}_\sigma\le\varepsilon(H_0+W).
+\]
+对固定对称矩阵 $B_*-\sigma I_N$ 的负特征方向从左端积分，正特征方向从右端积分，
+其谱与零的距离至少 $d$。从而
+\[
+ H_0\le C_{N,d}\varepsilon(H_0+W)+C_a(|h(a)|+E).
+\]
+结合 \eqref{eq:W}，可得
+\begin{equation}\label{eq:bound}
+ \sup_{a\le s\le b'}e^{-\sigma(s-a)}|h(s)|
+ \le C_a(|h(a)|+e^{-\sigma(b'-a)}).
+\end{equation}
+吸收所需的精度只取决于预先选好的 $N,M_0,d,\sigma$。
+特别是，即使 $C_a$ 很大也不影响选取精度的顺序。
+
+\subsection{沿一条直线作测度估计}
+最后把 \eqref{eq:bound} 与变分方程在一个固定有限区间上的增长比较。
+沿每条轨道，令 $\mathcal U(s)$ 为列向量按特征值从大到小排列的上述正交特征基。
+由第 1 节，$D\mathcal U\to0$。
+取 $j$ 为 $a_i$ 的极限等于最大极限的指标个数。
+若 $j<N$，则 $a_j-a_{j+1}$ 最终有正下界，且 $a_j\ge3\rho$ 最终成立。
+可再以可数方式固定 $j$、正有理下界 $\omega$ 和起始时刻 $a$，
+使 $a_j\ge3\rho$，$a_j-a_{j+1}\ge\omega$，$\norm{D\mathcal U}_{\rm op}\le\min(\rho,\omega)/10$ 始终成立。
+若 $j=N$，则只要求 $a_N\ge3\rho$。
+所有尾部限制，包括前面各分片和导数条件，都可以同时通过取足够大的整数 $a$ 满足。
+
+在 $\mathcal U$ 基下，变分方程的矩阵为
+$\diag(a_i)-\mathcal U\T D\mathcal U$。
+设前 $j$ 个坐标和其余坐标的长度分别为 $u,v$。
+当 $j<N$ 时，锥 $v\le u$ 正向不变。
+事实上在非零边界 $u=v$ 上，$D(u^2-v^2)$ 至少为
+$2(a_j-a_{j+1})u^2-4\norm{D\mathcal U}_{\rm op}\,u^2>0$，
+而在锥内 $Du\ge2\rho u$。当 $j=N$ 时全空间直接有此增长。
+故沿每条参考轨道，都有一个单位方向 $w$ 使从 $a$ 到 $a+R$ 的流映射 $\Psi_R$ 满足
+\[
+ |\dd\Psi_R(x(a))w|\ge e^{2\rho R}.
+\]
+取固定的 $R>0$ 使 $e^{(2\rho-\sigma)R}>4C_a$，其中 $C_a\ge1$ 取自 \eqref{eq:bound}。
+有限时间流光滑，故在每个参考点附近可取一个球和一个固定单位方向 $w$，
+使球中所有沿 $w$ 方向相差的两点 $x,y$ 都满足
+\[
+ e^{-\sigma R}|\Psi_R(x)-\Psi_R(y)|\ge 2 C_a|x-y|.
+\]
+具体地说，把导数投影到参考点处 $\dd\Psi_R w$ 的单位方向上，在充分小的球中保持该标量导数的下界，再沿直线积分。
+按第二可数性，只需可数多个这样的球。
+
+固定一个球。每当 $b'\ge a+R$，同一记录中、在球中同一条平行于 $w$ 的直线上的两点，
+结合上式与 \eqref{eq:bound}，必有
+\[
+ |x(a)-y(a)|\le e^{-\sigma(b'-a)}.
+\]
+每条直线上的总长度因而至多为
+$C e^{\sigma(b'-a)/2}e^{-\sigma(b'-a)}$，令 $b'\to\infty$ 即得零。
+因此由 Fubini 定理，球内这一族在 $s=a$ 时的点构成零测集。
+为说明可测性，可将每一族定义为满足上述明确的尾部不等式、分片条件、导数界与谱隙条件的所有轨道。
+有关条件在固定时刻是半代数条件或其沿连续流的原像。若需要对所有实数时刻检验半代数条件，
+可把失败集合写成可数个闭集之并，在每个紧时间区间上逐个投影，仍得 Borel 集。
+特征基及其导数可固定在一个光滑半代数分层的单层上，并要求轨道尾部全在此层。
+对盒中所有参数的条件用半代数量词消去处理。
+记录条件只用有限个时刻。因而这些集合均可测。
+
+可数并仍为零测集。再用固定有限时间流映射的局部微分同胚性质，把时刻 $s=a$ 即原时间 $t=e^a$ 处的零测集拉回初始时刻。
+这就证明了引理 \ref{lem:avoid}。\hfill$\square$
+
+\section{主定理的结论}
+由第 1 节所引的收敛定理，只须排除收敛到第 2 节中 $k<k_*$ 的点的轨道。
+由引理 \ref{lem:kernel}，这些点均不是局部极小点。
+指数收敛的情形由引理 \ref{lem:exp} 排除。
+在其余轨道上，引理 \ref{lem:curv} 给出 \eqref{eq:neg}，引理 \ref{lem:avoid} 又排除了这一情形。
+因此几乎处处有 $k=k_*$。若 $Q=0$，则 $k_*=0$，第 1 节已直接给出结论。
+
+写 $\theta^*=\lim_{t\to\infty}\theta(t)$，把 $Q$ 的奇异值按降序列为 $\sigma_i(Q)$。
+由最佳低秩逼近定理，
+\[
+ f(\theta^*)=\tfrac12\left(\norm Y_F^2-\sum_{i=1}^{k_*}\sigma_i(Q)^2\right)
+                 =\min_{\theta\in\Theta} f(\theta).
+\]
+参数空间为有限个矩阵空间的直积，故
+\[
+ \boxed{\displaystyle
+ \lim_{t\to\infty}\norm{W_i(t)-W_i^*}_F=0\quad(1\le i\le L),\qquad
+ \theta^*\in\operatorname*{arg\,min}_{\theta\in\Theta}f(\theta).}
+\]
+定理 \ref{thm:main} 得证。\hfill$\square$
+
+\subsection*{补充核验\quad 有界性与秩的选择}
+第 1 节引用的结论也可用本稿的引理直接核验。梯度流保持
+$W_{i+1}\T W_{i+1}-W_i W_i\T$ 不变，这是因为相邻两层满足
+$W_{i+1}\T\dot W_{i+1}=\dot W_iW_i\T$，直接用链式法则即可得到。
+损失递减且 $XX\T\succ0$，故 $W_L\cdots W_1$ 有界。
+若参数无界，沿一列时刻把各层同时除以最大层范数并取收敛子列。
+极限各层 $Z_i$ 满足 $\max_i\norm{Z_i}_F=1$，
+$Z_{i+1}\T Z_{i+1}=Z_i Z_i\T$ 且 $Z_L\cdots Z_1=0$。
+但逐次代换给出
+$(Z_L\cdots Z_1)\T(Z_L\cdots Z_1)=(Z_1\T Z_1)^L$，
+故 $Z_1=0$，进而各层全零，矛盾。
+因此解全局有界。取一个聚点，它必为临界点（若梯度非零，邻域内每次经过都会耗散固定正量的损失）。在其邻域用第 3 节的解析梯度不等式积分，得到从一次进入到离开该邻域的长度至多为进入时损失差的 $1-\nu$ 次幂乘常数。因损失差趋零，从充分靠近聚点的时刻起轨道不再离开，且尾长有限，故收敛。
+
+若极限 Hessian 有负特征值，引理 \ref{lem:avoid} 已适用。
+余下情形记极限乘积为 $M=V_L\cdots V_1$。
+左右两端分别取任意左乘和右乘的一阶扰动，
+由临界性得 $(M-Q)M\T=0=M\T(M-Q)$。
+因此 $M$ 的非零奇异向量对也是 $Q$ 的奇异向量对，具有相同奇异值。
+若漏掉某个更大的奇异值，同时旋转对应的左右奇异向量与某个已选的较小奇异向量即可得到负二阶导数。
+具体地，若已选值为 $s$，漏选值为 $t>s$，旋转角为 $\varphi$，则损失改变量为
+$-s(t-s)\sin^2\varphi$。这种旋转只需改变两端层，故与 Hessian 半正定矛盾。这就得到了自身秩下的最优性。
+
+\begin{thebibliography}{9}
+\bibitem{bah}
+B. Bah, H. Rauhut, U. Terstiege, M. Westdickenberg.
+Learning deep linear neural networks: Riemannian gradient flows and convergence to global minimizers.
+\href{https://arxiv.org/pdf/1910.05505}{arXiv:1910.05505}，定理 5、28、39 和猜想 41(a)。
+\bibitem{ding}
+Y. Ding. Non-oscillation of real analytic gradient trajectories.
+\href{https://arxiv.org/abs/2612.21513}{arXiv:2612.21513v1}，2026 年 12 月 14 日，定理 1.1。
+\bibitem{kp}
+K. Kurdyka, A. Parusiński.
+Quasi-convex decomposition in o-minimal structures. Application to the gradient conjecture.
+\href{https://doi.org/10.2969/aspm/04310137}{Adv. Stud. Pure Math. 43 (2006), 137--177}，定理 1.2。
+\end{thebibliography}
+\end{document}
