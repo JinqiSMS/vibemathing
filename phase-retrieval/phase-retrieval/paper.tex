@@ -1,0 +1,438 @@
+% !TeX program = xelatex
+% Build with XeLaTeX, BibTeX, XeLaTeX, XeLaTeX. See README.md.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setmainfont{Noto Serif CJK SC}
+  \setsansfont{Noto Sans CJK SC}
+}{%
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\newfontfamily\latinface{Latin Modern Roman}[Ligatures=TeX]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{142E44}
+\definecolor{accent}{HTML}{006D70}
+\definecolor{muted}{HTML}{496476}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdfdisplaydoctitle=true,pdftitle={复高斯相位恢复中随机初始化的交替投影法},
+ pdfsubject={固定测量矩阵与线性采样量下的收敛分析}]{hyperref}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2.5pt}
+\linespread{1.20}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}复高斯相位恢复\enspace / \enspace 交替投影法}
+\fancyhead[R]{\small\sffamily\color{accent}研究稿\enspace\textperiodcentered\enspace 2026 年 12 月 22 日}
+\fancyfoot[C]{\small\latinface\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\raggedbottom
+\renewcommand{\refname}{参考文献}
+\newcommand{\sect}[2]{\par\pdfbookmark[1]{#1 #2}{sec.#1}\noindent
+  {\sffamily\bfseries\Large\color{accent}#1\quad\color{ink}#2}\par\nobreak\vspace{4pt}}
+\newcommand{\subh}[1]{\par\addvspace{5pt}\noindent{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\done}{\unskip\nobreak\hfill\ensuremath{\square}\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\DeclareMathOperator{\ph}{ph}
+\begin{document}
+\pdfbookmark[0]{复高斯相位恢复中随机初始化的交替投影法}{title}
+\noindent{\LARGE\sffamily\bfseries\color{ink}复高斯相位恢复中随机初始化的交替投影法}\par
+\vspace{1pt}
+\noindent{\latinface\large\color{muted}Randomly Initialized Alternating Projections for Complex Gaussian Phase Retrieval}\par
+\vspace{7pt}
+\subh{摘要}
+在无噪声复高斯相位恢复中，交替投影法每一步都复用同一测量矩阵。本文证明，当测量数超过维数的某个绝对常数倍时，对于预先固定的信号，除去一组概率随测量数指数衰减的矩阵后，几乎所有初始方向都能恢复该信号的整体相位轨道。证明先用维数计数排除含零测量的极限，并证明迭代方向收敛。随后用两个实方向的二阶导数之和识别近正交不动点的扩张方向，以凸函数差商排除中间相关区域的不动点，再用局部收缩处理真解附近的方向。整个论证无需逐步解耦迭代点与测量矩阵。
+
+\noindent{\small\color{muted}\textbf{关键词}\quad 相位恢复、交替投影、随机初始化、复射影空间、线性采样量}\par
+\vspace{10pt}
+\sect{1}{问题与主要结论}
+固定非零向量 $x_\star\in\C^n$。设 $A\in\C^{m\times n}$ 各元素的全部实部和虚部相互独立，均服从 $\mathcal N(0,1/2)$。观测为 $b=|Ax_\star|$，绝对值按坐标计算。令 $\T=\{u\in\C:|u|=1\}$，$\ph(w)=w/|w|$ 对 $w\ne0$ 成立，并设 $\ph(0)=1$。考虑
+\begin{equation}\label{eq:ap}
+ z_{k+1}=T(z_k), \qquad
+ T(z)=A^\dagger\big(b\odot\ph(Az)\big),\qquad k\ge0 ,
+\end{equation}
+其中 $A^\dagger$ 为 Moore--Penrose 伪逆，$\odot$ 表示逐坐标乘积。所有迭代共用同一个 $A$。记 $d_\star(z)=\min_{u\in\T}\norm{z-ux_\star}_2$，$\nu$ 为 $\C^n$ 单位球面的均匀概率测度。
+
+\subh{定理 1}
+存在绝对常数 $C,K,c>0$，使得对任意预先固定的 $x_\star\ne0$ 及满足 $m\ge Cn$ 的正整数 $m,n$，有
+\begin{equation}\label{eq:main}
+ \Prob_A\!\left\{\nu\!\left(\left\{z_0:\lim_{k\to\infty} d_\star(z_k)=0\right\}\right)=1\right\}
+ \ \ge\ 1-K e^{-cm}.
+\end{equation}
+这里允许例外初值集合依赖于 $A$，也允许例外矩阵集合依赖于 $x_\star$。
+
+\subh{推论 1}
+若 $z_0\sim\nu$ 且独立于 $A$，则对任意 $\varepsilon\in(0,1)$，只需令
+\[
+ C_\varepsilon=\max\{1,C,c^{-1}\log(K/\varepsilon)\}
+\]
+便有
+\[
+ m\ge C_\varepsilon n\quad\Longrightarrow\quad
+ \Prob_{A,z_0}\!\left(\lim_{k\to\infty}d_\star(z_k)=0\right)\ge1-\varepsilon .
+\]
+这正是 Waldspurger 长版预印本的猜想 5.1 \cite{wald-long}，亦见短版预印本的猜想 4.1 \cite{wald-short}。
+
+\subh{结论的范围}
+定理 1 将矩阵事件与初值事件分开。对满足结论的矩阵，任意相对于 $\nu$ 绝对连续的初值分布也以概率 $1$ 成功。证明允许错误不动点存在，其吸引域在球面上为零测集。定理讨论无噪声极限，不给出进入局部收缩邻域所需步数的统一上界，也未优化采样常数。
+
+\newpage
+\sect{2}{相关工作（Related Work）}
+\subh{固定测量矩阵下的交替投影}
+Waldspurger \cite{wald-short} 的定理 3.1 证明了当 $m\ge Cn$ 时，交替投影在真解轨道的一个固定相对邻域内一致收缩。推论 3.7 将这一结果与截断谱初始化结合，得到几何收敛。球面随机初值进入该邻域的概率无法从局部收缩直接推出。文献 \cite{wald-short} 的定理与猜想编号均按短版预印本。
+
+长版 \cite{wald-long} 第 4.1 节讨论二次采样量。记初始相关性为
+\[
+ \rho(z_0)=\frac{|x_\star^*z_0|}{\norm{x_\star}\norm{z_0}}.
+\]
+其定理 4.1 与推论 4.2 针对 $\rho(z_0)\ge\mu/\sqrt n$ 的初值，正文取固定常数 $\mu=1$。这一条件排除了几乎正交的初值。对球面均匀初值，$\rho(z_0)^2$ 在 $n\ge2$ 时服从 $\operatorname{Beta}(1,n-1)$ 分布，因而 $\Prob\{\rho(z_0)<1/\sqrt n\}\to 1-e^{-1}$。该分布可由独立复高斯坐标的模平方除以总和直接得到。
+
+Zhang \cite{zhang-full} 研究每轮复用完整矩阵的交替投影法。其正式发表版定理 1 证明，若初值服从球面均匀分布且 $m\ge M n^{3/2}(\log n)^{7/2}$，则成功概率随 $n,m\to\infty$ 趋于 $1$。该工作通过分析给定迭代历史后的条件分布处理数据依赖。本文对所有方向同时作估计，继而控制每个错误不动点的吸引域。
+
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+\textbf{全量迭代的结果}&\textbf{初值条件}&\textbf{充分采样量}&\textbf{保证}\\
+\midrule
+Waldspurger \cite{wald-short}&截断谱初始化&$m\ge Cn$&高概率几何收敛\\
+Waldspurger \cite{wald-long}&$\rho(z_0)\ge\mu/\sqrt n$&$m\ge C_\mu n^2$&高概率恢复\\
+Zhang \cite{zhang-full}&球面均匀&$m\ge Cn^{3/2}(\log n)^{7/2}$&成功概率趋于 $1$\\
+本文定理 1&球面几乎处处&$m\ge Cn$&矩阵失败概率 $\le Ke^{-cm}$\\
+\bottomrule
+\end{tabular}}\par
+\end{center}
+
+\subh{分批与重采样}
+Netrapalli、Jain 与 Sanghavi \cite{netrapalli} 在算法 2 中以谱方法初始化，每轮使用独立的新样本块。Zhang \cite{zhang-batch} 的算法 1 采用随机初值，将观测分成互不相交的子集并循环使用。在定理 2.1 的分块及维数条件下，其充分采样量为 $n(\log n)^5$ 量级。两种方法每步更新所用的测量行都与式 \eqref{eq:ap} 有别。
+
+\subh{其他目标函数与不稳定点}
+Chen 等 \cite{chen} 研究随机初始化的强度最小二乘梯度下降。McRae \cite{mcrae} 研究过参数化的非光滑振幅损失，明确说明定理 5 不涵盖优化宽度 $p=1$。这些结果不能直接推出式 \eqref{eq:ap} 的轨道收敛。避开不稳定点的论证与 Lee 等 \cite{lee} 研究梯度下降避开严格鞍点的思路相通。由于 $T$ 丢失径向信息且相位函数在零处不连续，第 3、4 节先处理奇异极限，再在射影空间证明局部可逆性及吸引域的零测性。
+
+\newpage
+\sect{3}{迭代极限与广义不动点}
+将 $x_\star$ 乘以正数会使从第一步开始的迭代值同乘该数。因此设 $x=x_\star$ 且 $\norm x=1$。$n=1$ 时任意非零初值几乎必然一步恢复真解的某个相位。以下取 $n\ge2$，$C>4$。几乎必然 $A$ 满列秩，且所有 $b_j>0$。本节及下节中的维数均为实维数，未标下标的范数为欧氏范数。
+
+\subh{引理 1（聚点方程）}
+对任意 $z_0\ne0$，迭代有界且远离零，$\norm{z_{k+1}-z_k}\to0$。每个聚点 $z$ 都满足
+\begin{equation}\label{eq:gen}
+ Az=s\odot u,\qquad A^*((s-b)\odot u)=0,
+ \qquad s=|Az|,\quad u\in\T^m.
+\end{equation}
+
+\subh{证明}
+记 $y_k=Az_k$，$p_k=b\odot\ph(y_k)$ 及 $P=AA^\dagger$。于是 $y_{k+1}=Pp_k$，而 $p_k$ 为 $y_k$ 在 $\{p:|p|=b\}$ 中的一个最近点。由投影的勾股恒等式，
+\[
+ \norm{y_{k+1}-p_{k+1}}^2+\norm{y_{k+1}-y_k}^2
+ \le\norm{y_{k+1}-p_k}^2+\norm{y_{k+1}-y_k}^2
+ =\norm{y_k-p_k}^2.
+\]
+求和得 $\norm{y_{k+1}-y_k}\to0$。若 $y_k\ne0$，则
+\[
+ \norm b\ge\norm{y_{k+1}}\ge
+ \frac{\re(y_k^*Pp_k)}{\norm{y_k}}
+ =\frac{\sum_j b_j|y_{k,j}|}{\norm{y_k}}\ge\min_j b_j>0.
+\]
+由满列秩即得前三个断言。沿 $z_{k_\ell}\to z$ 的子列再取子列，使 $\ph(y_{k_\ell})\to u$。此时 $z_{k_\ell+1}\to z$，由正交投影的正规方程得到 \eqref{eq:gen}。\done
+
+称满足 \eqref{eq:gen} 的非零 $z$ 为广义不动点。若 $Az$ 的每个坐标均非零，称 $z$ 为光滑点，此时 \eqref{eq:gen} 等价于 $T(z)=z$。在零坐标处保留任意 $u_j\in\T$ 可以涵盖所有可能的子列极限。
+
+\subh{引理 2（一般位置）}
+当 $m>4n$ 时，对几乎所有 $A$，每个广义不动点都光滑，且除去整体相位后广义不动点至多可数。
+
+\subh{证明}
+记 $D=2mn$。用到 Sard 定理 \cite{sard} 的两个推论。光滑映射到 $\R^D$ 时，若源流形维数小于 $D$，则像为零测集。维数等于 $D$ 时，几乎每个目标点的原像为离散集，因而至多可数。这里的流形都有可数拓扑基，高斯矩阵的分布对 Lebesgue 测度绝对连续。
+
+若 $z\in\C x$，则由 \eqref{eq:gen} 直接得 $z\in\T x$。若 $z,x$ 复线性无关，将 $z$ 的一个非零坐标调为正实数，并同时旋转 $u$。这样 $z$ 有 $2n-1$ 个实参数。局部选取基 $(z,x,h_3,\ldots,h_n)$，其中补充向量可取固定的标准基向量。固定 $I=\{j:s_j=0\}$，记 $r=|I|<m$。用下式参数化 $A$ 及零坐标处的相位
+\[
+ Az=s\odot u,\qquad Ax=b\odot v,\qquad Ah_\ell=w_\ell\quad(3\le\ell\le n).
+\]
+这里 $s_j>0$ 于 $I^c$，$b_j>0$，$u,v\in\T^m$，$w_\ell\in\C^m$。在此参数化中 $b$ 随 $A$ 变化。由 $A=[s\odot u, b\odot v,w_3,\ldots,w_n][z,x,h_3,\ldots,h_n]^{-1}$ 可见每组参数确定唯一的矩阵。连同 $z$ 的总维数为
+\[
+ 2n-1+(m-r)+m+2m+2m(n-2)=D+2n-1-r.
+\]
+
+\newpage
+令 $d=s-b$。若 $d=0$，则 $r=0$，且 $s=b$ 给出 $m$ 个独立实约束。因 $m>2n-1$，这一部分投影到矩阵空间后为零测集。设 $d\ne0$。用上述基检验 \eqref{eq:gen} 的第二式，得到
+\begin{equation}\label{eq:rank}
+ \sum_j s_jd_j=0,\qquad
+ \sum_j b_j\bar v_j u_jd_j=0,\qquad
+ w_\ell^*(d\odot u)=0\quad(3\le\ell\le n).
+\end{equation}
+最后 $n-2$ 个复约束各自对 $w_\ell$ 满秩。前两式合计三个实约束，分两种情况验证其秩。
+
+若 $r=0$，选 $d_j\ne0$，记 $a=s_j$，$p=b_j$。该项对前两式的贡献是 $a(a-p)$ 和 $\bar v_j u_j p(a-p)$。两个实系数关于 $(a,p)$ 的雅可比行列式为
+\[
+ \det\begin{pmatrix}2a-p&-a\\ p&a-2p\end{pmatrix}=2(a-p)^2>0.
+\]
+再改变 $v_j$ 的辐角，第二式产生与 $\bar v_j u_j$ 实正交的非零方向，故秩为三。
+
+若 $r>0$，取 $j\in I$。改变 $b_j$ 及 $v_j$ 的辐角可使第二式中的 $-b_j^2\bar v_j u_j$ 沿两个独立实方向变化，且不改变第一式。再取 $i\notin I$，第一式对 $b_i$ 的导数为 $-s_i\ne0$。这样的 $i$ 存在，因为满列秩及 $z\ne0$ 保证 $Az\ne0$。
+
+因此 \eqref{eq:rank} 的实秩为 $2n-1$，解流形维数恰为 $D-r$。从参数到矩阵 $A$ 的映射在每个基坐标图中光滑。由前述维数结论，$r>0$ 的情形几乎必然不出现，$r=0$ 时几乎必然至多有可数个解。对所有零坐标集合、相位规范及补基选择取并即得结论。\done
+
+\subh{推论 2（方向收敛）}
+记 $[z]$ 为非零向量 $z$ 张成的复直线。在引理 2 的事件上，对任意 $z_0\ne0$，$[z_k]$ 收敛到某个光滑不动点的方向。
+
+\subh{证明}
+由引理 1，$z_k$ 位于远离零的紧集内，故投影到 $\CP^{n-1}$ 后相邻项的距离仍趋于零。此类序列的聚点集连通。否则可把聚点集写成两个不交非空紧集之并，取彼此相距为正的邻域。序列最终落在这两个邻域之并内，同时又必须无限次往返，与相邻距离趋于零矛盾。
+
+每个射影聚点都来自原序列的某个子列极限。由引理 1、2，射影聚点集至多可数。包含两个不同点的连通度量空间经到其中一点的距离函数会映出非退化区间，因而不可数。故聚点集为单点，由紧性得收敛。\done
+
+\vspace{7pt}
+\sect{4}{射影微分与扩张不动点}
+设 $B=A^*A/m$，以 $(h,g)_B=\re(h^*Bg)$ 为实内积。定义凸函数
+\begin{equation}\label{eq:f}
+ f(z)=m^{-1}\sum_{j=1}^m b_j|(Az)_j|.
+\end{equation}
+在光滑点，$Df(z)[h]=m^{-1}\re((Ah)^*(b\odot\ph(Az)))=(h,T(z))_B$。因此 $T=\nabla_B f$。以下所有微分都按实变量计算。
+
+\newpage
+令 $L_z=DT(z)$。由 \eqref{eq:f}，$L_z$ 关于 $(\cdot,\cdot)_B$ 自伴且半正定。逐坐标求导得
+\begin{equation}\label{eq:hessian}
+ (h,L_z h)_B=D^2 f(z)[h,h]
+ =\frac1m\sum_j\frac{b_j}{|(Az)_j|}
+ \left(\im\left(\overline{\ph((Az)_j)}(Ah)_j\right)\right)^2 .
+\end{equation}
+在光滑点，$T(\lambda z)=(\lambda/|\lambda|)T(z)$ 对 $\lambda\ne0$ 成立。因此 $L_z z=0$ 且 $L_z(iz)=iT(z)$。另外 $z^*BT(z)=f(z)>0$。定义
+\[
+ \Omega=\{[z]:(Az)_j\ne0\ \text{对所有 }j\},\qquad
+ F:\Omega\longrightarrow\CP^{n-1},\qquad F([z])=[T(z)].
+\]
+
+\subh{引理 3（零测集的原像）}
+当 $m>4n$ 时，几乎必然 $F$ 在 $\Omega$ 上是局部微分同胚，故射影零测集在 $F$ 下的原像仍为零测集。
+
+\subh{证明}
+先证明所有光滑点同时满足 $\ker L_z=\R z$。由 \eqref{eq:hessian}，核条件为
+\[
+ \im\left(\overline{(Az)_j}(Ah)_j\right)=0,\qquad 1\le j\le m .
+\]
+若 $h\in\C z$，则只能有 $h\in\R z$。否则对给定的 $(z,h)$，可用 $Az,Ah$ 作为矩阵的两个自由列坐标。因所有 $(Az)_j\ne0$，这些方程对 $Ah$ 给出 $m$ 个独立实约束。三元组 $(A,z,h)$ 的解流形维数为 $D+4n-m<D$。投影到 $A$ 空间，应用 Sard 定理即得结论。
+
+投影 $z\mapsto[z]$ 的微分的核为 $\C z$。若由 $h$ 代表的切向量被 $DF$ 映为零，则 $L_z h=\lambda T(z)$，其中 $\lambda\in\C$。与 $z$ 作实内积得 $0=(\re\lambda)f(z)$。于是 $h-(\im\lambda)iz\in\ker L_z=\R z$，故原切向量为零。由逆函数定理及可数个局部逆坐标图，得到零测集的原像性质。\done
+
+原映射 $T$ 在正实射线上恒定，故无法直接对它使用局部逆映射。上述射影化恰好去掉了这个退化方向和整体相位。相位等变性只在 $\Omega$ 上使用，避免了对 $\ph(0)$ 的额外假设。
+
+$\Omega^c$ 是有限个复射影超平面的并。除去它及其所有逐次原像，几乎每条轨道都留在 $\Omega$ 内。这里射影零测性按光滑局部坐标定义。单位球面的均匀测度投影后有光滑密度，可由局部单位截面及相位坐标看出。
+
+\subh{引理 4（扩张方向）}
+若 $T(z)=z$ 且 $L_z$ 有大于 $1$ 的特征值，则在引理 3 的事件上，收敛到 $[z]$ 的初值构成零测集。
+
+\subh{证明}
+$L_z$ 在 $\R z,\R iz$ 上的特征值分别为 $0,1$。由自伴性，其正交补 $\{h:z^*Bh=0\}$ 不变，且其上的限制即射影微分 $DF([z])$。故扩张方向保留。取实局部坐标使原点对应 $[z]$，以该微分在 $B$ 内积下的标准正交特征基作坐标基。局部表示为 $F(\xi)=M\xi+R(\xi)$，其中 $DR(0)=0$。将特征值大于 $1$ 与其余特征值对应的子空间记为 $E_+$ 与 $E_0$。由半正定性，存在 $\gamma>0$ 使
+\[
+ \norm{M\xi_+}\ge(1+\gamma)\norm{\xi_+},
+ \qquad \norm{M\xi_0}\le\norm{\xi_0}.
+\]
+采用分块范数 $\max(\norm{\xi_+},\norm{\xi_0})$，取足够小的凸球，使其像仍在坐标图中，且 $R$ 的 Lipschitz 常数不超过 $\gamma/4$。
+
+\newpage
+若球内两点之差 $\Delta$ 满足 $\norm{\Delta_+}\ge\norm{\Delta_0}$，则其像之差 $\Delta'$ 满足
+\[
+ \norm{\Delta'_+}\ge(1+3\gamma/4)\norm{\Delta_+},\qquad
+ \norm{\Delta'_0}\le(1+\gamma/4)\norm{\Delta_+}.
+\]
+这保持了上述关系并使非零差的扩张分量不断增长。因此，永远留在球内的点集在固定 $\xi_0$ 的每个切片上至多有一点。这个集合是可测的，且 $\dim E_+>0$，由 Fubini 定理知其为零测集。收敛到 $[z]$ 的轨道最终留在此球内，故由引理 3 及可数次取并得到结论。\done
+
+引理 2 保证不动点方向至多可数。只要证明真解以外的每个光滑不动点都有扩张方向，就能同时排除它们的吸引域。
+
+\vspace{6pt}
+\sect{5}{所有方向上的概率估计}
+下文称一个事件以高概率成立，是指存在绝对常数 $C,K,c>0$，在 $m\ge Cn$ 时失败概率至多为 $Ke^{-cm}$。若涉及固定精度，常数可以依赖此精度。在证明结束前，所有精度都取为与 $m,n,x$ 无关的数。有限次取交后仍有同一形式的概率界。
+
+\subh{引理 5（一致逼近）}
+记 $\bar f(q)=\E f(q)$。对预先固定的 $\delta\in(0,0.01]$，以高概率有
+\begin{equation}\label{eq:net}
+ \norm{B-I_n}_{\op}\le\delta,\qquad
+ \sup_{\norm q=1}|f(q)-\bar f(q)|\le\delta.
+\end{equation}
+设 $M\ge1$ 为固定常数，并定义
+\[
+ H_M(u,v)=\frac{\min(|u|,M)^3}{\max(|v|,1/M)},\qquad
+ S_M(q)=\frac1m\sum_{j=1}^m H_M((Ax)_j,(Aq)_j).
+\]
+则以高概率还有 $\sup_{\norm q=1}|S_M(q)-\E S_M(q)|<0.05$。
+
+\subh{证明}
+对固定单位向量 $q$，$|(Aq)_j|^2$ 服从均值为 $1$ 的指数分布。由
+\[
+ b_j|(Aq)_j|\le(b_j^2+|(Aq)_j|^2)/2
+\]
+和 Cauchy--Schwarz 不等式，两类随机变量在零附近的指数矩一致有界。逐行独立，故由 Bernstein 不等式，任意固定精度的均值偏差概率均为 $O(e^{-c_\delta m})$。
+
+实维数 $d$ 的单位球面存在至多 $(1+2/\eta)^d$ 点的 $\eta$-网。先对 $B-I_n$ 的二次型取 $1/4$-网，网外误差至多为算子范数的一半。再利用
+\[
+ |f(q)-f(q')|\le\norm B_{\op}\norm{q-q'},\qquad
+ |\bar f(q)-\bar f(q')|\le\norm{q-q'}
+\]
+取 $\delta/8$-网，要求网点误差至多为 $\delta/2$ 即可。总失败概率至多为 $K_\delta\exp(C'_\delta n-c_\delta m)$，故取 $m\ge 2C'_\delta n/c_\delta$ 即得 \eqref{eq:net}。
+
+$H_M$ 在 $[0,M^4]$ 中取值，对第二个变量的 Lipschitz 常数至多为 $M^5$。$S_M$ 关于 $q$ 的 Lipschitz 常数至多为 $M^5\norm A_{\op}/\sqrt m$，其期望函数的至多为 $M^5$。在 \eqref{eq:net} 的矩阵范数事件上，取足够细的固定网，对各网点使用 Hoeffding 不等式及并集界即可。\done
+
+\newpage
+\sect{6}{按相关性分类光滑不动点}
+对光滑不动点，调节整体相位后写作 $z=tq$，其中 $t>0$，$\norm q=1$，$\rho=x^*q\in[0,1]$。由 $T(q)=tq$ 及 $q^*BT(q)=f(q)$，在 \eqref{eq:net} 的事件上，
+\begin{equation}\label{eq:radius}
+ t=\frac{f(q)}{q^*Bq}\le\frac{\norm{Ax}}{\norm{Aq}}
+ \le\sqrt{\frac{1+\delta}{1-\delta}}<1.02 .
+\end{equation}
+
+\subh{引理 6（高相关区域）}
+存在绝对常数 $\rho_1<1$，使得以高概率，所有满足 $\rho\ge\rho_1$ 的光滑不动点均属于 $\T x$。
+
+\subh{证明}
+附录 A 证明，存在绝对常数 $a\in(0,1/2)$，使得以高概率对所有 $\norm h\le a$ 且 $x^*h\in\R$ 的向量，
+\begin{equation}\label{eq:contract}
+ \norm{T(x+h)-x}\le 0.95\norm h .
+\end{equation}
+取 $\rho_1=\sqrt{1-a^2}$。若 $\rho\ge\rho_1$，令 $h=\rho q-x$，则 $x^*h\in\R$ 且 $\norm h=\sqrt{1-\rho^2}\le a$。由于 $\rho q$ 是 $x$ 到 $\C q$ 上的正交投影，而 $T(\rho q)=tq\in\C q$，
+\[
+ \norm h\le\norm{T(x+h)-x}\le0.95\norm h.
+\]
+故 $h=0$，从而 $q=x$，$t=1$。还原整体相位即得结论。\done
+
+\subh{引理 7（近正交区域）}
+存在绝对常数 $0<\rho_0<\rho_1$，使得以高概率，所有满足 $\rho\le\rho_0$ 的光滑不动点均有 $\lambda_{\max}(L_z)>1$。
+
+\subh{证明}
+对 \eqref{eq:hessian} 取两个实方向 $x,ix$。由于 $(\im w)^2+(\im(iw))^2=|w|^2$，相加后相位消去，得到
+\begin{equation}\label{eq:trace}
+ (x,L_zx)_B+(ix,L_z(ix))_B
+ =\frac1{mt}\sum_{j=1}^m\frac{b_j^3}{|(Aq)_j|}.
+\end{equation}
+令 $U,V$ 为独立标准复高斯变量。当 $q\perp x$ 且 $q$ 固定时，两测量独立。由 $|U|^2,|V|^2$ 的指数分布，
+\[
+ \E\frac{|U|^3}{|V|}=\Gamma(5/2)\Gamma(1/2)=\frac{3\pi}{4}>2.30.
+\]
+函数 $H_M$ 随 $M$ 单调增加到相应比值（分母非零时）。可固定充分大的 $M$ 使 $\E H_M(U,V)>2.30$。对一般固定的对齐方向 $q$，
+\[
+ \big((Ax)_j,(Aq)_j\big)\ \overset d=\ \big(\rho V+\sqrt{1-\rho^2}U,V\big).
+\]
+由有界收敛，可选 $0<\rho_0<\rho_1$ 使 $\rho\le\rho_0$ 时 $\E S_M(q)>2.25$。引理 5 对所有方向同时成立，故在该事件上，式 \eqref{eq:trace} 的右侧满足
+\[
+ \frac1{mt}\sum_j\frac{b_j^3}{|(Aq)_j|}
+ \ \ge\ \frac{S_M(q)}t\ \ge\ \frac{2.20}{1.02}\ >\ 2.02\ \ge\ 2x^*Bx.
+\]
+因此 $x,ix$ 至少有一个方向的 Rayleigh 商大于 $1$。由自伴性得到结论。\done
+
+这里只需单侧下界。分母很小的项在截断后变小，只要截断均值仍足够大，便无需再估计原比值的上尾。
+
+\newpage
+\subh{引理 8（中间区域）}
+以高概率，没有光滑不动点满足 $\rho\in[\rho_0,\rho_1]$。
+
+\subh{证明}
+设 $\sigma=\sqrt{1-\rho^2}$，$v=(x-\rho q)/\sigma$。则 $v^*q=0$，$\norm v=1$。对固定的 $q$ 和实数 $s$，沿用引理 7 中的独立复高斯变量，
+\[
+ \bar f(q+sv)=\E\!\left[|\rho V+\sigma U|\,|V+sU|\right].
+\]
+记 $P=\re(\overline{\ph(V)}U)$。在 $s=0$ 处求导，再将 $U$ 与 $-U$ 配对，得到
+\begin{align*}
+ D_v\bar f(q)&=\E[|\rho V+\sigma U|P]\\
+ &=\tfrac12\E\!\left[\big(|\rho V+\sigma U|-|\rho V-\sigma U|\big)P\right]>0 .
+\end{align*}
+两模长的平方差为 $4\rho\sigma|V|P$，因此最后一行的被积函数几乎处处严格为正。导数关于 $\rho$ 连续，故在紧区间 $[\rho_0,\rho_1]$ 上有严格正的下界。
+
+为验证上述微分及下一步的一致性，令 $D_\tau=(|V|-|V-\tau U|)/\tau$。当 $\tau\downarrow0$ 时，$D_\tau\to P$ 几乎处处成立且 $|D_\tau|\le|U|$。由支配收敛，
+\[
+ \sup_{\rho\in[\rho_0,\rho_1]}
+ \left|\E\!\left[|\rho V+\sigma U|(D_\tau-P)\right]\right|
+ \le \E[(|V|+|U|)|D_\tau-P|]\longrightarrow0.
+\]
+因此可固定 $\tau,\kappa>0$，使得整个中间区域满足
+\[
+ \frac{\bar f(q)-\bar f(q-\tau v)}{\tau}\ge2\kappa .
+\]
+现在在引理 5 中选 $\delta\le0.01$，使 $(1+\sqrt{1+\tau^2})\delta/\tau<\kappa$ 且 $1.02\delta<\kappa$。此前的区域端点和 $\tau,\kappa$ 均只用到 $\delta\le0.01$，故可按此次序选取常数。由正齐次性，$|f(w)-\bar f(w)|\le\delta\norm w$ 对每个 $w$ 成立。由凸性，
+\[
+ D_v f(q)\ge\frac{f(q)-f(q-\tau v)}{\tau}
+ \ge 2\kappa-\frac{(1+\sqrt{1+\tau^2})\delta}{\tau}>\kappa .
+\]
+但在不动点方向上，$T(q)=tq$。由 \eqref{eq:radius} 及 $v^*q=0$，
+\[
+ |D_v f(q)|=t|\re(v^*Bq)|=t|\re(v^*(B-I_n)q)|\le1.02\delta<\kappa ,
+\]
+矛盾。这一差商论证只用到函数值的一致逼近。\done
+
+\vspace{5pt}
+\sect{7}{主定理的证明}
+在上述事件的交上，由引理 2 及引理 6--8，每个广义不动点都光滑，且属于 $\T x$ 或具有扩张方向。推论 2 保证射影收敛，引理 3、4 与可数性保证几乎所有初值都有 $[z_k]\to[x]$。原序列的每个聚点都在 $\C x$ 内且满足 \eqref{eq:gen}，故属于 $\T x$。由有界性，$d_\star(z_k)\to0$。恢复信号长度即得 \eqref{eq:main}。每步迭代均为 Borel 可测函数，成功事件可测。由独立性对 $A$ 积分，联合成功概率至少为 $1-Ke^{-cm}$。由于 $n\ge1$，若 $m\ge C_\varepsilon n$，则 $Ke^{-cm}\le\varepsilon$，推论 1 成立。\done
+
+\newpage
+\sect{A}{真解附近的一致收缩}
+\noindent 本附录独立证明 \eqref{eq:contract}，以明确局部估计的概率量词及零坐标处的处理。记 $g=Ax$。在 \eqref{eq:net} 的矩阵范数事件上，
+\[
+ \norm A_{\op}\le\sqrt{1.01m},\qquad
+ \norm{A^\dagger}_{\op}\le 1/\sqrt{0.99m}.
+\]
+
+\subh{相位线性化项}
+以高概率对所有 $x^*h\in\R$ 的 $h$ 有
+\begin{equation}\label{eq:im}
+ \norm{\im(\overline{\ph(g)}\odot Ah)}\le0.75\sqrt m\,\norm h .
+\end{equation}
+事实上，把 $h$ 写成 $x$ 的实倍数与 $x^\perp$ 中向量之和。实倍数部分没有贡献。在 $x^\perp$ 上，给定 $g$ 后，矩阵在该子空间的列仍是独立标准复高斯向量。逐行乘 $\overline{\ph(g)}$ 不改变此分布。取虚部后，相应实线性映射在标准正交实坐标下是 $m\times(2n-2)$ 的独立 $\mathcal N(0,1/2)$ 矩阵。固定单位向量的像长平方服从 $\chi_m^2/2$。由卡方尾界及 $1/50$-网的并集界，当 $m/n$ 足够大时，以高概率所有网点的像长至多为 $0.73\sqrt m$。由 $0.73/(1-1/50)<0.75$ 即得 \eqref{eq:im}。
+
+\subh{小行子集上的能量}
+存在绝对常数 $\alpha\in(0,1/2)$，使得以高概率
+\begin{equation}\label{eq:rows}
+ \max_{|J|\le\alpha m}\norm{A_J}_{\op}\le0.04\sqrt m ,
+\end{equation}
+其中 $A_J$ 是取行子矩阵。对固定 $J$ 及单位向量 $v$，$\norm{A_Jv}^2$ 是 $|J|$ 个独立均值为 $1$ 的指数变量之和，故
+\[
+ \Prob\{\norm{A_Jv}>0.02\sqrt m\}\le 2^{|J|}e^{-0.0002m}.
+\]
+取 $1/2$-网并遍历全部 $|J|\le\alpha m$。网点数至多为 $5^{2n}$，子集数至多为 $(e/\alpha)^{\alpha m}$。先取 $\alpha$ 使 $\alpha\log(2e/\alpha)<0.0001$，再取 $m/n$ 足够大，并将网点估计放大两倍即得 \eqref{eq:rows}。
+
+\subh{合并估计}
+取 $\beta>0$ 使 $\Prob\{|g_j|\le\beta\}<\alpha/4$。由二项分布尾界，以高概率至多有 $\alpha m/2$ 个这样的坐标。设 $w=Ah$，$J=\{j:|w_j|>0.1|g_j|\}$。对 $\norm h\le a$，
+\[
+ |J|\le\alpha m/2+100\norm w^2/\beta^2
+       \le\alpha m/2+101ma^2/\beta^2\le\alpha m ,
+\]
+只需固定 $a\in(0,1/2)$ 使 $101a^2/\beta^2\le\alpha/2$。对 $j\notin J$，将 $g_j$ 转为正实数后，$g_j+w_j$ 的实部至少为 $0.9|g_j|$。单位圆弦长不超过相应角度的绝对值，该角度的绝对值又不超过其正切的绝对值，故
+\[
+ b_j|\ph(g_j+w_j)-\ph(g_j)|\le|\im(\overline{\ph(g_j)}w_j)|/0.9 .
+\]
+在 $J$ 上用三角不等式及反三角不等式，左端至多为 $2|w_j|$，即使 $g_j+w_j=0$ 也成立。结合 \eqref{eq:im}、\eqref{eq:rows} 和 $T(x)=x$，当 $x^*h\in\R$ 时，
+\[
+ \norm{T(x+h)-x}\le
+ \frac{0.75/0.9+2\cdot0.04}{\sqrt{0.99}}\norm h\le0.95\norm h .
+\]
+这就证明了 \eqref{eq:contract}。\done
+
+\newpage
+\pdfbookmark[1]{参考文献}{bib}
+\noindent{\sffamily\bfseries\Large\color{ink}参考文献}\par
+\vspace{3pt}
+\begingroup
+\latinface
+\XeTeXlinebreaklocale ""
+\linespread{1.06}\selectfont\raggedright
+\makeatletter
+\renewcommand{\@biblabel}[1]{{\color{accent}[#1]}}
+\makeatother
+\renewcommand{\section}[2]{}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\endgroup
+
+\vfill
+\noindent{\color{accent}\rule{\linewidth}{0.55pt}}\par
+\subh{Abstract}
+{\latinface\XeTeXlinebreaklocale ""
+We study the classical alternating projections iteration for noiseless phase retrieval with a single complex Gaussian sensing matrix. For each fixed nonzero signal, if $m\ge Cn$, then with probability at least $1-Ke^{-cm}$ over the matrix, almost every point on the unit sphere initializes a trajectory that converges in distance to the signal's phase orbit. A dimension argument rules out singular limit points and yields convergence in complex projective space. At fixed points nearly orthogonal to the signal, the sum of two real directional curvatures exhibits an expanding direction. Convex difference quotients and a local contraction estimate cover the remaining directions. A local cone argument shows that the exceptional basins have measure zero. The result concerns asymptotic recovery and gives no uniform bound on the time needed to reach the contraction region.\par}
+\end{document}

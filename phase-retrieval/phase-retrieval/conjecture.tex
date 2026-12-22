@@ -1,0 +1,68 @@
+% !TeX program = xelatex
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{%
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\linespread{1.22}
+\theoremstyle{definition}
+\newtheorem*{conjecture}{猜想}
+\DeclareMathOperator{\ph}{ph}
+\begin{document}
+\begin{conjecture}[随机初始化下交替投影法的相位恢复]
+\leavevmode\par
+任取正整数 $m,n$ 和固定的非零向量
+\[
+ x_\star\in\mathbb C^n.
+\]
+令 $A\in\mathbb C^{m\times n}$ 的所有元素的实部与虚部
+相互独立，均服从 $\mathcal N(0,1/2)$。
+
+观测向量为
+\[
+ b=|Ax_\star|\in\mathbb R^m,
+\]
+其中绝对值逐坐标计算。
+
+独立于 $A$，从 $\mathbb C^n$ 的单位球面均匀抽取 $z_0$。
+
+对 $u\in\mathbb C$ 定义
+\[
+\ph(u)=
+\begin{cases}
+ u/|u|,&u\ne0,\\
+ 1,&u=0.
+\end{cases}
+\]
+对向量逐坐标应用 $\ph$。
+
+使用同一个矩阵 $A$ 迭代
+\[
+ z_{k+1}
+ =A^\dagger\big(b\odot\ph(Az_k)\big),
+ \qquad k\in\{0,1,2,\ldots\},
+\]
+其中 $A^\dagger$ 是 Moore--Penrose 伪逆，
+$\odot$ 表示逐坐标乘积。
+
+对任意 $\varepsilon\in(0,1)$，
+存在仅依赖于 $\varepsilon$ 的常数
+$C_\varepsilon\ge1$，使得对所有满足
+\[
+ m\ge C_\varepsilon n
+\]
+的 $m,n$ 和每个固定的 $x_\star\ne0$，
+\[
+\boxed{
+\mathbb P_{A,z_0}\!\left(
+\lim_{k\to\infty}
+\min_{\substack{u\in\mathbb C\\|u|=1}}
+\|z_k-u x_\star\|_2=0
+\right)\ge1-\varepsilon.
+}
+\]
+\end{conjecture}
+\end{document}

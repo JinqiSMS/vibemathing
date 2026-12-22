@@ -1,0 +1,84 @@
+\begin{thebibliography}{1}
+
+\bibitem{wald-long}
+Ir{\`e}ne Waldspurger.
+\newblock Phase retrieval with random {Gaussian} sensing vectors by alternating
+  projections.
+\newblock Extended version, arXiv:1609.03088, 2016.
+\newblock \href{https://arxiv.org/pdf/1609.03088}{Full text}, Sections 4.1 and
+  5.2.2.
+
+\bibitem{wald-short}
+Ir{\`e}ne Waldspurger.
+\newblock Phase retrieval with random {Gaussian} sensing vectors by alternating
+  projections.
+\newblock {\em IEEE Transactions on Information Theory}, 64(5):3301--3312,
+  2018.
+\newblock
+  \href{https://doi.org/10.1109/TIT.2018.2800663}{\mbox{doi:10.1109/TIT.2018.2800663}}.
+  Numbering in \href{https://arxiv.org/pdf/1612.04330v2}{arXiv:1612.04330v2}.
+
+\bibitem{zhang-full}
+Teng Zhang.
+\newblock Phase retrieval by alternating minimization with random
+  initialization.
+\newblock {\em IEEE Transactions on Information Theory}, 66(7):4563--4573,
+  2020.
+\newblock
+  \href{https://doi.org/10.1109/TIT.2020.2971211}{\mbox{doi:10.1109/TIT.2020.2971211}}.
+  \href{https://par.nsf.gov/servlets/purl/10184359}{Published text}, Theorem~1.
+
+\bibitem{netrapalli}
+Praneeth Netrapalli, Prateek Jain, and Sujay Sanghavi.
+\newblock Phase retrieval using alternating minimization.
+\newblock In {\em Advances in Neural Information Processing Systems},
+  volume~26, pages 2796--2804, 2013.
+\newblock
+  \href{https://proceedings.neurips.cc/paper/2013/file/242c100dc94f871b6d7215b868a875f8-Paper.pdf}{Conference
+  paper}, Algorithm~2.
+
+\bibitem{zhang-batch}
+Teng Zhang.
+\newblock Phase retrieval using alternating minimization in a batch setting.
+\newblock {\em Applied and Computational Harmonic Analysis}, 49(1):279--295,
+  2020.
+\newblock
+  \href{https://doi.org/10.1016/j.acha.2019.02.001}{\mbox{doi:10.1016/j.acha.2019.02.001}}.
+  \href{https://arxiv.org/pdf/1706.08167}{arXiv:1706.08167}, Algorithm~1 and
+  Theorem~2.1.
+
+\bibitem{chen}
+Yuxin Chen, Yuejie Chi, Jianqing Fan, and Cong Ma.
+\newblock Gradient descent with random initialization: Fast global convergence
+  for nonconvex phase retrieval.
+\newblock {\em Mathematical Programming}, 176(1--2):5--37, 2019.
+\newblock
+  \href{https://doi.org/10.1007/s10107-019-01363-6}{\mbox{doi:10.1007/s10107-019-01363-6}}.
+
+\bibitem{mcrae}
+Andrew~D. McRae.
+\newblock Phase retrieval via overparametrized nonconvex optimization:
+  Nonsmooth amplitude loss landscapes.
+\newblock {\em IEEE Transactions on Information Theory}, 72(9):7049--7068,
+  2026.
+\newblock
+  \href{https://doi.org/10.1109/TIT.2026.3709065}{\mbox{doi:10.1109/TIT.2026.3709065}}.
+  \href{https://arxiv.org/pdf/2511.19045v2}{arXiv:2511.19045v2}, discussion
+  after Theorem~5.
+
+\bibitem{lee}
+Jason~D. Lee, Max Simchowitz, Michael~I. Jordan, and Benjamin Recht.
+\newblock Gradient descent only converges to minimizers.
+\newblock In {\em 29th Annual Conference on Learning Theory}, volume~49 of {\em
+  Proceedings of Machine Learning Research}, pages 1246--1257. PMLR, 2016.
+\newblock \href{https://proceedings.mlr.press/v49/lee16.html}{PMLR 49}.
+
+\bibitem{sard}
+Arthur Sard.
+\newblock The measure of the critical values of differentiable maps.
+\newblock {\em Bulletin of the American Mathematical Society}, 48(12):883--890,
+  1942.
+\newblock
+  \href{https://doi.org/10.1090/S0002-9904-1942-07811-6}{\mbox{doi:10.1090/S0002-9904-1942-07811-6}}.
+
+\end{thebibliography}
