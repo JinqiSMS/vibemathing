@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\Large\bfseries Finding a Probability Distribution on a 3-Tournament}
+\end{center}
+
+\paragraph{Input.}
+Let \(n\ge 1\) be an integer and let \(V=[n]=\{1,\ldots,n\}\).
+Write \(\binom{V}{3}=\{S\subseteq V:|S|=3\}\).
+A \textbf{3-tournament} in this problem is a function
+\[
+ f:\binom{V}{3}\longrightarrow V,\qquad f(S)\in S
+ \quad\forall S\in\binom{V}{3}.
+\]
+Thus each unordered triple of distinct vertices has exactly one designated
+vertex. The choices are arbitrary, with no further promise.
+
+The input consists of \(n\) in binary and the entire table of \(f\).
+List the triples \(i<j<k\) in lexicographic order and encode
+the position of \(f(\{i,j,k\})\) in \((i,j,k)\) with two bits.
+The total input length is \(\Theta(n^3)\) bits.
+
+\paragraph{Score of a vertex.}
+For \(p\) in the probability simplex
+\[
+ \Delta(V)=\Bigl\{p\in\mathbb R_{\ge 0}^{n}:
+                     \sum_{i=1}^{n}p_i=1\Bigr\},
+\]
+define, for each \(i\in V\),
+\[
+ D_i(p)=p_i+
+ \sum_{\substack{1\le j<k\le n\\ j,k\ne i\\ f(\{i,j,k\})=i}}p_jp_k.
+\]
+Each unordered pair contributes once. The empty sum is zero, so \(D_i(p)=p_i\)
+when \(n\le 2\).
+
+\paragraph{Search problem.}
+Find an absolute rational constant \(\gamma>0\) and a single deterministic
+algorithm \(\mathcal A\) running in time polynomial in \(n\).
+For every \(n\ge1\) and every such table \(f\), the algorithm must output
+a vector \(p\in\Delta(V)\cap\mathbb Q^n\) satisfying
+\[
+ \boxed{\displaystyle
+     \min_{i\in V}\left(
+      p_i+\sum_{\substack{1\le j<k\le n\\ j,k\ne i\\f(\{i,j,k\})=i}}
+                p_jp_k\right)\ge\gamma .}
+\]
+The same vector must satisfy all \(n\) inequalities simultaneously.
+The constant \(\gamma\) must be independent of \(n\) and \(f\).
+
+\paragraph{Complexity and proof requirements.}
+Encode each probability as a nonnegative integer numerator and a positive
+integer denominator, both in binary. State an explicit value of \(\gamma\)
+and prove that \(\mathcal A\) is correct and uses at most \(P(n)\) bit
+operations in the worst case, including writing the output, for a single
+polynomial \(P\) independent of \(n\) and \(f\). Any positive absolute
+constant suffices.
+\end{document}

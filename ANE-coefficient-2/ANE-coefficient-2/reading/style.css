@@ -1,0 +1,18 @@
+
+:root{color-scheme:light;--ink:#132f48;--green:#006f68;--bg:#f4f7f9;--rule:#d7e1e7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.7 system-ui,"Noto Sans CJK SC",sans-serif;color:var(--ink)}
+main{margin:32px auto;max-width:1010px;padding:36px clamp(18px,6vw,70px);background:white;border-top:4px solid var(--green);box-shadow:0 4px 24px #132f4809}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.45;margin:14px 0 20px}h2,summary{font-size:1.22rem;line-height:1.5;margin:1.45em 0 .6em;font-weight:650;color:var(--green)}
+.tag{letter-spacing:.12em;color:var(--green);font-size:.87rem;font-weight:650}aside{background:#eaf5f2;border-left:3px solid var(--green);padding:14px 20px;margin:1.7rem 0}
+nav,.links{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;margin:10px 0 28px}
+a{color:var(--green);text-decoration:underline;text-underline-offset:4px}a:hover{text-decoration-thickness:2px;color:#80401d}
+.cta{padding:10px 18px;color:white;background:var(--green);border-radius:5px;text-decoration:none}.cta:hover{background:var(--ink);color:white}
+.row{display:grid;grid-template-columns:88px 1fr auto;gap:14px;align-items:center;padding:12px 0;text-decoration:none;color:var(--ink);border-top:1px solid var(--rule)}
+.row:hover{background:var(--bg)}.row span,.row code,footer{color:#4b6577;font-size:.88rem}code,.id{font: .91rem/1.45 ui-monospace,monospace}
+article{font:18px/1.68 Georgia,"Noto Serif",serif;color:#182b3c;overflow-wrap:anywhere}article h2{border-bottom:1px solid var(--rule);font-family:system-ui,sans-serif;padding-bottom:6px}
+.eq{overflow:auto;padding:5px 0;margin:1em 0}.eq math{margin:0 auto;font-size:1.1em;min-width:max-content}
+math{font-family:"Latin Modern Math","Cambria Math","STIX Two Math","STIX Math",math}summary{cursor:pointer;padding:15px 0}details{margin-top:36px;border-top:1px solid var(--rule)}
+ul{padding:0}li{display:flex;gap:18px;align-items:baseline;padding:.65em 0;border-bottom:1px solid var(--rule);list-style:none}footer{margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}
+@media(max-width:670px){main{margin:0}.row{grid-template-columns:1fr;gap:3px}li{display:block}li span{display:block}article{font-size:17px}}
+@media print{main{margin:0;padding:0;box-shadow:none}nav{display:none}article{font-size:11pt}.eq{break-inside:avoid}h2{break-after:avoid}}
+

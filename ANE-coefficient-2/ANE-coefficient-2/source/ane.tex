@@ -1,0 +1,768 @@
+% Compile with XeLaTeX or Tectonic. System fonts: Noto Serif CJK SC, Noto Sans CJK SC.
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=21mm,outer=21mm,top=23mm,bottom=23mm,headheight=17pt,headsep=12pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,xcolor}
+\usepackage[unicode,bookmarksopen=true,colorlinks=true,linkcolor=navy,urlcolor=teal]{hyperref}
+\definecolor{navy}{HTML}{132F48}
+\definecolor{teal}{HTML}{006F68}
+\definecolor{tint}{HTML}{EAF5F2}
+\definecolor{slate}{HTML}{455F72}
+\definecolor{rust}{HTML}{944217}
+\definecolor{body}{HTML}{142D40}
+\hypersetup{pdftitle={多人近似纳什均衡：逼近系数 2 的算法与突破 2 的归约},pdfauthor={Pharos research notes}}
+\font\zh="[/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc:2]" at 11.25pt
+\font\sm="[/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc:2]" at 8.6pt
+\font\zhb="[/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:2]" at 10.6pt
+\font\heading="[/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:2]" at 16.2pt
+\font\subheading="[/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:2]" at 11.8pt
+\font\hugezh="[/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:2]" at 23pt
+\font\keyfont="[/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:2]" at 9pt
+% Chinese line breaks, independent of ICU data on the build host.
+\newcount\charcodeZH
+\charcodeZH="4E00
+\loop\ifnum\charcodeZH<"A000
+  \XeTeXcharclass\charcodeZH=1
+  \advance\charcodeZH by 1
+\repeat
+\def\markopen#1{\ifx#1\endmark\else\XeTeXcharclass`#1=2 \expandafter\markopen\fi}
+\def\markclose#1{\ifx#1\endmark\else\XeTeXcharclass`#1=3 \expandafter\markclose\fi}
+\markopen《（“【「‘\endmark
+\markclose》）”】」’、。；，！：？\endmark
+\XeTeXinterchartokenstate=1
+\def\cjkbreak{\hskip 0pt plus 1.3pt}
+\XeTeXinterchartoks 1 1={\cjkbreak}
+\XeTeXinterchartoks 1 2={\cjkbreak}
+\XeTeXinterchartoks 3 1={\cjkbreak}
+\XeTeXinterchartoks 3 2={\cjkbreak}
+\XeTeXinterchartoks 1 0={\hskip 1pt plus 0.7pt}
+\XeTeXinterchartoks 0 1={\hskip 1pt plus 0.7pt}
+\XeTeXinterchartoks 3 0={\cjkbreak}
+\emergencystretch=40pt
+\pagestyle{myheadings}
+\newcommand{\partnamezh}{研究笔记}
+\makeatletter
+\def\@oddhead{{\sm\color{slate}PHAROS\quad / \quad 多人近似纳什均衡\hfill\partnamezh\qquad 2026.12.31}}
+\def\@oddfoot{\hbox to\textwidth{\sm\color{slate}算法与归约\quad\textcolor{teal}{\hyperlink{toc}{返回导读}}\hfill\color{navy} \thepage}}
+\let\@evenhead\@oddhead \let\@evenfoot\@oddfoot
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.8pt}
+\setlength{\fboxsep}{7pt}
+\raggedbottom
+\newcommand{\settype}{\zh\baselineskip=17.9pt\abovedisplayskip=5.6pt\belowdisplayskip=5.6pt\abovedisplayshortskip=3pt\belowdisplayshortskip=4pt\jot=3pt}
+\newcommand{\nextpage}[4]{\clearpage\renewcommand{\partnamezh}{#1}\settype\hypertarget{#2}{}\pdfbookmark[1]{#4}{book#2}%
+{\keyfont\color{teal}#3}\par\vspace{1pt}{\heading\color{navy}#4}\par\vspace{3pt}}
+\newcommand{\topic}[1]{\par\vspace{4pt}{\subheading\color{teal}#1}\par\nobreak}
+\newcommand{\lead}[1]{{\zhb\color{navy}#1}\enspace}
+\newcommand{\tintbox}[1]{\par\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\settype\color{navy}#1}}\par}
+\newcommand{\source}[1]{\par\vfill{\sm\color{slate}\baselineskip=12pt\hrule height .35pt\vspace{4pt}#1\par}}
+\newcommand{\kref}[1]{{\sm\color{teal}#1}}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\Var}{\mathcal V}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\GG}{\mathrm G}
+\newcommand{\AAa}{\mathrm A}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\prev}{\mathrm{prev}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Nav}[3]{\par\vspace{2pt}\hyperlink{#1}{{\keyfont\color{teal}#2}\quad{\zhb\color{navy}#3}}\par}
+\begin{document}
+\color{body}\settype
+\hypertarget{toc}{}\pdfbookmark[0]{导读}{start}
+{\keyfont\color{teal}研究笔记\quad /\quad 显式收益表与确定性位复杂度}\par
+\vspace{12pt}
+{\hugezh\color{navy}多人近似纳什均衡}\par\vspace{8pt}
+{\heading\color{navy}逼近系数 2 的算法与突破 2 的归约}\par\vspace{12pt}
+\tintbox{\lead{已得到的保证} 对每个充分大的 $m$，同一个算法在输入位长 $B$ 的多项式时间内输出独立的有理混合策略，满足
+\[
+  \Reg(x)\le 1-\frac{2-64/m}{m}
+       =1-\frac2m+\frac{64}{m^2}.
+\]
+正文先证明这一界，再证明指数误差界，并指明更强结果的完整原稿。}
+\topic{怎样判断是否已经突破 2}
+定义 $s(x)=m(1-\Reg(x))$。逼近 2 只要求对所有实例有 $s(x)\ge 2-o(1)$。突破 2 要求同一个常数 $\delta>0$ 和同一个算法，对所有充分大的 $m$、所有输入都有 $s(x)\ge 2+\delta$。截至本次停机，后一目标仍未解决。
+\topic{阅读路径}
+\Nav{alg}{01　·　2–6 页}{标记更新算法与完整证明}
+每轮怎样同时照顾全部偏离，为什么过去的更新仍有效，怎样让外层迭代次数随人数增长而保持多项式位长。
+\Nav{exp}{02　·　7–11 页}{指数误差算法与更强界}
+通过同时满足一组线性不等式获得指数收缩。另列 Pharos 超指数误差界使用的分阶段证明及依赖。
+\Nav{triple}{03　·　12–18 页}{突破 2 的核心等价归约}
+最大遗憾、平均遗憾与三元竞赛图搜索。包含最难的反向构造、终止条件、常数和位复杂度。
+\Nav{seven}{04　·　19–23 页}{七人对称博弈、前缀信息与图构造}
+区分完整收益表和受限观察。说明哪些是双向等价，哪些阈值只给出了充分条件。
+\topic{配套材料}
+在解压目录下打开 index.html 可离线阅读原稿并沿编号查找依赖。code 文件夹含算法 A 的精确有理数参考实现。
+\source{本册是对 Pharos 项目 multiplayer\_approx\_nash 的中文整理。各页末尾的编号对应随包英文研究记录。内部验证不等同于同行评审或形式化认证。}
+
+\nextpage{01　标记更新}{alg}{01.1　/　算法}{同一个算法对所有人数都有效}
+玩家 $i\in[m]$ 有非空有限动作集 $A_i$。纯局面 $\prod_i A_i$ 上逐项给出 $U_i\in[0,1]\cap\QQ$，输入共 $B$ 比特。各玩家独立按 $x_i$ 抽样，$u_i(x)$ 是期望收益。写 $x[w]$ 为把 $w=(j,b)$ 所在的第 $j$ 个分布替换成纯动作 $b$，其余不变。约定
+\[
+ \D=\{(i,a):i\in[m],\ a\in A_i\},\quad N=|\D|,\quad
+ M_0=\prod_i|A_i|,\quad\av{f}=\frac1m\sum_i f_i .
+\]
+对每个可能的偏离 $c=(i,a)$，令
+\[
+ d_c(x)=1-u_i(x[c])+u_i(x),\qquad
+ s(x)=m\min_{c\in\D}d_c(x)=m(1-\Reg(x)).
+\]
+每个 $d_c$ 对各边际分别仿射，属于 $[0,2]$，同时支配 $u_i(x)$。最大遗憾是所有偏离收益增量的最大值，因此必须对所有行同时给出保证。
+
+\tintbox{\lead{定理一} 当 $m\ge64$ 时，以下确定性算法至多作 $1+2m^2$ 次外层更新，即得到 $s(x)\ge2-64/m$。包括写出全部有理概率在内，总位复杂度为 $\mathrm{poly}(B)$。小于 64 人时可直接返回任一纯局面，渐近保证不受影响。}
+
+\topic{算法 A　每一轮的四步}
+\lead{初始化} 固定输入顺序用于打破平局。任选纯局面 $x$，设 $H_i=0$，步长 $t=1/(4m)$，分母 $R=8Nm^2$。每轮先计算 $s(x)$，若已达目标便返回 $x$。
+
+\lead{一　建立表格} 对 $c=(i,a)$、$w=(j,b)$ 计算
+\[
+ M_c(w)=d_c(x[w]),\qquad S(c;w)=
+ \begin{cases}1-u_i(x[w][c]),&i\ne j,\\0,&i=j.\end{cases}
+\]
+$S$ 记录一次对手替换后偏离动作的损失。下文用分布作为表格参数时按独立抽样取期望，对次概率向量也按线性延拓。
+
+\lead{二　求替换方向} 按第 01.3、01.4 节构造 $\D$ 上的概率向量 $z$ 和标记部分 $0\le v\le z$。将二者逐项向下取整到 $1/R$ 的倍数，只给 $z$ 补足到总和一，可把缺额全部加到第一项。沿用记号 $z,v$ 表示取整后的结果。
+
+\lead{三　更新策略} 令 $Z_i=\sum_b z(i,b)$，$a_i^*=m\sum_b v(i,b)$。对所有玩家同时赋值
+\[
+ x_i^+=\frac{x_i+t\sum_b z(i,b)e_b}{1+t Z_i},\qquad
+ H_i^+=(1-t)(H_i+t a_i^*).
+\]
+\lead{四　继续} 令 $(x,H)\gets(x^+,H^+)$，回到停止测试。每次写入的 $x_i$ 都是概率分布。
+\source{改写自 c03b542762b2f5df。原记录针对固定误差。此处改用依赖人数的步长，并在每轮只把更新方向取整，统一位长证明见 01.5。}
+
+\nextpage{01　标记更新}{history}{01.2　/　历史下界}{怎样保留过去对各玩家的帮助}
+\lead{合法标记} 要求 $z$ 总质量为一，$0\le v\le z$，并且每一轮均满足
+\[
+ a_i^*\le5,\qquad H_i\ge2\ \Longrightarrow\ v(i,b)=0,\qquad
+ S(v;w)\le5/m\quad(w\in\D).                                      \tag{1}
+\]
+标记 $v$ 是本轮替换的一部分，我们额外追踪这些替换所带来的收益。由更新式可归纳得到 $0\le H_i\le3$。当 $H_i<2$ 时，新增部分至多 $5t$，其余情形只会衰减。$v$ 向下取整仍满足 (1)，因为 $S$ 非负。
+
+\topic{对任意一次外加替换仍成立的下界}
+固定当前轮次 $k$，此前轮次编号 $r=0,\ldots,k-1$。令 $\rho=1-t$，$\omega_r=t\rho^{k-r}$。展开递推可得
+\[
+ \frac{H_i}{m}=\sum_{r<k}\omega_r\sum_a v^r(i,a),\qquad
+ \sum_{r<k}\omega_r\le1 .
+\]
+对 $w=(j,b)$、$i\ne j$ 定义
+\[
+ E_i(w)=\sum_{r<k}\omega_r\sum_a v^r(i,a)
+                 \big[1-u_i(x^r[w][(i,a)])\big].
+\]
+\tintbox{在当前策略 $x=x^k$ 上，任意 $w=(j,b)$ 都满足
+\[
+ u_i(x[w])\ge H_i/m-E_i(w)\quad(i\ne j),\qquad
+ \sum_{i\ne j}E_i(w)\le5/m .                                      \tag{2}
+\]
+第二个不等式直接对各轮的 (1) 加权求和。}
+
+\topic{第一个不等式的证明}
+固定算法算出的全部历史参数。仅为分析，在各轮、各玩家处独立抽标签。玩家 $i$ 在第 $r$ 轮保留原动作、标记换到 $a$、普通换到 $a$ 的相对权重分别为
+\[
+               1,\qquad t v^r(i,a),\qquad t(z^r(i,a)-v^r(i,a)).
+\]
+除以 $1+tZ_i^r$ 即为概率。这一过程给出算法更新后的乘积分布。任一轮全体保留的概率 $P^r\ge1-t$，因为所有人的替换概率之和至多 $t$。
+
+对固定 $i$，只保留如下事件。第 $r$ 轮唯有 $i$ 作标记替换至 $a$，此后所有人一直保留。这一事件的概率为 $t v^r(i,a)\prod_{\ell=r}^{k-1}P^\ell\ge\omega_r v^r(i,a)$。不同 $(r,a)$ 的事件互斥，且没有限制第 $r$ 轮之前的抽样。最后再覆盖玩家 $j$ 的动作，条件收益恰为 $u_i(x^r[w][(i,a)])$。丢掉其他事件的非负收益后求和，就得到 (2)。
+\source{证明只分析标签分布，计算中无需抽样，也无需保存整段历史。后面引入额外的指定替换时，同一证明仍适用，只须相应改动保留概率的下界。}
+
+\nextpage{01　标记更新}{direction}{01.3　/　单轮引理}{从加权偏离中找出有用的方向}
+设 $g_i=2-H_i$，$V_H=\av{(H-1)^2}$，$D_H=\av{gH}=1-V_H$。给定合法替换对 $(z,v)$，定义
+\[
+ V=\sum_{j,b}g_jv(j,b)=\av{g a^*},\qquad
+ R_c=m\sum_w z(w)M_c(w)+V .
+\]
+只有 $g_i>0$ 的组可以有标记，故 $0\le V\le2$。本节证明，对行集 $\D$ 上任意概率分布 $\lambda$，均能构造一个合法替换对使
+\[
+                  \sum_c\lambda(c) R_c\ge 3-40/m .                  \tag{3}
+\]
+\topic{情形一　单列已经足够}
+若某列 $w$ 满足 $m\sum_c\lambda(c)M_c(w)\ge5$，取 $z=e_w,v=0$ 即可。下文假定每列严格小于这一阈值。记 $\lambda_i=\sum_a\lambda(i,a)$，$\pi_i=m\lambda_i$。选择玩家 $i$ 对 $x_{-i}$ 的最佳回应作为列，则该玩家所有行的 $M_c(w)$ 至少为一。因此
+\[
+             \lambda_i\le5/m,\qquad S(\lambda;w)\le5/m
+\]
+第二式用到 $0\le S(c;w)\le M_c(w)$。
+\topic{情形二　让行分布本身给出替换}
+取 $z=\lambda$，在 $H_i<2$ 的组上令 $v(i,a)=\lambda(i,a)$，其余组取零。满足 (1)，并且 $V\ge\av{g\pi}$，因为删去的项均非正。
+
+\lead{行列同组} 独立抽取行和列。若都来自玩家 $i$，条件下两个动作同分布。因此 $1-u_i(x[c])+u_i(x[w])$ 的条件期望为一。这部分对加权分数的贡献为 $m\sum_i\lambda_i^2=\av{\pi^2}$。
+
+\lead{来自不同组} 对固定列 $w=(j,b)$，由 (2) 和 $d_c\ge u_i$，这一部分至少为
+\[
+ \sum_{i\ne j}\lambda_i(H_i-mE_i(w))
+ \ge\av{\pi H}-\lambda_jH_j-m\sum_{i\ne j}\lambda_iE_i(w)
+ \ge\av{\pi H}-\frac{15+25}{m}.
+\]
+再对列取期望，并加上 $V$。由于 $g_i=2-H_i$ 且 $\av{\pi}=1$，
+\[
+ \av{\pi^2+\pi H+g\pi}=\av{\pi^2+2\pi}=3+\av{(\pi-1)^2}.             \tag{4}
+\]
+这证明 (3)。额外的平方项在第 03 部分用来取得严格增益。
+\source{此处的 3 是加上标记奖励后的单轮分数。势函数中还要扣除历史的衰减。式 (4) 等价于原证明使用的二次恒等式，利用了 $D_H+V_H=1$。}
+
+\nextpage{01　标记更新}{sim}{01.4　/　同时满足所有行}{用有理运算实现单轮引理}
+\lead{通用子程序} 固定当前状态。假设能对每个行分布 $\lambda$ 返回合法替换对，行分数属于 $[0,K]$，且 $\lambda\cdot R\ge L$。分数对替换对为线性，合法集合凸。给定有理精度 $\eta>0$，以下过程产生同一个替换对，对每个 $c$ 都有 $R_c\ge L-\eta$。
+\[
+ \alpha=\frac{\eta}{NK^2},\qquad
+ J=\left\lceil\frac{2}{\alpha\eta}\right\rceil,\qquad
+ \lambda^1=(1/N,\ldots,1/N).
+\]
+\lead{迭代} 对 $\ell=1,\ldots,J$，求对 $\lambda^\ell$ 的替换对 $(z^\ell,v^\ell)$ 和分数 $R^\ell$。令 $Y=\lambda^\ell-\alpha R^\ell$，然后令
+\[
+ \lambda^{\ell+1}_c=(Y_c-\theta)_+,\qquad \sum_c(Y_c-\theta)_+=1.
+\]
+将 $Y$ 降序排列，按 $j=1,\ldots,N$ 测试 $\theta=(\sum_{i\le j}Y_{(i)}-1)/j$，取满足 $Y_{(j)}>\theta\ge Y_{(j+1)}$ 的那个，末项之后约定为 $-\infty$。阈值存在且唯一，因为正值区间上的和对阈值连续严格递减。最后返回 $J$ 个替换对的算术平均。
+
+\topic{为什么同一个方向能同时生效}
+对任意概率向量 $e$，有 $(Y-\lambda^{\ell+1})\cdot(e-\lambda^{\ell+1})\le0$，因为第一因子每项至多 $\theta$，在新分布的支撑上取等号。展开距离得
+\[
+ \|\lambda^{\ell+1}-e\|_2^2
+ \le\|\lambda^\ell-e\|_2^2-2\alpha(\lambda^\ell-e)\cdot R^\ell+\alpha^2 NK^2 .
+\]
+对 $\ell$ 求和，初始距离平方至多二。逐个取 $e=e_c$，平均分数的第 $c$ 项至少为
+\[
+         L-\frac1{\alpha J}-\frac{\alpha NK^2}{2}\ge L-\eta .
+\]
+由线性和凸性，平均替换对合法且具有这个分数。
+
+\topic{代入算法 A 并控制取整误差}
+取 $K=5m$、$L=3-40/m$、$\eta=1/m$。$M_c(w)\in[0,2]$，故分数上界成立。第 01.1 节取整只损失每项少于 $1/R$ 的非负替换量与标记量，补入的 $z$ 贡献非负。标记仍不超过同一坐标的 $z$。分数损失至多 $(2m+2)N/R\le1/m$，故
+\[
+                       \min_c R_c\ge3-42/m.                          \tag{5}
+\]
+\source{内层每一轮的响应只用上一页的两种选择。排序和比较均可精确完成。这里给出显式投影步骤，因而定理一无需依赖线性规划子程序。}
+
+\nextpage{01　标记更新}{bits}{01.5　/　终止与位复杂度}{从单轮分数到最大遗憾}
+令 $\phi(h)=h-(h-1)^2/2$，$\Phi=s+\av{\phi(H)}$。从 (5) 得对每行有 $m\sum_w z(w)d_c(x[w])\ge Q$，其中 $Q=3-42/m-V\le3$。
+
+\lead{策略部分} 在本轮独立标签中，保留全体不变和恰有一人替换两类事件。其概率为 $P$ 和 $Pt z(w)$，其中 $P\ge1-t$。由各行分别仿射且非负，先以 $1-t$ 代替 $P$，再代入 $Q$，得
+\[
+                   s^+-s\ge t(Q-s)-3t^2 .
+\]
+\lead{历史部分} $\Delta H_i=t(a_i^*-H_i)-t^2a_i^*$，故 $|\Delta H_i|\le9t$。利用 $|g_i|\le2$、$a_i^*\le5$ 和二次函数的精确展开，
+\[
+ \av{\phi(H^+)-\phi(H)}
+  =\av{g\Delta H-(\Delta H)^2/2}\ge t(V-D_H)-51t^2.
+\]
+相加后标记分数 $V$ 恰好消去。只要尚未达到停止条件，就有
+\[
+ \Phi^+-\Phi\ge t(2-s+V_H-42/m-54t)
+              >8t/m=2/m^2.                                         \tag{6}
+\]
+初值至少 $-1/2$，任何非终止状态至多 $2+3/2$。若 $2m^2$ 次更新后仍未停机，增量已超过四，矛盾。停机时按 $s$ 的定义即得定理一。
+
+\topic{为何同一个多项式适用于所有人数}
+因整张表显式列出，$m,M_0,N\le B$（$N\le mM_0$）。记 $z(i,b)=n_{ib}/R$，$n_i=\sum_b n_{ib}$。取整后
+\[
+ x_i^+(b)=\frac{4mR\,x_i(b)+n_{ib}}{4mR+n_i}.
+\]
+同一玩家全部坐标的公分母每轮至多乘 $(4m+1)R$，历史量的公分母每轮至多乘 $(4m)^2 R$。故外层全程的位长为 $O(m^2\log(mR))$。每轮从显式表求期望，只需对至多 $M_0$ 个有理乘积求和，故表项位长为多项式。
+
+固定一轮的表，取所有 $m M_c(w),g_i,\alpha$ 分母的乘积 $F$。若 $\lambda^\ell$ 的公分母为 $D_\ell$，响应的公分母可用 $D_\ell$，分数用 $F D_\ell$，下一次投影可用 $D_{\ell+1}=j F^2 D_\ell$。每步只增加多项式位数，且分母逐次整除下一分母。$J=O(Nm^4)$，平均可用 $J D_{J+1}$。取整后不把这些大分母带到下一轮。总位复杂度因此为多项式。
+\source{固定精度算法的运行时间可能依赖精度。这里明确给出步长、迭代次数和方向分母，并分别控制内外层位长，故可以令误差随人数趋零。}
+
+\nextpage{02　指数误差}{exp}{02.1　/　另一条完整证明}{把所有偏离放进同一个线性规划}
+\tintbox{\lead{定理二} 对任意 $m\ge101$，存在一个确定性多项式位时间算法，输出有理乘积策略，满足
+\[
+ \Reg(x)\le1-\frac2m+\left(\frac{10}{17}\right)^m
+ =1-\frac{2-m(10/17)^m}{m}.
+\]
+本节独立证明这一界。记 $n=m-1$，$N$ 仍为所有动作数之和。}
+
+\topic{算法 B　先排除显式输入太小的情形}
+设有 $k$ 个玩家有至少两个动作。若 $k<m/2$，先固定其余玩家。$k=0$ 时所有遗憾为零。$k\ge1$ 时可递归得到 $1-\Reg\ge1/k$。一人时取最佳动作。对 $\ell\ge2$ 人，先将末人固定到任意动作，递归求出前 $\ell-1$ 人的策略，再让末人以 $1/\ell$ 的概率改用当前最佳回应。前面每行 $d_c$ 由仿射性和非负性至少保留 $1-1/\ell$ 的比例，末人每行至少为 $1/\ell$。因此已达标。递归仅需一条路径。
+ 
+以下 $k\ge m/2$，故 $B\ge2^{m/2}$。这使指数于 $m$ 的特定步数仍能控制在 $B$ 的多项式内。
+
+\topic{为其他玩家的收益加入随时间消失的修正}
+对 $0<A\le7/10$、$0\le U\le1$，令
+\[
+ d=(1+A)^{-8n},\quad b_0=\frac{1-d}{2n},\quad
+ h=\min\{nU-1,A/(2b_0)\},\qquad \phi_A(U)=\frac{Ah-b_0h^2}{n}.
+\]
+令 $\phi_0(U)=0$。写 $U_{j|ia}=u_j(x[(i,a)])$，对每行定义
+\[
+ F_{ia}(A,x)=d_{i,a}(x)+\sum_{j\ne i}\phi_A(U_{j|ia}).
+\]
+目标是 $A$ 逐步降到零时，所有 $F_{ia}$ 从下方逼近 $2/m$。取非负向量 $P_i$，令 $v_i=\sum_a P_i(a)$，约束 $\sum_i v_i=m$。定义方向导数
+\[
+ {\cal L}_P F=-(1+A)\partial_A F+D_xF[(P_i-v_i x_i)_i].
+\]
+每一步解以下关于 $P$ 的有界线性可行性问题
+\[
+             {\cal L}_P F_{ia}+m F_{ia}\ge2\qquad(\textstyle i\in[m],\,a\in A_i).       \tag{7}
+\]
+方向导数对 $P$ 仿射。以下两页证明所有状态均可行，然后给出精确步长和取整。
+\source{本节对应 1bcbf0a2129ca552。此处 $A,d,h$ 为标量，$A_i$ 仍表示动作集，带下标的 $d_{i,a}$ 仍表示一行偏离的分数。}
+
+\nextpage{02　指数误差}{compare}{02.2　/　可行性证明（一）}{检验任意一组加权不等式}
+给定行上的任意分布 $r$，写 $r_i=\sum_a r(i,a)$，$p_i$ 为其组内条件分布，空组可任取。试取 $v_i=mr_i$，$P_i=v_i p_i$。用 $\E_r$ 表示 $(i,a)\sim r$ 的期望，用 $\E_*$ 表示还在 $i$ 的 $n$ 个对手中均匀选取 $j$。设
+\[
+ \begin{aligned}
+ w_i&=v_i-1,\quad \Var=m^{-1}\sum_i w_i^2,\qquad H_2=\E_* h(U_{j|ia})^2,\\
+ L&=\E_r\sum_{j\ne i}v_j\big(1-u_i(x[i\gets a,j\gets p_j])\big).
+ \end{aligned}
+\]
+方括号也允许把一个玩家的策略替换成指定分布。下文用 $U_{i|j p_j}$ 表示仅将玩家 $j$ 替换为 $p_j$ 后玩家 $i$ 的期望收益。
+\topic{微分和交换两个玩家}
+截断处二次式对 $h$ 的导数为零，两侧偏导相同。对 $A>0$，
+\[
+ 0\le \phi'_A(U)=A-2b_0h\le0.71,\qquad
+ (1+A)\partial_A\phi_A(U)=\frac{(1+A)h-4dh^2}{n}.
+\]
+这里撇号表示对 $U$ 求导。令 $\ell_i(a)=1-u_i(x[i\gets a])$。由于多线性，
+\[
+\begin{aligned}
+ {\cal L}_P u_i+m u_i
+    &=v_i(1-\ell_i(p_i))+\sum_{j\ne i}v_j U_{i|j p_j},\\
+ {\cal L}_P\ell_i(a)+m\ell_i(a)
+    &=v_i\ell_i(a)+\sum_{j\ne i}v_j(1-u_i(x[i\gets a,j\gets p_j])),\\
+ {\cal L}_P U_{j|ia}&\ge v_j u_j(x[i\gets a,j\gets p_j])-(m-v_i)U_{j|ia}.
+\end{aligned}
+\]
+最后一行略去了其他替换产生的非负项。前两行关于 $\ell_i$ 的自身项平均后相消，$\E_r v_i=1+\Var$。交换两名玩家时，联合权重 $r_i v_j=mr_i r_j$ 对称，动作按 $p_i,p_j$ 独立抽取。因而第一行的对手项可在平均后换成 $\sum_{j\ne i}v_j U_{j|ia}$。第三行将 $u_j$ 写成一减损失，再乘 $\phi'_A$，损失部分按相同交换至多扣去 $0.71L$。故
+\[
+ \E_r[{\cal L}_P F_{ia}+mF_{ia}]
+ \ge 1+\Var+0.29L+\E_* G_{ij}(U_{j|ia}),                           \tag{8}
+\]
+其中
+\[
+ G_{ij}(U)=n\big[v_jU-(1+A)\partial_A\phi_A+m\phi_A
+              +\phi'_A\{v_j-(m-v_i)U\}\big].
+\]
+\source{式 (8) 中的 $n$ 来自把对手求和改写为对均匀对手的期望。交换时必须先用导数上界，再交换损失项的两个角色。}
+
+\nextpage{02　指数误差}{variance}{02.3　/　可行性证明（二）}{用曲率控制替换速率的差异}
+在 $G_{ij}$ 中，只把修正函数外的 $U$ 换成 $(1+h)/n$ 可得下界。只有截断时才会变小，此时 $\phi'_A=0$，其余系数 $v_j\ge0$。代入并整理，得到
+\[
+ \begin{aligned}
+ G_{ij}&\ge v_j(1+h)-(1+A)h+4dh^2+m(Ah-b_0h^2)\\
+        &\quad +(A-2b_0h)\{n(w_j-h)+w_i(1+h)\}\\
+ &=1+(1+nA)w_j+Aw_i+C h^2+d w_j h+w_i f(h),\\
+ C&=4d+(m-2)b_0\ge0.495+3.5d,\qquad f(h)=h[A-2b_0(1+h)].
+ \end{aligned}
+\]
+因为 $\E_*w_i=\Var$、$\E_* w_j=-\Var/n$，常数和两个线性项的平均为 $1-\Var/n$。且 $\E_*w_j^2\le(m/n)\Var$，所以 $d w_j h$ 的均值至少为 $-1.01d\sqrt{\Var H_2}$。
+
+\topic{控制带有自身速率的交叉项}
+在 $[-1,A/(2b_0)]$ 上，$f$ 为凹函数，两个端点值均为 $-A$，故 $f\ge-A$。另有 $|f|\le(A+2b_0)|h|$。先在玩家 $i$ 上取均匀分布，其他条件分布照旧，记此期望为 $\E_0$。则 $\E_*w_i f=\E_0 v_iw_i f$。当 $w_i\ge0$，把 $v_iw_i$ 拆为 $w_i+w_i^2$，平方项至多损失 $A\Var$。剩余系数 $b_i$ 在 $w_i\ge0$ 时为 $w_i$，在 $w_i<0$ 时为 $v_iw_i$。有 $b_i^2/v_i\le w_i^2$，零分母时记零。柯西不等式给出
+\[
+ \E_*w_i f(h)\ge -A\Var-(A+2b_0)\sqrt{\Var H_2}.
+\]
+代入 (8)，得到左边减去二至少为
+\[
+ 0.29L+0.29\Var+(0.495+3.5d)H_2-(0.71+1.01d)\sqrt{\Var H_2}.
+\]
+在 $[0,1]$ 上有 $(0.71+1.01d)^2\le4\cdot0.28(0.485+3.5d)$。左减右为凸函数，检查两端即可。配方后至少剩下 $0.29L+0.01(\Var+H_2)\ge0$。
+
+\topic{从每个加权平均回到所有行}
+所有允许的 $P$ 在 (7) 左端的像为紧凸集。若它与每坐标至少为二的闭正交区域不交，取两个集合距离最小的一对点，沿连接方向严格分离。由正交区域沿每个坐标正向无界，法向量可取非负，归一化得行分布 $r$，使所有 $P$ 的加权得分严格小于二。上面的试取构成矛盾，故 (7) 可行。
+\source{得到的是同一组 $P$ 对全部偏离同时可行。试取 $P_i=mr_i p_i$ 只用于证明，实际更新要解 (7)。}
+
+\nextpage{02　指数误差}{discrete}{02.4　/　离散化}{有限步算法、截断误差与有理位长}
+从任一纯策略和 $A=7/10$ 出发，设
+\[
+ J=\left\lceil10^9m^8(17/10)^m\right\rceil,\qquad
+ \Delta=\frac7{10J},\qquad R=\lceil100m^3NJ^2\rceil .
+\]
+执行 $J$ 步。每步解 (7)，令 $\alpha=\Delta/(1+A)$，更新到 $x_i^+=(1-\alpha v_i)x_i+\alpha P_i$。因 $m\alpha<1$，这仍是分布。每项向下取整到 $1/R$ 的倍数，再给有余数的不同坐标各补一个单位直至和为一，得到 $x'$。令 $A\gets A-\Delta$，$x\gets x'$。最后直接输出 $x$。
+
+\topic{统一的单步估计}
+沿未取整的线段，以 $r\in[0,1]$ 参数化。边际总变差之和不超过 $m\Delta$，多线性展开给出各收益的一、二阶导绝对值至多 $m\Delta$、$4m^2\Delta^2$。截断阈值满足
+\[
+ \frac{A}{2b_0}=\frac{n}{\sum_{l=1}^{8n}(1+A)^{-l}},
+\]
+在零处延拓为 $1/8$。分母至少 $1/2$，分母导数绝对值至多 $64n^2$，故阈值导数至多 $256n^3$。取最小值后 $|h|\le m$，沿线段的 Lipschitz 常数至多 $257m^3\Delta$。
+
+由 $|\partial_A b_0|\le4$、$|\partial_A^2 b_0|\le40m$ 和乘积差分，对 $\partial_A\phi_A=(h-(\partial_A b_0)h^2)/n$ 及 $\phi'_A=A-2b_0h$，沿线段的 Lipschitz 常数分别可取 $10^4m^4\Delta$ 和 $300m^3\Delta$。这些式子在末步具有单侧极限。因此每项修正的一阶导数变化率至多 $2\cdot10^4m^4\Delta^2$，所有项合计的一阶余项至多 $10^5m^6\Delta^2$。取整另付 $(m+2)N/R\le\Delta^2$。线性项正是 $\alpha{\cal L}_P F$，所以
+\[
+ F_{ia}(A-\Delta,x')\ge(1-m\alpha)F_{ia}(A,x)+2\alpha-10^6m^6\Delta^2 .
+\]
+
+\topic{收缩与复杂度}
+初始 $F_{ia}\ge-A-b_0$，与 $2/m$ 的差至多 $0.725$。逐步相乘有 $\prod(1-m\alpha)\le\prod(1-\alpha)^m=(10/17)^m$，最后等号由相邻的 $1+A$ 抵消得到。总误差至多 $10^6m^6J\Delta^2\le0.01(10/17)^m$。终点修正为零，定理二成立。
+
+$J$ 因 $B\ge2^{m/2}$ 为多项式。分母每轮重置，幂次为 $8n$，所有表项及其导数都能用多项式位长的有理数计算。每行清分母后，对有界可行域用有理线性规划的多项式位算法，目标取零即可。
+\source{线性规划依据为 Shmuel Onn, Convex Discrete Optimization, arXiv:math/0703575v1，命题 3.6 的有界情形。非负变量总质量固定，排除了直线及无界情形。}
+
+\nextpage{02　指数误差}{sharp}{02.5　/　原稿导读}{最强记录给出了什么}
+设 $\sigma=m^{-1}\sum_i |A_i|^{-1}$。项目记录 \kref{54b014536b921f75} 给出下列更强的无条件界。此页列出证明主线，其全部估计收在随包的英文原稿。
+\[
+ \boxed{\quad m\ge2^{512},\qquad
+ s(y)\ge 2-\left(\frac{10^{18}}{m}\right)^m+10^{-12}\mathcal C,\qquad
+ \mathcal C\ge\frac{\sigma}{2}.\quad}
+\]
+删去最后一项即可得到题目要求的形式。更早的记录 \kref{355e820ede3a7b5d} 在 $m\ge128$ 时已经给出 $s(y)\ge 2-10\cdot2^{-m}$，并有额外的非负增益。
+
+\topic{证书的含义}
+算法还输出纯局面 $w,a$ 以及取值于 $A_j$ 的分段常值函数 $f_j:[0,1]\to A_j$，分点是有理数。均匀取互异玩家的有序三元组 $(i,j,k)$，再独立地将两个均匀时间排序成 $s'<t'$。在
+\[
+               w[i\gets a_i,\ j\gets f_j(t'),\ k\gets f_k(s')]
+\]
+上计算 $2-U_i-U_j+U_k$ 并取期望，即得 $\mathcal C$。同一组 $w,a,f$ 用于所有三元组。给定分点后可按有理区间及其次序直接求和。
+
+\topic{沿着这四份记录复核}
+\lead{第一步} \kref{1bcbf0a2129ca552} 建立第 02.2、02.3 节所用的加权不等式。更精细的用途是保留其中随玩家速率方差增长的余量。
+
+\lead{第二步} \kref{ac048d91ed5c3f34} 发展两阶段比较。先压低平均量，再利用方差余量把保证分配到每一行，避免只控制平均遗憾。
+
+\lead{第三步} \kref{54b014536b921f75} 式 (2)、(7) 给出时变参数与线性规划。式 (16)、(17) 控制约 $\log m$ 时间内的累计损失，式 (18) 把误差转移到个别偏离。离散步数和分母显式列出。
+
+\lead{第四步} \kref{82e9a36bd1db2b7e} 的末两段更新和居中转移把余下误差与 $\mathcal C$ 结合，得到最终的逐人保证。该步骤所需的起点由第三步提供。
+
+\tintbox{\lead{仍有的缺口} 若某位玩家的动作数不超过 $(m/(2\cdot10^{18}))^m$，上式中的正项就足以严格抵消负项。一般输入的动作数没有统一上界，单由 $\mathcal C\ge\sigma/2$ 得不到与实例无关的正增量。}
+\source{阅读器可按 16 位编号直接打开记录。此处列出主线，原稿各自声明的前置记录也全部收入压缩包。}
+
+\nextpage{03　核心等价}{triple}{03.1　/　命题与必要性}{突破 2 等价于三元竞赛图搜索}
+以下命题均指存在统一的确定性多项式位算法，输出有理分布。常数可适当缩小为正有理数，各命题可以使用不同的算法、常数与起始人数。
+\par\lead{$\GG$　最大遗憾} 存在 $\delta>0$，对充分大的 $m$ 和所有原题博弈，输出 $x$ 使 $\max_i r_i(x)\le1-(2+\delta)/m$，其中 $r_i(x)=\max_b u_i(x[i\gets b])-u_i(x)$。
+\par\lead{$\AAa$　平均遗憾} 条件相同，将左边改成 $m^{-1}\sum_i r_i(x)$。
+\par\lead{$\HH$　三元竞赛图} 给定非空顶点集 $V=[n]$ 及每个三元子集 $S$ 的一个指定点 $f(S)\in S$，求同一个 $q\in\Delta(V)$ 使
+\[
+ D_a(q)=q_a+\sum_{\substack{\{b,d\}\subseteq V\setminus\{a\}\\ f(\{a,b,d\})=a}}q_bq_d
+             \ \ge\ \gamma\qquad (a\in V) .                         \tag{9}
+\]
+$\gamma>0$ 为绝对常数。每个无序对只计一次。给出完整表，无结构承诺，运行时间关于 $n$ 为多项式。$n=1,2$ 时和为空。
+\tintbox{\lead{定理三} $\GG\Longrightarrow\AAa\Longrightarrow\HH\Longrightarrow\GG$。第一箭头由平均值至多为最大值得到，第二箭头见下。余下各页证明第三箭头。}
+
+\topic{平均遗憾算法如何解任意三元竞赛图}
+固定整数 $k\ge3$，大到足以使用 $\AAa$，并使 $k\ge 2+\delta$。建立 $k$ 人对称二元收益博弈，每人选择 $V$ 中一顶点。某人得一分当且仅当其顶点只出现一次，且不存在两名对手与其形成指定它的互异三元组。若有三名赢家，其三个顶点互异，其中必有一个被指定，矛盾。因此每个纯局面总收益至多二。因 $k$ 固定，完整表大小为多项式。
+
+令算法输出为 $x$，$B_i=\max_a u_i(x[i\gets a])$，$q=k^{-1}\sum_j x_j$。由总收益上界，
+\[
+              \sum_i B_i=\sum_i u_i(x)+\sum_i r_i(x)\le k-\delta .
+\]
+故存在同一个 $i$，对任意 $a$，偏离失败概率至少为 $\delta/k$。有对手也选 $a$ 的概率至多 $kq_a$，一对指定的互异标签 $b,d$ 均出现的概率至多 $\sum_{j\ne l}x_j(b)x_l(d)\le k^2q_bq_d$。联合界给出 $\delta/k\le k^2D_a(q)$，即 $\gamma=\delta/k^3$。
+\source{依据 638275a869c50ecf 的二元博弈构造。这里用最佳回应收益之和直接处理平均遗憾。结论是算法存在性等价，不要求同一个输出策略把平均保证自动升级为最大保证。}
+
+\nextpage{03　核心等价}{target}{03.2　/　从竞赛图回到一般博弈}{反向归约的两种退出方式}
+假定可解 $\HH$，取 $0<\gamma\le1/100$。本节重新定义参数，设
+\[
+ h=\gamma/10^6,\qquad \delta=1000h,\qquad W=h^{-3},\qquad
+ \tau=h^4,\qquad t=\tau^2/1000.
+\]
+\tintbox{\lead{条件结论} 将得到
+\[
+       c=2+t,\qquad m_0=\left\lceil1000/(t^2\tau)\right\rceil,\qquad
+       \Reg(x)\le1-c/m\quad(m\ge m_0).
+\]
+每次调用 $\HH$ 的顶点数为 $M_0^2$，调用次数至多 $1+\lceil12/(t\tau^2)\rceil$。这些常数依赖假定存在的 $\gamma$。}
+
+\topic{在一个状态要做的判断}
+从任意纯局面、$H_i=0$ 出发。沿用 01 部分的 $s,d_c,S,H,V_H$ 及标记条件 (1)。设 $A(c)=1-u_i(x[c])$，$L(c;d,z)=1-u_i(x[d,z][c])$，其中 $c=(i,a)$，当三个玩家组不全相异时规定 $L=0$。$L$ 后两槽对称。对分布按独立抽样延拓。若 $s\ge2+t$，直接返回。否则检查
+\[
+                       s\ge2-\tau^2,\qquad V_H\le\tau^2.             \tag{10}
+\]
+若 (10) 不成立，使用任意点质量 $p$ 作 03.5 的更新，令 $I=0$。
+
+若 (10) 成立，枚举纯局面 $b$。令 $r_b$ 在每个 $(i,b_i)$ 放质量 $1/m$，测试
+\[
+          L(r_b;r_b,r_b)+W[A(r_b)+S(r_b;r_b)]
+                           \le 1/3-\delta/2.                         \tag{11}
+\]
+\lead{出口一} 有合格 $b$，则直接用 03.6 的集体替换与修正输出解。
+\par\lead{出口二} 所有 $b$ 均失败，则 03.3、03.4 用一次 $\HH$ 构造指定分布 $p$，令 $I=1$，作 03.5 的更新再循环。
+
+\topic{为什么失败能给出对所有平衡分布的严格不等式}
+称每组质量都为 $1/m$ 的分布为平衡分布。对任一这样的 $r$，在每组独立按其条件分布抽取 $b_i$。因 $S,L$ 在玩家组重复时取零，每个非零单项涉及不同组，其期望正是把 $r_b$ 换成 $r$ 后的值。因此 (11) 全部失败时，对每个平衡 $r$ 都有
+\[
+                 L(r;r,r)+W[A(r)+S(r;r)]>1/3-\delta/2.             \tag{12}
+\]
+\source{反向归约合并了 0777f73533f2b28e 和 638275a869c50ecf。页内 $c$ 在行下标处表示偏离，在目标系数处表示 $2+t$。}
+
+\nextpage{03　核心等价}{pack}{03.3　/　一次竞赛图调用}{把两个纯局面打包成一个顶点}
+在 (12) 成立时，定义分布 $y$ 的组质量为 $y_i=\sum_b y(i,b)$。我们需要一个坐标都为 $1/(m^2 N)$ 倍数的分布 $p'$，使
+\[
+ \begin{gathered}
+ y\in\mathcal K\quad\Longrightarrow\quad
+             \max_z L(y;p',z)>5/(mt^2),                            \tag{13}\\[-2pt]
+ \mathcal K=\{y\in\Delta(\D):\ \max_i y_i\le5/m,\quad
+        \textstyle\sum_i|y_i-1/m|\le\tau,\quad \max_z S(y;z)\le5/m\}.
+ \end{gathered}
+\]
+所有 $z$ 的最大值都在 $\D$ 上取。把分布向下取整，再给有余数的不同坐标各补一个单位直至和为一，$\ell^1$ 误差至多 $1/m^2$。若分布 $p$ 的取整结果违反 (13)，则存在 $y$ 使
+\[
+ G_p(y):=\max\Big\{\sum_i |y_i-1/m|,\ \max_z S(y;z),\
+                                      \max_z L(y;p,z)\Big\}\le\tau,   \tag{14}
+\]
+因为 $5/m\le\tau$ 且 $5/(mt^2)+1/m^2\le\tau$。
+
+\topic{确定每个三元组指定谁}
+顶点为有序纯局面对 $(b,b')$，代表平衡分布 $(r_b+r_{b'})/2$。分布相同的不同顶点仍然区分。把顶点当作所代表的分布，称 $a$ 合格若 $L(a;a,a)\le4/5$。定义
+\[
+\begin{aligned}
+ F(a;b,d)={}&W[A(a)+S(a;a)+S(a;b)+S(a;d)]\\
+             &+L(a;b,d)+L(a;a,b)+L(a;a,d).
+\end{aligned}
+\]
+互异三元组中按固定次序选一个不合格或满足 $F(a;b,d)\ge1/1000$ 的顶点 $a$。这样的点必存在。否则三者均合格，取其均值 $r$。有 $W[A(r)+S(r;r)]<1/1000$。展开 $27L(r;r,r)$，三槽相同的三项各至多 $4/5$，仅后两槽相同的六项各至多一，余下十八项各小于 $1/1000$。所以 (12) 左侧小于
+\[
+       \frac{3\cdot(4/5)+6+18/1000}{27}+\frac1{1000}<1/3-\delta/2,
+\]
+矛盾。另由 (12) 在 $r=a$ 的取值知 $F(a;a,d)\ge1/1000$。
+
+用 $\HH$ 求解此表，得到 $q$。独立取 $B_1,B_2\sim q$，令 $p$ 为 $q$ 下顶点代表分布的均值。对每个合格顶点 $a$，事件 $B_1=a$ 与 (9) 中各无序对对应的事件互斥，后者各有两个顺序，故
+\[
+            \prob\{F(a;B_1,B_2)\ge1/1000\}\ge D_a(q)\ge\gamma.        \tag{15}
+\]
+\source{核心选择规则与 (15) 见 638275a869c50ecf 的 Encoding the triple choices。式 (13) 只针对当前状态所生成的数组。}
+
+\nextpage{03　核心等价}{second}{03.4　/　验证指定分布}{第二次失败将与竞赛图保证矛盾}
+\lead{构造} 搜索满足 $G_p(y^1)\le2\tau$ 的分布，或者证明不存在 $G_p(y)\le\tau$ 的分布。后一情形返回 $p$ 的取整值。前一情形令 $p_2=(p+y^1)/2$，返回 $p_2$ 的取整值。下面证明这一步总能满足 (13)。
+
+\topic{怎样执行搜索}
+$G_p$ 是若干凸函数的最大值。选取达到最大值的一项，取其线性系数为 $g$。绝对值项使用各组偏差的符号，零处取零。于是 $|g_c|\le1$，且 $G_p(y)-G_p(v)\le g\cdot(y-v)$。从均匀分布开始，按 01.4 投影 $y-(\tau/N)g$ 回单纯形。作 $J=\lceil4N/\tau^2\rceil$ 步，由相同距离估计，检查过的最小值至多
+\[
+              G_p(v)+\frac{N}{\tau J}+\frac{\tau}{2}<G_p(v)+\tau
+\]
+对每个 $v$ 都成立。故没有找到 $y^1$ 时可安全地返回第一个结果。每一步的增量来自固定有理系数或符号向量，公分母只额外乘固定公分母与前缀长度，位长为多项式。
+
+\topic{排除第二个结果仍失败的可能}
+若失败，取 $G_{p_2}(y^2)\le\tau$。由非负性，对 $j=1,2$ 有
+\[
+ \max_z S(y^j;z)\le2\tau,\quad \max_z L(y^j;p,z)\le2\tau,\quad
+ \max_z L(y^2;y^1,z)\le2\tau .
+\]
+均匀取一组再按当前策略选 $z$，$S(y^j;z)$ 的均值是 $(1-1/m)A(y^j)$，故 $A(y^j)\le4\tau$。将过量组的质量转到不足的组，得到平衡 $r^j$，且 $\|r^j-y^j\|_1\le2\tau$。令 $r=(r^1+r^2)/2$。每换一个槽，值的变化至多相应的 $\ell^1$ 距离，于是
+\[
+ A(r)\le6\tau,\quad S(r;z),L(r;p,z)\le4\tau,\quad L(r^2;r^1,z)\le6\tau .
+\]
+在 $8L(r;r,r)$ 的八项中至少两项至多 $6\tau$，故 $L(r;r,r)\le(6+12\tau)/8\le0.751$。
+
+按 $r^1,r^2$ 的组内条件分布独立抽两个纯局面，组成独立于 $B_1,B_2$ 的顶点 $C$。其均值为 $r$，不同组独立，故每个重复使用 $C$ 的非零单项也能以 $r$ 替换后求期望。于是
+\[
+ \begin{aligned}
+ \prob(L(C;C,C)\le4/5)&\ge1-0.751/(4/5)>0.06,\\
+ \E F(C;B_1,B_2)&=W[A(r)+S(r;r)+2S(r;p)]\\
+ &\quad+L(r;p,p)+2L(r;r,p)\le18W\tau+12\tau\le30h .
+ \end{aligned}
+\]
+由非负性，分数达到 $1/1000$ 的概率至多 $30000h=0.03\gamma$，但对 $C$ 条件化后 (15) 给出大于 $0.06\gamma$ 的下界，矛盾。
+\source{以上抽样只用于证明。算法枚举顶点、计算均值和投影，最后输出网格分布。}
+
+\nextpage{03　核心等价}{upgrade}{03.5　/　继续迭代}{用指定分布换取严格的势函数增量}
+将 03.4 返回的网格分布记为 $p$，或在 (10) 不成立时取点质量。记 $P_i=\sum_b p(i,b)$，$\rho=1-t-t^2$。保留 (1) 的标记条件，将 01 部分的更新改为
+\[
+ x_i^+=\frac{x_i+t\sum_b z(i,b)e_b+t^2\sum_b p(i,b)e_b}{1+t Z_i+t^2 P_i},
+ \qquad H_i^+=\rho(H_i+t a_i^*).                                    \tag{16}
+\]
+仍有 $0\le H_i\le3$。在标签实验中新增相对权重为 $t^2p(i,b)$ 的指定替换，全体保留概率至少为 $\rho$，且 $\sum_{r<k}t\rho^{k-r}\le1$，故 (2) 原样成立。
+
+\topic{增强后的单轮分数}
+写 $\iota(w)$ 表示标签的玩家组。把 01.3 的替换表改为
+\[
+ M_c(w)=d_c(x[w])+t^2\!\!\sum_{\iota(d)\ne\iota(w)}p(d)d_c(x[d,w]).
+\]
+仍用 $R_c=m\sum_w z(w)M_c(w)+V$。若某一列的加权分数达到五，取该列即可。否则分别有 $\lambda_i\le5/m$、$S(\lambda;w)\le5/m$，新增项还给出 $L(\lambda;p,w)\le5/(mt^2)$。若 $I=1$，由 (13) 必有 $\sum_i|\lambda_i-1/m|>\tau$，故 $\av{(\pi-1)^2}\ge\tau^2$。两种 $I$ 统一写为 $\av{(\pi-1)^2}\ge I\tau^2$。对 $z=\lambda$ 的响应，忽略新表的非负新增项，(4) 仍然可用。按 01.4 取 $K=5m,\eta=t$，本节不再对 $z,v$ 取整，得到
+\[
+      \min_cR_c\ge3+I\tau^2-40/m-t,\quad Q=3+I\tau^2-40/m-t-V\le4 .
+\]
+\topic{进度与终止}
+保留全体不变、恰有一次普通或标记替换、以及一次这样的替换加一次异组指定替换。相对权重分别为 $1,tz(w),t^3z(w)p(d)$。故 $s^+\ge\rho(s+tQ)$，给出 $\Delta s\ge t(Q-s)-12t^2$。由 (16) 算得 $|\Delta H_i-t(a_i^*-H_i)|\le9t^2$、$|\Delta H_i|\le9t$。二次展开给出 $\Delta\av{\phi(H)}\ge t(V-D_H)-60t^2$，因而
+\[
+      \Delta\Phi\ge t(2-s+V_H+I\tau^2-40/m-73t)\ge t\tau^2/2 .
+\]
+最后一步用到 $s<2+t$，以及 (10) 不成立或 $I=1$，故前四项之和至少为 $\tau^2-t$。初始 $\Phi\ge-1/2$，未停时 $\Phi\le2+t+3/2$，所以至多 $1+\lceil12/(t\tau^2)\rceil$ 次更新或调用后必退出。
+\source{该步骤把 3-tournament 的保证转化为组质量的方差下界。严格增益来自式 (4) 中保留下来的平方项。}
+
+\nextpage{03　核心等价}{block}{03.6　/　用合格纯局面退出}{同时替换后再逐人补足}
+在 (10)、(11) 成立时，记 $c_i=(i,b_i)$，$A_i^0=A(c_i)$，$A_i^1=S(c_i;r_b)$，$D_i=L(c_i;r_b,r_b)$，$\bar D=\av{D}$。于是 $\av{A^0+A^1}\le h^3$ 且 $\bar D\le1/3-\delta/2$。令
+\[
+ w_i=h+\tfrac{h^3}{2}(D_i-\bar D),\qquad
+ y_i'=\frac{x_i+(w_i/m)e_{b_i}}{1+w_i/m}.
+\]
+有 $\sum_i w_i/m=h$，$0<w_i\le h+h^3\le2h$。全体不替换的概率 $P=\prod_i(1+w_i/m)^{-1}\ge e^{-h}$。
+
+\lead{玩家 $i$ 未换} 在任意 $i$ 的行 $c$ 中，仅取全体不换和恰有一个对手替换的事件。由 (2)，它们对 $md_c(y')$ 的贡献至少为
+\[
+ \begin{aligned}
+ &P[s+(h-w_i/m)H_i-F_i]\\
+ &\qquad\ge e^{-h}(2+h)-\tau^2-h|H_i-1|-6h/m-F_i,
+ \end{aligned}
+\]
+其中 $F_i=\sum_{j\ne i}w_j E_i((j,b_j))$ 且 $\av{F}\le5h/m$。
+ 
+\lead{玩家 $i$ 已换} 只保留该行中的实际收益。此事件概率乘 $m$ 介于 $w_i-4h^2/m$ 与 $w_i$ 之间。按换动作的对手人数分为零、一、二、至少三，条件期望损失至多
+\[
+          A_i^0+2h A_i^1+(h+h^3)^2 D_i/2+h^3/6.
+\]
+二人项除以二是因为两种次序，三人以上用三元组联合界。于是贡献至少为
+\[
+ w_i-4h^2/m-2hA_i^0-4h^2 A_i^1-h^3D_i/2-3h^4 .
+\]
+\lead{消去个体差异} $w_i-h^3D_i/2=h-h^3\bar D/2$。用 $e^{-h}\ge1-h+h^2/2-h^3/6$，两部分共同的主项至少为
+\[
+ 2+h^3(1/6-\bar D/2)-h^4/6\ \ge\ 2+100h^4=:T_* .
+\]
+剩余误差的平均至多 $\tau^2+h\tau+11h/m+4h^2/m+2h^4+4h^5+3h^4\le20h^4$，其中 $\av{|H-1|}\le\tau$。令 $e_i=(T_*/m-\min_a d_{i,a}(y'))_+$，则 $\sum_i e_i\le20h^4$。
+
+\lead{补足} 冻结 $e_i$，按玩家顺序以 $e_i/(1+\sum_{j\le i}e_j)$ 的概率混入当前纯最佳回应。无人改变与最后改变者为 $i$ 的概率分别为 $1/(1+\sum e_j)$ 与 $e_i/(1+\sum e_j)$。后者保留所有早先玩家的混合，故 $i$ 的每行条件分数至少为一。写 $E=\sum_i e_i$，有
+\[
+ \min_a d_{i,a}(y)\ge\frac{\min_a d_{i,a}(y')+e_i}{1+E}
+ \ge\frac{T_*}{m(1+20h^4)},\qquad s(y)\ge 2+t.
+\]
+\source{这里的“当前”指已混入前面玩家最佳回应的乘积策略。补足概率在循环前冻结，确保最后改变者事件的概率可以逐项抵消。}
+
+\nextpage{03　核心等价}{conversion}{03.7　/　复杂度与计分约定}{从归约得到的常数和运行时间}
+\lead{规模} 对固定 $\gamma$，$h,\tau,t$ 均为常数。一次 (11) 枚举 $M_0$ 个局面。竞赛图有 $M_0^2$ 个顶点，枚举其所有三元组所需条目数至多 $M_0^6$。$L$ 的大小至多 $N^3$，各期望按显式收益表直接计算，故一次调用的输入构造为 $\mathrm{poly}(B)$。
+
+\lead{位长} 假设 $\HH$ 输出有理分布且计入写出成本。第 03.4 节的投影有多项式步数，所得分布回到 $1/(m^2N)$ 的网格。第 03.5 节的方向子程序使用 01.5 相同的内层公分母估计。因 (16) 只执行依赖常数的有限次，逐轮复合仍为多项式。补足阶段先固定每个 $e_i$，每个边际只改动一次，最佳回应从当前各边际直接求期望。没有近似实数比较或指数函数求值。定理三证毕。
+
+\topic{无序对得分与有序独立抽样}
+对互异标签，$T(i;j,k)$ 表示第一槽是否被指定。若有重复，给出现次数多于一的那个标签的所有位置均分单位损失。两次出现各得 $1/2$，三次出现各得 $1/3$。把最后两槽分别按 $p,q$ 独立抽取，定义 $S_T(p,q)=\min_i T(i;p,q)$，并记 $S_T(q)=S_T(q,q)$。
+\[
+ \begin{aligned}
+ T(i;q,q)
+ &=q_i(1-q_i)+q_i^2/3+
+       2\sum_{\substack{\{b,d\}\subseteq V\setminus\{i\}\\ f(\{i,b,d\})=i}} q_bq_d,\\
+ \frac{D_i(q)}3&\le T(i;q,q)\le 2D_i(q).
+ \end{aligned}
+\]
+第一项来自恰有一名对手等于 $i$，第二项来自三槽相同。若两对手相同且不同于 $i$，第一槽分不到损失。对 $w=(p+q)/2$，由非负性及后两槽对称，
+\[
+ T(i;w,w)\ge\tfrac12 T(i;p,q),\qquad
+           \min_iD_i(w)\ge\tfrac14 S_T(p,q).
+\]
+\tintbox{\lead{可替换的搜索目标} 在任意显式竞赛图上，给 (9) 找常数下界、给 $S_T(q)$ 找常数下界、给 $S_T(p,q)$ 找常数下界，这三种多项式搜索算法的存在性等价。它们所承诺的数值可以不同。}
+\source{后面的七人博弈用损失 $1-U$。图构造中的 $S_T$ 使用本页重复标签约定。两者通过相应归约相连，不能把得分直接当成最大遗憾。}
+
+\nextpage{04　其他归约}{seven}{04.1　/　完整收益表}{固定为七个人，可以问什么}
+给定一个七人对称博弈，所有人有同一个动作集 $[N]$。对称指同时置换玩家及其动作后，收益按同样次序置换。各收益在 $[0,1]$ 内，且每个纯局面的七项收益之和至多二。记 $\ell(i;j_1,\ldots,j_6)$ 为选择动作 $i$ 的人的损失，即一减去其收益。分布参数按独立抽样求值，$q^6$ 表示六个独立副本。
+
+\tintbox{\lead{完整表搜索} 从完整收益表求一个有理分布 $q$，使
+\[
+ L_G(q):=\min_i\ell(i;q^6)=1-\max_i u(i;q^6)\ge b
+\]
+对某个绝对常数 $b>0$ 成立。这个任务与 $\HH$ 等价，即便只要求二元收益也如此。}
+
+\topic{从完整表搜索到竞赛图}
+把 03.1 中的输赢规则直接用于七个人。固定动作 $i$，失败只可能因为六名对手中也有人选 $i$，或十五对对手中有一对和 $i$ 组成了指定 $i$ 的三元组。于是
+\[
+ \ell(i;q^6)\le 6q_i+30\big(D_i(q)-q_i\big)\le30D_i(q).
+\]
+因此任何保证 $L_G(q)\ge b$ 的解都给出 $\gamma=b/30$。表只包含 $7N^7$ 个收益值。
+
+\topic{从竞赛图到完整表搜索}
+固定任意背景分布 $u$，如第一个动作的点质量。在任意三个互异动作 $i,j,k$ 和四个独立 $u$ 背景下，三名指定玩家的期望损失之和至少为一。令竞赛图选损失最大的那个，平局按输入顺序。因此被选者的条件损失至少 $1/3$。
+
+调用 $\HH$ 得 $z$，设 $q=(z+u)/2$。在六名对手的独立混合中，恰有两名按 $z$ 抽、另四名按 $u$ 抽的概率为 $15/64$。给定这一事件，若 $z_i\ge\gamma/2$，两次从 $z$ 抽样都选 $i$ 的概率至少为 $\gamma^2/4$。三个相同动作的玩家因对称性收益相同，每人损失至少 $1/3$。否则，从 $z$ 抽到的两个动作与 $i$ 构成指定 $i$ 的互异三元组的概率至少为 $\gamma$。故取 $0<\gamma\le1$ 时，
+\[
+                  L_G(q)\ge \frac{15}{64}\frac{\gamma^2}{12}
+                             \ge\frac{\gamma^2}{64}.
+\]
+这是让同一个分布压低所有纯最佳回应收益的任务。不能从 $L_G(q)\ge b$ 直接读出七人最大遗憾的系数超过二，结论通过 $\HH$ 再回到一般多人博弈。
+\source{由 638275a869c50ecf 的输赢规则及 d9560483ed309b31 的两槽抽样法直接得到。更一般的总收益上界与全局最佳回应比较见 19b9462832b127c2。}
+
+\nextpage{04　其他归约}{pass}{04.2　/　只给前缀统计量}{为什么七人问题出现四次对数}
+现在限制到七人对称二元收益、总收益至多二，$N\ge2$。写 $p_t$ 为前 $t$ 个动作的均匀分布，$H=\lceil\log_2(2N)\rceil$。输入只给精确值
+\[
+                 e(i,j,t)=\ell(i;j,p_t^5)\qquad(i,j,t\in[N]).
+\]
+输出同一个 $q$，须对所有与这些观测相容的博弈有效。\kref{c3bf6b6d7b3fa821} 给出的等价目标为
+\[
+                  L_G(q)\ge b/H^4,\qquad b>0.
+\]
+\topic{正向构造　由 $\HH$ 得到四次方}
+设 $H_N=\sum_{j=1}^N1/j$，$u_j=1/(jH_N)$。由相邻前缀求差，令
+\[
+ \begin{split}
+ D(i,j,h)&=\frac{h^5 e(i,j,h)-(h-1)^5 e(i,j,h-1)}{5h^4}\\
+ &=\int_0^1\ell\left(i;j,h,
+             \left(\frac{\sum_{l<h}e_l+t e_h}{h}\right)^4\right)dt .
+ \end{split}
+\]
+$h=1$ 时第二项取零，$e_l$ 表示点质量。第二行由五重多线性式沿新增质量求导得到。积分中的测度逐项介于 $t p_h$ 与 $p_h$ 之间，故该差分介于 $\ell(i;j,h,p_h^4)$ 的 $1/5$ 倍和一倍之间。
+
+对三个互异动作，设最大者为 $h$，另两个为 $i,j$。检查 $D(i,j,h),D(j,i,h)$。若有一项至少 $1/15$，选其首槽。否则两者在四个 $p_h$ 背景下的损失都小于 $1/3$，按总收益上界选 $h$。由于 $u\ge p_h/H_N$ 逐项成立，获选者在四个 $u$ 背景下损失至少为 $1/(15H_N^4)$。
+
+按 04.1 调用 $\HH$ 得 $z$ 并输出 $q=(z+u)/2$。给定恰好两名对手来自 $z$，若 $z_i\ge\gamma/2$，条件损失至少 $\gamma^2/12$，否则至少 $\gamma/(15H_N^4)$。故当 $\gamma\le1/100$ 时，
+\[
+      L_G(q)\ge(15/64)\gamma^2/(12H_N^4)\ge\gamma^2/(64H^4).
+\]
+这里 $H_N\le1+\ln N\le H$。四个背景抽样各损失一个对数因子。
+
+\source{正向证明据 d9560483ed309b31 式 (3)。输入只有前缀统计量，算法在相容博弈间不能改变输出。下一页给出反向构造的调用方式。}
+
+\nextpage{04　其他归约}{passback}{04.3　/　前缀问题的反向归约}{一份输出为何必须适用于所有相容博弈}
+\lead{构造引理} 以下直接引用随包记录 \kref{c3bf6b6d7b3fa821} 的式 (1)，完整构造及其证明见该记录。给定 $d$ 个顶点的三元竞赛图，取偶数 $r\ge1024$，令
+\[
+ R=2^r,\quad k=\max\{r,\lceil\log_2(2d)\rceil\},\quad N=R^{16k}.
+\]
+可以在关于 $N$ 与原表大小的多项式位时间内构造一族七人对称二元博弈的共同前缀数据，以及共同映射 $\pi:[N]\to[d]$。每个博弈纯局面总收益至多二。对任意分布 $q$，令 $z_i=\sum_{j:\pi(j)=i}q_j$。至少有一个相容博弈 $G$ 满足
+\[
+ L_G(q)\le 2^{140} k^{-4}
+            \left(R^{-1/2}+R^5\sqrt{\min_i D_i(z)}\right).            \tag{17}
+\]
+这一步在构造中保留了相同的观测值，同时允许未观测到的收益因 $q$ 而不同。调用归约时只需要生成共同数据和映射。
+\topic{从观察保证中提取绝对常数}
+若有 04.2 的算法，缩小常数使 $0<b\le1$ 为有理数。取一个只依赖 $b$ 的固定偶数 $r$，大到
+\[
+                    2^{141}(17r)^4\le b\,2^{r/2}.
+\]
+对共同数据运行一次算法。它的输出也必须满足 (17) 所选的博弈。由 $H=16rk+1\le17rk$，
+\[
+ \frac b{(17r)^4}\le 2^{140}\Big(R^{-1/2}+R^5\sqrt{\min_i D_i(z)}\Big).
+\]
+右边第一项至多占左边一半，故 $\min_i D_i(z)\ge[b/(2^{141}(17r)^4 R^5)]^2$。这是 $\HH$ 的绝对常数。固定 $r$ 后，$N=2^{16rk}$ 是 $d$ 的多项式量级，故归约开销合格。
+\topic{当前已有保证}
+据 \kref{439548572d27a3bb}，令 $h=\lceil\log_2 N\rceil$，取 $a=\lceil\sqrt h\rceil$，例外动作数小于 $N2^{-h}\le1$，故没有例外。得到
+\[
+                         L_G(q)\ge 2^{-50} h^{-25/6}.
+\]
+$25/6=4+1/6$。这个下界比目标少一个随规模增长的 $h^{1/6}$ 因子，无法由这条估计推出 (17) 所需的常数。
+\source{反向引理的二元支付校正、隐藏标签和共同前缀数据构造见 c3bf6b6d7b3fa821。指数 25/6 的运行时间来自 $2^{O(a^2)}=N^{O(1)}$。}
+
+\nextpage{04　其他归约}{graph}{04.4　/　固定有理阈值}{在哪一类图上严格超过起点就够了}
+\lead{构造引理} 给定任意旧竞赛图 $T_0$，\kref{fa0564220a82d367} 构造新竞赛图 $T$、连通正则简单图 $G$ 和带旧顶点类型的核心集合。定义
+\[
+ F_G(i;a,b)=\mathrm{1}\{ab\in E(G),\ ia,ib\notin E(G)\}.
+\]
+约定自环均为非边。有 $T\ge F_G$。令 $S_U(p,q)=\min_i U(i;p,q)$，$S_U(w)=S_U(w,w)$。取 $k=14,r=21$，满足 $\sqrt2 k<r\le3k/2$，设 $\beta=1/(8k^2)$。该记录给出
+\[
+          \max_w S_{F_G}(w)=\beta=\frac1{1568},\qquad
+          \max_{p,q} S_{F_G}(p,q)=2\beta=\frac1{784}.
+\]
+这两个图上最优值都有显式有理起点，且起点在完整 $T$ 上得分仍恰好等于相应值。搜索时要提升的是完整 $T$ 的得分。固定构造参数后，规模关于旧表为多项式。
+
+\topic{得分如何传回旧竞赛图}
+给定 $w$，设 $u$ 是其核心质量，$Q$ 是核心部分归一化后向旧类型的投影，若质量为零则任取。构造引理的另一结论为，存在显式 $\xi>0$ 使
+\[
+ S_T(w)\le(1-u^2)\beta+u^2 S_{T_0}(Q)-\tfrac12\xi\beta u(1-u).       \tag{18}
+\]
+若 $S_T(w)>\beta$，则 $u>0$，由 $u^2\le1$ 知
+\[
+       S_{T_0}(Q)\ge\beta+\frac{S_T(w)-\beta}{u^2}\ge S_T(w)>\beta.
+\]
+若 $S_T(p,q)>2\beta$，令 $w=(p+q)/2$，由 03.7 同样得到 $S_T(w)>\beta$。于是任一路径都有 $\min_i D_i(Q)>\beta/2=1/3136$。
+
+\tintbox{\lead{充分条件} 若统一的多项式算法能对该构造的每个输入严格跨过相应阈值，即可把 $\gamma=1/3136$ 代入 03.2。增量可以依赖输入，因为 (18) 传回的是整个得分。现有起点只保证等号。}
+
+\topic{容易混淆的另一类图}
+\kref{3e510d7891a0c6fa} 的另一族构造中，图基准只在指定的组顶点上取最小值。那里的恢复保证为旧表得分至少等于增量的 $1/9$。该构造已有的 $\Omega_k(\log\log n/\log n)$ 增量下界趋于零，不能替代本页构造上的严格提升。
+\source{本页证明了由给定构造引理到原目标的推论。正则图的部件、起点、混合上界与提升映射见 fa0564220a82d367 的完整证明。}
+
+\nextpage{04　其他归约}{caps}{04.5　/　总收益上界与有序情形}{另外两种研究入口}
+\topic{总收益至多二的游戏}
+\kref{00b6a6eb161a6c3e} 取 $d=2$ 后给出另一个等价命题。假设每个纯局面的总收益至多二，允许玩家和动作集不对称。问能否找到一个绝对常数 $q_*>0$，对充分大的 $m$ 在多项式时间内保证 $\Reg(y)\le1-q_*$。
+
+\lead{这个命题推出 $\HH$} 固定一个适用的玩家数 $k$，大到 $kq_*>2$。在 03.1 的二元博弈上得到系数 $kq_*$，代入同一证明即得 $\gamma=(kq_*-2)/k^3$。
+
+\lead{反向调用的条件} 上述记录的命题 3 允许指定任意初始有理乘积 $x$。取其中 $\kappa=\epsilon=1$。它要求在每三个合格玩家同时改用指定的高收益动作后，三人条件收益之和至多二。由于全局逐点总收益至多二且收益非负，这个条件自动成立。给定 $\HH$ 的 $0<\gamma\le1$，在该记录的参数中取
+\[
+ \eta=(\gamma/2)^2/6,\qquad A=\lceil8/\eta\rceil,\qquad
+ K=10A+2,\qquad q_*=(1/(8K))^2 .
+\]
+应用其构造得到上述常数保证。只调用一次至多 $B^2$ 个顶点的竞赛图搜索，且可使边际总变差之和至多 $K\sqrt{q_*}$。具体构造和例外玩家处理见原稿。
+ 
+\topic{给竞赛图加结构承诺}
+对四个不同顶点，考察其中四个三元组各自指定了谁。若有两点各被指定两次，称为中位型四元组。按某个全序看四点，若两名被指定者的位置为第一和第三，记作 13 型。
+
+\kref{f040cacd409161aa} 给出一个多项式可解的有序情形。只要存在一个全序使所有四元组都没有 13 型，就可以得到常数级的独立乘积得分。算法只需显式表，无需把这个全序作为额外输入。按 03.7 可转成无序对得分。
+ 
+\tintbox{\lead{范围} 有序结论保留了存在这种全序的假设。一般竞赛图未必满足它。若要解决原题，需要覆盖任意输入的算法，或证明任意输入均可在保持正的常数保证下归约到已解情形。}
+\source{本页两条路径分属不同逻辑层次。总收益上界给出等价搜索问题，隐藏顺序给出可解子类。所有原始记录按编号收在 proofs 文件夹。}
+\end{document}

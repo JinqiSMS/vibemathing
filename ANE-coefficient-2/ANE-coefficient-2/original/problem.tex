@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+
+\newcommand{\PBCCE}{\mathsf{ProductBoundedCCE}_{2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\U}{\mathbf{U}}
+\newcommand{\M}{\mathbf{M}}
+\newcommand{\x}{\mathbf{x}}
+\newcommand{\y}{\mathbf{y}}
+\newcommand{\p}{\mathbf{p}}
+\newcommand{\q}{\mathbf{q}}
+\newcommand{\pay}[1]{\langle \U_{#1},\M\rangle_F}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{empty}
+
+\begin{document}
+\subsection{Problem Formulation}
+
+We consider a normal-form game with player set
+$[m]=\{1,\ldots,m\}$.
+Each player $i$ has a nonempty finite action set $A_i$
+and an explicitly listed payoff tensor
+\[
+\mathbf{U}_i\in
+([0,1]\cap\mathbb{Q})^{A_1\times\cdots\times A_m}.
+\]
+The binary encoding length of the entire input is denoted by $B$.
+
+A mixed strategy profile is
+\[
+\mathbf{x}=(\mathbf{x}_1,\ldots,\mathbf{x}_m),
+\]
+where $\mathbf{x}_i\in\Delta(A_i)$ and $\Delta(A_i)$
+denotes the set of all probability distributions over $A_i$.
+
+We use $u_i(\mathbf{x})$ to represent the corresponding
+multilinear expected payoff, i.e.,
+\[
+u_i(\mathbf{x})
+=
+\left\langle
+\mathbf{U}_i,
+\mathbf{x}_1\otimes\mathbf{x}_2\otimes
+\cdots\otimes\mathbf{x}_m
+\right\rangle.
+\]
+
+We identify a pure action $a\in A_i$ with its unit vector
+$\mathbf{e}_a$.
+The regret of player $i$ and the maximum regret are,
+respectively,
+\[
+r_i(\mathbf{x})
+:=
+\max_{a\in A_i}
+u_i(\mathbf{e}_a,\mathbf{x}_{-i})
+-u_i(\mathbf{x}),
+\]
+and
+\[
+\operatorname{Reg}(\mathbf{x})
+:=
+\max_{i\in[m]}r_i(\mathbf{x}),
+\]
+where
+\[
+u_i(\mathbf{e}_a,\mathbf{x}_{-i})
+=
+\left\langle
+\mathbf{U}_i,
+\mathbf{x}_1\otimes\cdots\otimes
+\mathbf{x}_{i-1}\otimes
+\mathbf{e}_a\otimes
+\mathbf{x}_{i+1}\otimes\cdots\otimes
+\mathbf{x}_m
+\right\rangle.
+\]
+
+Thus, $\mathbf{x}$ is an $\varepsilon$-approximate
+Nash equilibrium precisely when
+\[
+\operatorname{Reg}(\mathbf{x})\leq\varepsilon.
+\]
+
+\paragraph{Our Objective.}
+
+Our goal is to design a unified polynomial-time algorithm
+for computing approximate Nash equilibria in multiplayer
+normal-form games.
+
+Find an absolute constant $c>2$, an integer $m_0$,
+and a single algorithm $\mathcal{A}$ such that,
+for every $m\geq m_0$ and every admissible $m$-player game,
+$\mathcal{A}$ runs in time polynomial in the input bit length $B$
+and outputs a mixed strategy profile $\mathbf{x}$ satisfying
+\[
+\boxed{
+\operatorname{Reg}(\mathbf{x})
+\leq 1-\frac{c}{m}, \qquad c>2.
+}
+\]
+
+The constant $c$ must be independent of $m$ and the game instance,
+and the running time must be polynomial in $B$.
+State the proved $c$ and a corresponding $m_0$.
+
+\end{document}

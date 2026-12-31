@@ -1,0 +1,11 @@
+test_65_explicit_updates (__main__.ExactChecks.test_65_explicit_updates) ... ok
+test_marking_and_grid_formula (__main__.ExactChecks.test_marking_and_grid_formula) ... ok
+test_profiles_and_shortcut (__main__.ExactChecks.test_profiles_and_shortcut) ... ok
+test_projection (__main__.ExactChecks.test_projection) ... ok
+test_seven_player_reduction (__main__.ExactChecks.test_seven_player_reduction) ... ok
+test_tournament_normalizations (__main__.ExactChecks.test_tournament_normalizations) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.197s
+
+OK

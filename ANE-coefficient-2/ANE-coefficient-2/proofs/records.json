@@ -1,0 +1,3938 @@
+{
+ "c03b542762b2f5df": {
+  "id": "c03b542762b2f5df",
+  "pre": [],
+  "ref": [],
+  "sha256": "7c52300b790b11880e6cc2d26df62b559c20b679fe75724832cfa2f75b156083",
+  "author": "max2",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "ef87f7e3de720a11",
+   "0777f73533f2b28e",
+   "e000d62edfeca11b"
+  ]
+ },
+ "1bcbf0a2129ca552": {
+  "id": "1bcbf0a2129ca552",
+  "pre": [
+   "cfbf7b5c7cddd0e8"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, polynomial time bounded rational LP feasibility after clearing denominators"
+   }
+  ],
+  "sha256": "f44756d13f328e5d68092016b663f87220c4283fb000d9b2abb96b9e9385383e",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "355e820ede3a7b5d",
+   "3cd20cdb700fa2c4",
+   "82e9a36bd1db2b7e",
+   "ac048d91ed5c3f34",
+   "54b014536b921f75"
+  ]
+ },
+ "cfbf7b5c7cddd0e8": {
+  "id": "cfbf7b5c7cddd0e8",
+  "pre": [
+   "387cbf195ba4f5b9",
+   "4278a85678565e4f",
+   "638275a869c50ecf"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, polynomial time bounded rational LP feasibility after clearing denominators"
+   }
+  ],
+  "sha256": "52d817c1c88fe4aa7844a5d7ecd3429f919e26e00e7a9d968dbddb109af1934c",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "1bcbf0a2129ca552",
+   "2bb211b807b6142f",
+   "f11d483f9b19ae04"
+  ]
+ },
+ "387cbf195ba4f5b9": {
+  "id": "387cbf195ba4f5b9",
+  "pre": [
+   "f71d947651ac879d",
+   "00b6a6eb161a6c3e",
+   "638275a869c50ecf"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, polynomial time bounded rational LP feasibility after clearing denominators"
+   }
+  ],
+  "sha256": "88078cedcaa4a113a675d0079183b48b1f20a763bb36ce791e16047ed4787c3d",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "cfbf7b5c7cddd0e8",
+   "4278a85678565e4f"
+  ]
+ },
+ "f71d947651ac879d": {
+  "id": "f71d947651ac879d",
+  "pre": [
+   "4f56faac2e0dc567",
+   "00b6a6eb161a6c3e",
+   "638275a869c50ecf"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, polynomial time bounded rational LP feasibility after clearing denominators"
+   }
+  ],
+  "sha256": "b421b0a1ca0afce9db245ce8bf1a2746d257a6945eb40931864c1c4cedba058c",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "387cbf195ba4f5b9",
+   "4278a85678565e4f"
+  ]
+ },
+ "4f56faac2e0dc567": {
+  "id": "4f56faac2e0dc567",
+  "pre": [
+   "eb8e9107a99f710c"
+  ],
+  "ref": [],
+  "sha256": "d1c3802ca00e5f82b6205764e4d70d26347abd271dd7f8927e3a16be8c364db0",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "f71d947651ac879d",
+   "00b6a6eb161a6c3e"
+  ]
+ },
+ "eb8e9107a99f710c": {
+  "id": "eb8e9107a99f710c",
+  "pre": [
+   "ef87f7e3de720a11"
+  ],
+  "ref": [],
+  "sha256": "a0ff0d5e43d7840295ae69dcf08d30237d543a85198b439a9deb395f5ec76394",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "4f56faac2e0dc567",
+   "63934a93c721f663",
+   "73345f60c060e89a",
+   "3780d7f4a431f2be",
+   "f5efb2e3003c9d43",
+   "761a723e10837698",
+   "20812300cb0af743",
+   "b2b022f5555b582f",
+   "de9530a276744403",
+   "1ea3a3ba1b62ee8b"
+  ]
+ },
+ "ef87f7e3de720a11": {
+  "id": "ef87f7e3de720a11",
+  "pre": [
+   "c03b542762b2f5df"
+  ],
+  "ref": [],
+  "sha256": "936183007954d6f588368d3b7369b3c197c35bf51856152f138a53abb5915c9c",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "eb8e9107a99f710c",
+   "f5efb2e3003c9d43",
+   "b2b022f5555b582f",
+   "de9530a276744403",
+   "1ea3a3ba1b62ee8b",
+   "59477a516981f9d6",
+   "9a8bddba6ef9ac12"
+  ]
+ },
+ "00b6a6eb161a6c3e": {
+  "id": "00b6a6eb161a6c3e",
+  "pre": [
+   "638275a869c50ecf",
+   "4f56faac2e0dc567"
+  ],
+  "ref": [],
+  "sha256": "8213f31596f55e7dfd44f7e50e76c948bcb5abc72d7ed7fbb5fb469e7ff93b62",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "387cbf195ba4f5b9",
+   "f71d947651ac879d",
+   "4278a85678565e4f",
+   "19b9462832b127c2"
+  ]
+ },
+ "638275a869c50ecf": {
+  "id": "638275a869c50ecf",
+  "pre": [
+   "0777f73533f2b28e"
+  ],
+  "ref": [],
+  "sha256": "a1e90ba50ae6eb4c233ae070cb353390b9e2d35bda7174665f5074d06dc0450a",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "cfbf7b5c7cddd0e8",
+   "387cbf195ba4f5b9",
+   "f71d947651ac879d",
+   "00b6a6eb161a6c3e",
+   "4278a85678565e4f",
+   "19b9462832b127c2",
+   "5056e63126e94ba1",
+   "a92aa9732080c2b3",
+   "573c04eb8101586a",
+   "d9560483ed309b31",
+   "cf7a300d65c28432",
+   "bfb59f09b183ab66",
+   "dddddf5f3f90b478",
+   "3f3a73b36e0b14b0",
+   "c3bf6b6d7b3fa821",
+   "b3eaf0c7eef647ea",
+   "e75fc788e777c695",
+   "428d4619ee1b164d",
+   "16f8ef0a35628373",
+   "df9e334150c8b250",
+   "fa0564220a82d367",
+   "e6a5dde54af91857",
+   "6e392156469144ac",
+   "cd2a2812b7fe8848",
+   "c4a9c6b7910b0c76",
+   "ef71c1f9080152e4",
+   "2e9a9b3d14bae043",
+   "876bbb514c1f2508",
+   "01d5186b946fc7c1",
+   "da29fcdbaa76190c",
+   "7225bc7ae9292a07",
+   "ddd5f44c6bf24c49",
+   "68a8f402f8a1c60a",
+   "3e510d7891a0c6fa",
+   "05ca9eab03a0d266",
+   "3530a26cb7828676",
+   "154441e58c7c3cf5",
+   "3b8fc296b383319f",
+   "19ca74a1d834e01a",
+   "f72dd93a272f194e",
+   "94f912597cbae3cf",
+   "b8823fefe6594a3d",
+   "bac6c092815c1d95",
+   "f2dadb124a27bc1b",
+   "7a59015ed29ab767",
+   "83085a5567edc0cb",
+   "d74df2d8980db4d1",
+   "36045c89916717dd",
+   "793937b3e1b8a0bf",
+   "607003a3baefa838",
+   "418ad5c77dd80d56",
+   "1b3736de7db0a3cb",
+   "5fc9faac40d9eabc",
+   "eab07fdd36bfb930",
+   "be5687861b4553be",
+   "d800d881987538a7",
+   "08336405892a11ab",
+   "b27d681cc97aae09",
+   "e3ba49dead42e4d7",
+   "de47e8a7c6f94551",
+   "f3994d2761def96a",
+   "e7d55a927933d78f",
+   "1cf00577fd7edfb5",
+   "7c39665d389e6797",
+   "129e373369cd94df",
+   "a7eb8f78aa56ec6f",
+   "4a3f9ec0a7047956",
+   "8a328679383482a3",
+   "dcaf3a96c52bfee3",
+   "1fa282edbeca9abc",
+   "329e1c795a5ac785",
+   "852eaa574357c75a",
+   "410406cace52ae2b",
+   "5a95683faadcdf0d",
+   "a94c3f92b7b33b02",
+   "4928e566e087d42f",
+   "91f4cdf98fceb144",
+   "1212fe3d070b2c0d",
+   "9cee2aff98924cdc",
+   "7a6c53858cec00e7",
+   "c69c57e5853800fc",
+   "40eef09208b08de8",
+   "747776ff1ffcdcc5",
+   "7686ef8fc098140c",
+   "ab5cf2317fe991c4",
+   "1274f03c224436cd",
+   "039907b998abd530",
+   "2b13eb7dc5b8bf6e",
+   "e530b7015b05076f"
+  ]
+ },
+ "0777f73533f2b28e": {
+  "id": "0777f73533f2b28e",
+  "pre": [
+   "c03b542762b2f5df",
+   "25450d4e9342bdaa"
+  ],
+  "ref": [],
+  "sha256": "85d4b0686623eb531d832bdb5a05cb79c9048e6194721f273779c3d7fc07caa8",
+  "author": "max4",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "638275a869c50ecf",
+   "43300ca11b1db325",
+   "8e674358ef20abb5",
+   "eb4190f36f701e4a",
+   "4fd843f1fdf4cf7a",
+   "c8dae221094d1e64",
+   "2369f7be7bb700cd",
+   "5928a468adada3bb",
+   "04c7bc7063c98a17",
+   "a66c5b297d2e1e04",
+   "32630064211207e1",
+   "7600194888647bef",
+   "25e10498903dec2f",
+   "238081b1a975aa33",
+   "681870364e4caa99",
+   "1ddf1908a98010ab",
+   "4eb090ff04953919",
+   "d9b92d7c995fc129",
+   "0ddce7c3ae8de08f",
+   "fa0564220a82d367",
+   "e6a5dde54af91857",
+   "6e392156469144ac",
+   "876bbb514c1f2508",
+   "da29fcdbaa76190c",
+   "68a8f402f8a1c60a",
+   "e7d55a927933d78f",
+   "4960523e6a21d461",
+   "6b0b62820bb62fc0",
+   "129e373369cd94df",
+   "a7eb8f78aa56ec6f",
+   "8a328679383482a3",
+   "dcaf3a96c52bfee3",
+   "329e1c795a5ac785",
+   "9cee2aff98924cdc"
+  ]
+ },
+ "25450d4e9342bdaa": {
+  "id": "25450d4e9342bdaa",
+  "pre": [],
+  "ref": [],
+  "sha256": "3765001300f95a9a1848be25f3a9b39c889b57fe5607b4347b0b978a032680a7",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "0777f73533f2b28e",
+   "4fd843f1fdf4cf7a"
+  ]
+ },
+ "4278a85678565e4f": {
+  "id": "4278a85678565e4f",
+  "pre": [
+   "387cbf195ba4f5b9",
+   "f71d947651ac879d",
+   "638275a869c50ecf",
+   "00b6a6eb161a6c3e"
+  ],
+  "ref": [],
+  "sha256": "7d7e3466e4f15321b208f8852b4f9b28b2d92934a5d6beb7ee17e58abc83d7b2",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "cfbf7b5c7cddd0e8",
+   "82e9a36bd1db2b7e"
+  ]
+ },
+ "355e820ede3a7b5d": {
+  "id": "355e820ede3a7b5d",
+  "pre": [
+   "1bcbf0a2129ca552",
+   "3cd20cdb700fa2c4"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, polynomial time bounded rational LP feasibility after clearing denominators"
+   }
+  ],
+  "sha256": "386a7532e836144ff632d5ada3205284f028a2e2b9df63865aaf0b7c13248bf2",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "82e9a36bd1db2b7e"
+  ]
+ },
+ "3cd20cdb700fa2c4": {
+  "id": "3cd20cdb700fa2c4",
+  "pre": [
+   "1bcbf0a2129ca552",
+   "2bb211b807b6142f"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, polynomial time bounded rational LP feasibility after clearing denominators"
+   }
+  ],
+  "sha256": "885b118988401935e575c310967393b1f996b988b8dd52f5e2b7d123e0f52a3a",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "355e820ede3a7b5d",
+   "82e9a36bd1db2b7e",
+   "ac048d91ed5c3f34"
+  ]
+ },
+ "2bb211b807b6142f": {
+  "id": "2bb211b807b6142f",
+  "pre": [
+   "cfbf7b5c7cddd0e8"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, polynomial time bounded rational LP feasibility after clearing denominators"
+   }
+  ],
+  "sha256": "eac64b288956180ffa163b93bca22a1f68d4927b7704527967ec343709c53da7",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "3cd20cdb700fa2c4",
+   "f11d483f9b19ae04"
+  ]
+ },
+ "82e9a36bd1db2b7e": {
+  "id": "82e9a36bd1db2b7e",
+  "pre": [
+   "355e820ede3a7b5d",
+   "3cd20cdb700fa2c4",
+   "1bcbf0a2129ca552",
+   "4278a85678565e4f"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, polynomial time bounded rational LP feasibility after clearing denominators"
+   }
+  ],
+  "sha256": "6c6d52dad168e280216c81244f5605520099c953248f80f800c715f65eafbfe3",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "ac048d91ed5c3f34",
+   "54b014536b921f75"
+  ]
+ },
+ "ac048d91ed5c3f34": {
+  "id": "ac048d91ed5c3f34",
+  "pre": [
+   "f11d483f9b19ae04",
+   "82e9a36bd1db2b7e",
+   "1bcbf0a2129ca552",
+   "3cd20cdb700fa2c4"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, polynomial time bounded rational LP feasibility after clearing denominators"
+   }
+  ],
+  "sha256": "16a7f992fca50a6b1f9dba4804de182f6cdbc00825c418c0999847f886b4d9fc",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "54b014536b921f75"
+  ]
+ },
+ "f11d483f9b19ae04": {
+  "id": "f11d483f9b19ae04",
+  "pre": [
+   "cfbf7b5c7cddd0e8",
+   "2bb211b807b6142f"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, polynomial time bounded rational LP feasibility after clearing denominators"
+   }
+  ],
+  "sha256": "566e5ec80408736710039c735936e0db86835b0ad40aef6704dd8d924e9e3223",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "ac048d91ed5c3f34"
+  ]
+ },
+ "54b014536b921f75": {
+  "id": "54b014536b921f75",
+  "pre": [
+   "ac048d91ed5c3f34",
+   "82e9a36bd1db2b7e",
+   "1bcbf0a2129ca552"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, polynomial time bounded rational LP feasibility after clearing denominators"
+   }
+  ],
+  "sha256": "4ce631f9970b94da8528febb60c05bc94853b5941411fc4490398693bd3c64cf",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": []
+ },
+ "19b9462832b127c2": {
+  "id": "19b9462832b127c2",
+  "pre": [
+   "5056e63126e94ba1",
+   "7f46234e9456fc1e",
+   "573c04eb8101586a",
+   "00b6a6eb161a6c3e",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "578727405138334f05e6923e25ccbcadbbb16ec88ce092bf6981ac8ade0df1d3",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "bfb59f09b183ab66",
+   "3f3a73b36e0b14b0",
+   "756c8c56384fe75f",
+   "76886035074fe326",
+   "81bf1825a3e9683b",
+   "d74df2d8980db4d1",
+   "2b13eb7dc5b8bf6e"
+  ]
+ },
+ "5056e63126e94ba1": {
+  "id": "5056e63126e94ba1",
+  "pre": [
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "728f6eb67ced7064412028d4f29326ec22ae914fffb81fb5e0d562f604ee0b19",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "19b9462832b127c2"
+  ]
+ },
+ "7f46234e9456fc1e": {
+  "id": "7f46234e9456fc1e",
+  "pre": [
+   "a92aa9732080c2b3",
+   "573c04eb8101586a"
+  ],
+  "ref": [],
+  "sha256": "8da95616f6dc950f3d7cbaa0e82572b9eb1551eaa1ec2f95028c2443148e32c6",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "19b9462832b127c2"
+  ]
+ },
+ "a92aa9732080c2b3": {
+  "id": "a92aa9732080c2b3",
+  "pre": [
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "92ccda08cf5892c506172d1f34b01c65bf12fa0a706fd6f9da2edfd6ed6c1016",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "7f46234e9456fc1e",
+   "573c04eb8101586a"
+  ]
+ },
+ "573c04eb8101586a": {
+  "id": "573c04eb8101586a",
+  "pre": [
+   "a92aa9732080c2b3",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "70763d3c120bd83f48233eb9a524ac6a57a950cb5b7aa300fb4e8ceaaa8f3996",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "19b9462832b127c2",
+   "7f46234e9456fc1e"
+  ]
+ },
+ "d9560483ed309b31": {
+  "id": "d9560483ed309b31",
+  "pre": [
+   "cf7a300d65c28432",
+   "774957fa54e18e50",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "f64dbb65b3130b03b10c5069e64461492d43e01a29577e43f6835b7995d34848",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "c3bf6b6d7b3fa821",
+   "b3eaf0c7eef647ea",
+   "e75fc788e777c695",
+   "fb4feba47864799f",
+   "8e4ab4423e36a199"
+  ]
+ },
+ "cf7a300d65c28432": {
+  "id": "cf7a300d65c28432",
+  "pre": [
+   "774957fa54e18e50",
+   "638275a869c50ecf",
+   "bfb59f09b183ab66",
+   "dddddf5f3f90b478"
+  ],
+  "ref": [],
+  "sha256": "12fcc29342aff2a06e55b9b7854435b93cb6af81044ab7d3cc840640fe8c7718",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "d9560483ed309b31"
+  ]
+ },
+ "774957fa54e18e50": {
+  "id": "774957fa54e18e50",
+  "pre": [
+   "49e6c1efaf2e52be",
+   "43300ca11b1db325",
+   "3780d7f4a431f2be"
+  ],
+  "ref": [],
+  "sha256": "e78a29e1987070665779b105507baf611b0407efd177358afb91c14bedf833a3",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "d9560483ed309b31",
+   "cf7a300d65c28432",
+   "16f8ef0a35628373"
+  ]
+ },
+ "49e6c1efaf2e52be": {
+  "id": "49e6c1efaf2e52be",
+  "pre": [
+   "bfb59f09b183ab66",
+   "dddddf5f3f90b478"
+  ],
+  "ref": [],
+  "sha256": "edb681200846f3097091cccc2d03e2b85651e9b80e4dcf8918ab3cf70b3450d9",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "774957fa54e18e50",
+   "df9e334150c8b250"
+  ]
+ },
+ "bfb59f09b183ab66": {
+  "id": "bfb59f09b183ab66",
+  "pre": [
+   "19b9462832b127c2",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "3e8bb266ce4614796fc64994d65339d46d96590d92c885033c18e3e2a734fc6c",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "cf7a300d65c28432",
+   "49e6c1efaf2e52be",
+   "dddddf5f3f90b478",
+   "3f3a73b36e0b14b0",
+   "16f8ef0a35628373",
+   "df9e334150c8b250"
+  ]
+ },
+ "dddddf5f3f90b478": {
+  "id": "dddddf5f3f90b478",
+  "pre": [
+   "638275a869c50ecf",
+   "3f3a73b36e0b14b0",
+   "bfb59f09b183ab66"
+  ],
+  "ref": [],
+  "sha256": "eb52414f5a1ec874c5e41fb84192f6c5f1298a166695ddec0c2ad286799d5f0b",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "cf7a300d65c28432",
+   "49e6c1efaf2e52be",
+   "df9e334150c8b250"
+  ]
+ },
+ "3f3a73b36e0b14b0": {
+  "id": "3f3a73b36e0b14b0",
+  "pre": [
+   "bfb59f09b183ab66",
+   "638275a869c50ecf",
+   "19b9462832b127c2"
+  ],
+  "ref": [],
+  "sha256": "2b83e9180213bb4dbe77781f1d9fd00418b4d67b140e17497bd59a2420588382",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "dddddf5f3f90b478"
+  ]
+ },
+ "43300ca11b1db325": {
+  "id": "43300ca11b1db325",
+  "pre": [
+   "24ca0aabc5491656",
+   "8e674358ef20abb5",
+   "0777f73533f2b28e"
+  ],
+  "ref": [],
+  "sha256": "6df323409d1a1bdccf1ece73eabb9521a210fcf343873fe7d23a525f6fc30c04",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "774957fa54e18e50",
+   "8e4ab4423e36a199",
+   "16f8ef0a35628373"
+  ]
+ },
+ "24ca0aabc5491656": {
+  "id": "24ca0aabc5491656",
+  "pre": [
+   "63934a93c721f663",
+   "3780d7f4a431f2be",
+   "8e674358ef20abb5",
+   "761a723e10837698"
+  ],
+  "ref": [],
+  "sha256": "3f510f5b2cd33b56a7e81b324fa92aaeff4cf41745c48d920a8d569859d1584c",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "43300ca11b1db325",
+   "16f8ef0a35628373",
+   "785edfa2f493d6d6"
+  ]
+ },
+ "63934a93c721f663": {
+  "id": "63934a93c721f663",
+  "pre": [
+   "eb8e9107a99f710c",
+   "73345f60c060e89a",
+   "3780d7f4a431f2be"
+  ],
+  "ref": [],
+  "sha256": "b364f336314f17dc225222710cfd15ec2e4b9567d0ab530e50f5ec846225d450",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "24ca0aabc5491656",
+   "8e674358ef20abb5",
+   "eb4190f36f701e4a",
+   "c8dae221094d1e64",
+   "2369f7be7bb700cd",
+   "681870364e4caa99",
+   "761a723e10837698"
+  ]
+ },
+ "73345f60c060e89a": {
+  "id": "73345f60c060e89a",
+  "pre": [
+   "eb8e9107a99f710c"
+  ],
+  "ref": [],
+  "sha256": "516f4a143bb8b45f7accbfea225476bc62bef618019ad5fda93a5a226c333a0b",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "63934a93c721f663",
+   "3780d7f4a431f2be"
+  ]
+ },
+ "3780d7f4a431f2be": {
+  "id": "3780d7f4a431f2be",
+  "pre": [
+   "73345f60c060e89a",
+   "eb8e9107a99f710c"
+  ],
+  "ref": [
+   {
+    "key": "RVW02",
+    "authors": "Omer Reingold, Salil Vadhan, Avi Wigderson",
+    "title": "Entropy Waves, the Zig-Zag Graph Product, and New Constant-Degree Expanders",
+    "year": 2002,
+    "cited_for": "Annals of Mathematics 155 (2002), 157–187, JSTOR 3062153, Section 3.1 and Section 4.1. Zig-zag construction and cloud decomposition as technique. The needed version with an elementary base and full table construction is proved directly."
+   }
+  ],
+  "sha256": "3c66a9f7d0a5167d9219c06a3ff939f7ca40dc26176ad338525053702ffebab1",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "774957fa54e18e50",
+   "24ca0aabc5491656",
+   "63934a93c721f663",
+   "8e674358ef20abb5",
+   "2369f7be7bb700cd",
+   "8e4ab4423e36a199",
+   "16f8ef0a35628373",
+   "d9b92d7c995fc129",
+   "20812300cb0af743",
+   "0ddce7c3ae8de08f"
+  ]
+ },
+ "8e674358ef20abb5": {
+  "id": "8e674358ef20abb5",
+  "pre": [
+   "eb4190f36f701e4a",
+   "63934a93c721f663",
+   "0777f73533f2b28e",
+   "c8dae221094d1e64",
+   "761a723e10837698",
+   "ef0351fd2e37a3bd",
+   "25e10498903dec2f",
+   "3780d7f4a431f2be"
+  ],
+  "ref": [],
+  "sha256": "87c3d11b91df7a0f4f7c940f9480253c378ed5d4bf410465e4a7d29be2357bf6",
+  "author": "max2",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "43300ca11b1db325",
+   "24ca0aabc5491656",
+   "8e4ab4423e36a199"
+  ]
+ },
+ "eb4190f36f701e4a": {
+  "id": "eb4190f36f701e4a",
+  "pre": [
+   "0777f73533f2b28e",
+   "4fd843f1fdf4cf7a",
+   "63934a93c721f663"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, bounded rational linear programming after clearing denominators"
+   }
+  ],
+  "sha256": "cd1314abe22f4bf3373c31582988d0a5f06721a366613dae03fcfea0cb4f8fa3",
+  "author": "max2",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "8e674358ef20abb5",
+   "d9b92d7c995fc129",
+   "20812300cb0af743",
+   "f886b6a597b2492f",
+   "6ec31da0601682a9",
+   "2ebceaaf101ef7cd",
+   "de9530a276744403",
+   "c6765f51f4f2d655",
+   "7965aa7530884880",
+   "4960523e6a21d461",
+   "6b0b62820bb62fc0"
+  ]
+ },
+ "4fd843f1fdf4cf7a": {
+  "id": "4fd843f1fdf4cf7a",
+  "pre": [
+   "25450d4e9342bdaa",
+   "0777f73533f2b28e"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, bounded feasible region case for polynomial-time rational linear feasibility, with binary encoding as on pages 9–10."
+   }
+  ],
+  "sha256": "fffd1cb413983b52c32a7bc7d05d9ca5763b5592a36ad7489f8099a32972e4f7",
+  "author": "max3",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "eb4190f36f701e4a",
+   "2369f7be7bb700cd",
+   "5928a468adada3bb",
+   "04c7bc7063c98a17",
+   "3166eefe19033429"
+  ]
+ },
+ "c8dae221094d1e64": {
+  "id": "c8dae221094d1e64",
+  "pre": [
+   "0777f73533f2b28e",
+   "63934a93c721f663",
+   "2369f7be7bb700cd",
+   "5928a468adada3bb",
+   "a66c5b297d2e1e04",
+   "3166eefe19033429",
+   "681870364e4caa99"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, bounded rational linear programming after clearing denominators"
+   }
+  ],
+  "sha256": "084b4d56f0f77b03c1d1f4a5133e7915383affb4e5a1b9b6176b55d3ee99caac",
+  "author": "max2",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "8e674358ef20abb5"
+  ]
+ },
+ "2369f7be7bb700cd": {
+  "id": "2369f7be7bb700cd",
+  "pre": [
+   "0777f73533f2b28e",
+   "4fd843f1fdf4cf7a",
+   "63934a93c721f663",
+   "3780d7f4a431f2be"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, bounded polyhedra, feasibility and linear optimization in polynomial bit time."
+   }
+  ],
+  "sha256": "c0717998de158089c7e568b3f3c1e44bf37375fa4e50194ee33c5960024e7079",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "c8dae221094d1e64",
+   "681870364e4caa99",
+   "1ddf1908a98010ab"
+  ]
+ },
+ "5928a468adada3bb": {
+  "id": "5928a468adada3bb",
+  "pre": [
+   "0777f73533f2b28e",
+   "4fd843f1fdf4cf7a",
+   "04c7bc7063c98a17"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, bounded rational linear programming after clearing denominators"
+   }
+  ],
+  "sha256": "98e7179027d754c20053984ebecaa0a9bb2c03f3b4b471d5c00edc51e1436eb9",
+  "author": "max2",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "c8dae221094d1e64",
+   "3166eefe19033429"
+  ]
+ },
+ "04c7bc7063c98a17": {
+  "id": "04c7bc7063c98a17",
+  "pre": [
+   "0777f73533f2b28e",
+   "4fd843f1fdf4cf7a",
+   "f5efb2e3003c9d43"
+  ],
+  "ref": [],
+  "sha256": "7ed8a95c2929fa9fb7b0f6845ae039fe6b68f917968b5978e4692711a9a730d0",
+  "author": "max2",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "5928a468adada3bb"
+  ]
+ },
+ "f5efb2e3003c9d43": {
+  "id": "f5efb2e3003c9d43",
+  "pre": [
+   "ef87f7e3de720a11",
+   "eb8e9107a99f710c"
+  ],
+  "ref": [],
+  "sha256": "a11a046f32c5c04804f033214d0e5892b5772c01f7f1b95af1bb88fc62fb8ef8",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "04c7bc7063c98a17",
+   "b2b022f5555b582f"
+  ]
+ },
+ "a66c5b297d2e1e04": {
+  "id": "a66c5b297d2e1e04",
+  "pre": [
+   "32630064211207e1",
+   "0777f73533f2b28e"
+  ],
+  "ref": [],
+  "sha256": "7ad16f548740d04a2d3a504901f5ac3ec78086ef11844fb04f42b0a40b9e54ae",
+  "author": "max3",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "c8dae221094d1e64",
+   "3166eefe19033429"
+  ]
+ },
+ "32630064211207e1": {
+  "id": "32630064211207e1",
+  "pre": [
+   "0777f73533f2b28e"
+  ],
+  "ref": [],
+  "sha256": "bc3b05358b6ed9670b114b55066348e158d0a2a4f275f93cbc0d139f6d18958d",
+  "author": "max4",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "a66c5b297d2e1e04"
+  ]
+ },
+ "3166eefe19033429": {
+  "id": "3166eefe19033429",
+  "pre": [
+   "a66c5b297d2e1e04",
+   "5928a468adada3bb",
+   "7600194888647bef",
+   "4fd843f1fdf4cf7a"
+  ],
+  "ref": [],
+  "sha256": "be86367234312aaf6159c74d98230551f34a71c93749e4d9770bb2e92151be83",
+  "author": "max2",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "c8dae221094d1e64"
+  ]
+ },
+ "7600194888647bef": {
+  "id": "7600194888647bef",
+  "pre": [
+   "0777f73533f2b28e",
+   "25e10498903dec2f",
+   "238081b1a975aa33"
+  ],
+  "ref": [],
+  "sha256": "3230ed4300854db0c1ef08a13e448e9282639f07913c4d1256b88e3b50566f21",
+  "author": "max2",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "3166eefe19033429"
+  ]
+ },
+ "25e10498903dec2f": {
+  "id": "25e10498903dec2f",
+  "pre": [
+   "0777f73533f2b28e"
+  ],
+  "ref": [],
+  "sha256": "9a7e9bf845a892539d7e1cf9a74d6c3e757f9b234ec3aaab4d725f49a8424be3",
+  "author": "max4",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "8e674358ef20abb5",
+   "7600194888647bef",
+   "238081b1a975aa33"
+  ]
+ },
+ "238081b1a975aa33": {
+  "id": "238081b1a975aa33",
+  "pre": [
+   "0777f73533f2b28e",
+   "25e10498903dec2f"
+  ],
+  "ref": [],
+  "sha256": "086d5e3c5cbeee7ccaac9d4d2dce6ceda3da9d72b3e26ffeabd26711de2297f1",
+  "author": "max4",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "7600194888647bef"
+  ]
+ },
+ "681870364e4caa99": {
+  "id": "681870364e4caa99",
+  "pre": [
+   "1ddf1908a98010ab",
+   "0777f73533f2b28e",
+   "2369f7be7bb700cd",
+   "63934a93c721f663"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6 on polynomial-time optimization of bounded rational linear programs after clearing denominators"
+   }
+  ],
+  "sha256": "a12b4d4dfdf3c4e73984c98d681dbe753e9fd3938a79547b3cff930a78f17f6f",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "c8dae221094d1e64"
+  ]
+ },
+ "1ddf1908a98010ab": {
+  "id": "1ddf1908a98010ab",
+  "pre": [
+   "2369f7be7bb700cd",
+   "0777f73533f2b28e"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6 on polynomial-time optimization of bounded rational linear programs after clearing denominators"
+   }
+  ],
+  "sha256": "62f3c7f51b0a0d20a99c2f27bd9bcd6dca64156aa82348d977bfbbde9ee88208",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "681870364e4caa99"
+  ]
+ },
+ "761a723e10837698": {
+  "id": "761a723e10837698",
+  "pre": [
+   "63934a93c721f663",
+   "eb8e9107a99f710c"
+  ],
+  "ref": [],
+  "sha256": "6beaed54bb7d8937fa8cd24ec6ac433b688d4666f92a439a9e28ee9ae63c15ba",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "24ca0aabc5491656",
+   "8e674358ef20abb5"
+  ]
+ },
+ "ef0351fd2e37a3bd": {
+  "id": "ef0351fd2e37a3bd",
+  "pre": [
+   "4eb090ff04953919",
+   "7e2bd5d8106f4ec7",
+   "6c9679229776026f"
+  ],
+  "ref": [],
+  "sha256": "0862b69167c3c1a58acfed3c0617d4453f1b9b765c2f4dc2dddf8fea4cdbef08",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "8e674358ef20abb5"
+  ]
+ },
+ "4eb090ff04953919": {
+  "id": "4eb090ff04953919",
+  "pre": [
+   "31cacd355895c2e9",
+   "0777f73533f2b28e",
+   "6c9679229776026f"
+  ],
+  "ref": [],
+  "sha256": "ddd866fdbbf620fa558ac1d22a800ccf547f45f8ef2f1c092811e550a8fbb64d",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "ef0351fd2e37a3bd",
+   "7e2bd5d8106f4ec7"
+  ]
+ },
+ "31cacd355895c2e9": {
+  "id": "31cacd355895c2e9",
+  "pre": [
+   "6c9679229776026f"
+  ],
+  "ref": [],
+  "sha256": "c22e67b4d8e53aecbdea32af24d3f6ae0543db8c24cbea15c99a0c4bf1a97608",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "4eb090ff04953919"
+  ]
+ },
+ "6c9679229776026f": {
+  "id": "6c9679229776026f",
+  "pre": [
+   "cbf9b83d5d591154"
+  ],
+  "ref": [],
+  "sha256": "77ad1a3c57558abc3db3ffc5178975296a3904071725ed17a901027373d7215c",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "ef0351fd2e37a3bd",
+   "4eb090ff04953919",
+   "31cacd355895c2e9",
+   "7e2bd5d8106f4ec7"
+  ]
+ },
+ "cbf9b83d5d591154": {
+  "id": "cbf9b83d5d591154",
+  "pre": [],
+  "ref": [],
+  "sha256": "6d897bcb80dbdb46344c27a7d762b939b8a72971cd5fd1840b6bdad88f178835",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "6c9679229776026f",
+   "7e2bd5d8106f4ec7"
+  ]
+ },
+ "7e2bd5d8106f4ec7": {
+  "id": "7e2bd5d8106f4ec7",
+  "pre": [
+   "4eb090ff04953919",
+   "6c9679229776026f",
+   "cbf9b83d5d591154"
+  ],
+  "ref": [],
+  "sha256": "b809238333f4ff1cd4cd8116d8b940d891fad5af285a8c5deaf8f0dc8528d1b7",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "ef0351fd2e37a3bd"
+  ]
+ },
+ "c3bf6b6d7b3fa821": {
+  "id": "c3bf6b6d7b3fa821",
+  "pre": [
+   "638275a869c50ecf",
+   "d9560483ed309b31",
+   "b3eaf0c7eef647ea",
+   "fb4feba47864799f"
+  ],
+  "ref": [],
+  "sha256": "128dadd4f183be9281906d381ddec3cd32d598606976db469defbcda810d8f34",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "439548572d27a3bb"
+  ]
+ },
+ "b3eaf0c7eef647ea": {
+  "id": "b3eaf0c7eef647ea",
+  "pre": [
+   "e75fc788e777c695",
+   "d9560483ed309b31",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "39af93888dbdb4b0be4c6b8d0f9fcf9ace50061dc516f28dd4a650e56e12c2f8",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "c3bf6b6d7b3fa821",
+   "428d4619ee1b164d"
+  ]
+ },
+ "e75fc788e777c695": {
+  "id": "e75fc788e777c695",
+  "pre": [
+   "d9560483ed309b31",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "69babd09148cfec0e0315b703fa2d9815bdc570bf0fa757a0ac0b85580dee0b2",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "b3eaf0c7eef647ea"
+  ]
+ },
+ "fb4feba47864799f": {
+  "id": "fb4feba47864799f",
+  "pre": [
+   "8e4ab4423e36a199",
+   "16f8ef0a35628373",
+   "d9560483ed309b31"
+  ],
+  "ref": [],
+  "sha256": "c5ce066d41f33b793067ecc49eb17465cb805392da5c6f99f04d185ea1adcb8b",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "c3bf6b6d7b3fa821",
+   "439548572d27a3bb"
+  ]
+ },
+ "8e4ab4423e36a199": {
+  "id": "8e4ab4423e36a199",
+  "pre": [
+   "428d4619ee1b164d",
+   "16f8ef0a35628373",
+   "3780d7f4a431f2be",
+   "43300ca11b1db325",
+   "8e674358ef20abb5",
+   "d9560483ed309b31"
+  ],
+  "ref": [],
+  "sha256": "df32457855030fdbd599a2be21dd8effcbabdb9fb90227a8bac9e16696c907de",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "fb4feba47864799f"
+  ]
+ },
+ "428d4619ee1b164d": {
+  "id": "428d4619ee1b164d",
+  "pre": [
+   "b3eaf0c7eef647ea",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "2b525df9280d88918c6ea17cf91502338891e03009c02d2fbc841d3eda22db70",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "8e4ab4423e36a199"
+  ]
+ },
+ "16f8ef0a35628373": {
+  "id": "16f8ef0a35628373",
+  "pre": [
+   "43300ca11b1db325",
+   "24ca0aabc5491656",
+   "3780d7f4a431f2be",
+   "774957fa54e18e50",
+   "bfb59f09b183ab66",
+   "df9e334150c8b250",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "ea6944ba1ed8503bf85eaf90991736e3834e68ce9ecbe8092aa8b7e8550ac2bb",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "fb4feba47864799f",
+   "8e4ab4423e36a199"
+  ]
+ },
+ "df9e334150c8b250": {
+  "id": "df9e334150c8b250",
+  "pre": [
+   "bfb59f09b183ab66",
+   "49e6c1efaf2e52be",
+   "dddddf5f3f90b478",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "c002486780fa7d5200e0d72d315a666bb5fb4f54df6256c358c300ddce3921fd",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "16f8ef0a35628373"
+  ]
+ },
+ "439548572d27a3bb": {
+  "id": "439548572d27a3bb",
+  "pre": [
+   "fb4feba47864799f",
+   "d9b92d7c995fc129",
+   "c3bf6b6d7b3fa821"
+  ],
+  "ref": [],
+  "sha256": "5666097fabde4b6e10259a0f60e2502aa21b68734064979a21d247b24b034ee3",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": []
+ },
+ "d9b92d7c995fc129": {
+  "id": "d9b92d7c995fc129",
+  "pre": [
+   "20812300cb0af743",
+   "785edfa2f493d6d6",
+   "0777f73533f2b28e",
+   "3780d7f4a431f2be",
+   "0ddce7c3ae8de08f",
+   "f886b6a597b2492f",
+   "eb4190f36f701e4a"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, p.20 of v1. Khachiyan polynomial bit LP algorithm on bounded rational systems after clearing denominators."
+   }
+  ],
+  "sha256": "7742ffc79fac66c17cdf45e2148ac430585296d60051dccc248a32d6c8f38b33",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "439548572d27a3bb",
+   "caffea174ff26113",
+   "c6765f51f4f2d655",
+   "7965aa7530884880"
+  ]
+ },
+ "20812300cb0af743": {
+  "id": "20812300cb0af743",
+  "pre": [
+   "785edfa2f493d6d6",
+   "eb4190f36f701e4a",
+   "eb8e9107a99f710c",
+   "3780d7f4a431f2be"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, binary polynomial time rational bounded linear programming after clearing denominators."
+   }
+  ],
+  "sha256": "196108f0cbc6259950ad5efb49a31f5b41d8405b06e44d8300e3c36710d912e4",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "d9b92d7c995fc129",
+   "7965aa7530884880"
+  ]
+ },
+ "785edfa2f493d6d6": {
+  "id": "785edfa2f493d6d6",
+  "pre": [
+   "24ca0aabc5491656"
+  ],
+  "ref": [
+   {
+    "key": "BAT11",
+    "authors": [
+     "Avraham Ben-Aroya",
+     "Amnon Ta-Shma"
+    ],
+    "title": "Better short-seed quantum-proof extractors",
+    "arxiv": "1004.3737v4",
+    "year": 2011,
+    "cited_for": "Provenance of two-stage construction of Theorem 1.3, §4. Classical row-sampler argument with 2^O(t) preprocessing proved in full, no external theorem used."
+   }
+  ],
+  "sha256": "af6779fd084f86d3cdc0837064308e20edbf9b21ccf83de0cd9e4f6c901df9ef",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "d9b92d7c995fc129",
+   "20812300cb0af743",
+   "7965aa7530884880"
+  ]
+ },
+ "0ddce7c3ae8de08f": {
+  "id": "0ddce7c3ae8de08f",
+  "pre": [
+   "3780d7f4a431f2be",
+   "0777f73533f2b28e"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6 on polynomial-time optimization of bounded rational linear programs after clearing denominators"
+   }
+  ],
+  "sha256": "a471e8d1a05e42359d430cc267fbf0323da7108c7ece51f2f2914058e003fd14",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "d9b92d7c995fc129",
+   "f886b6a597b2492f",
+   "2ebceaaf101ef7cd",
+   "876bbb514c1f2508",
+   "76886035074fe326",
+   "793937b3e1b8a0bf",
+   "7c031a5559aeda75",
+   "607003a3baefa838",
+   "0ceedd0459761d85",
+   "fcfe10e09f4487e1",
+   "f7c58096680db237",
+   "a1695f201e04cae3",
+   "418ad5c77dd80d56",
+   "1b3736de7db0a3cb",
+   "5fc9faac40d9eabc",
+   "b27d681cc97aae09",
+   "1cf00577fd7edfb5",
+   "caffea174ff26113",
+   "7c39665d389e6797",
+   "c6765f51f4f2d655",
+   "7965aa7530884880",
+   "4960523e6a21d461",
+   "6b0b62820bb62fc0",
+   "c69c57e5853800fc",
+   "40eef09208b08de8",
+   "4085929b71420569"
+  ]
+ },
+ "f886b6a597b2492f": {
+  "id": "f886b6a597b2492f",
+  "pre": [
+   "0ddce7c3ae8de08f",
+   "eb4190f36f701e4a"
+  ],
+  "ref": [
+   {
+    "key": "HO13",
+    "authors": [
+     "Nicholas J. A. Harvey",
+     "Neil Olver"
+    ],
+    "title": "Pipage Rounding, Pessimistic Estimators and Matrix Concentration",
+    "arxiv": "1307.2274",
+    "year": 2013,
+    "cited_for": "Theorem 3.2 and Claim 3.4, PDF v1, deterministic concave swaps. Matlas indexes deterministic rounding as Theorem 7.2. Specialized rational factors and endpoint argument proved directly."
+   }
+  ],
+  "sha256": "fa5e15acddb6edf60d90ded6db8e7007fd86d65b5eabbb4da803b47d1cf640c5",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "d9b92d7c995fc129"
+  ]
+ },
+ "fa0564220a82d367": {
+  "id": "fa0564220a82d367",
+  "pre": [
+   "e6a5dde54af91857",
+   "0777f73533f2b28e",
+   "6e392156469144ac",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "fdc553e63784a75bb1f2b7ec198fd514c1c52f54e407999cefbf663bb7a13b65",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": []
+ },
+ "e6a5dde54af91857": {
+  "id": "e6a5dde54af91857",
+  "pre": [
+   "0777f73533f2b28e",
+   "6e392156469144ac",
+   "638275a869c50ecf",
+   "68a8f402f8a1c60a"
+  ],
+  "ref": [],
+  "sha256": "d3828d6713a8937d93e6c631b7d68bd0f0ec8e972aabe1ed7378d3406e62c1cb",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "fa0564220a82d367"
+  ]
+ },
+ "6e392156469144ac": {
+  "id": "6e392156469144ac",
+  "pre": [
+   "cd2a2812b7fe8848",
+   "2e9a9b3d14bae043",
+   "c4a9c6b7910b0c76",
+   "0777f73533f2b28e",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "a90ed79746585a6173c53d9e4fe2890b0c4374dd1c152109f68eb4ec1cd6aa82",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "fa0564220a82d367",
+   "e6a5dde54af91857",
+   "68a8f402f8a1c60a"
+  ]
+ },
+ "cd2a2812b7fe8848": {
+  "id": "cd2a2812b7fe8848",
+  "pre": [
+   "c4a9c6b7910b0c76",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "e0060539c18ad9066122c3e64e990e6a354ea4d8eb84ec2fb060439138c79d8a",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "6e392156469144ac",
+   "2e9a9b3d14bae043",
+   "47fcd45c5f7ed321",
+   "3530a26cb7828676",
+   "154441e58c7c3cf5",
+   "3b8fc296b383319f",
+   "06a35352ca3f59b7",
+   "fabb9a055d225d70",
+   "94f912597cbae3cf",
+   "d28ab1cb108f2666",
+   "b8823fefe6594a3d",
+   "7cbbe8125b57e1cd",
+   "7c85d54d0bf57be1",
+   "bac6c092815c1d95"
+  ]
+ },
+ "c4a9c6b7910b0c76": {
+  "id": "c4a9c6b7910b0c76",
+  "pre": [
+   "ef71c1f9080152e4",
+   "6ec31da0601682a9",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "7d6752fef27d1253014229db003038aa8fde47f51115e1530827d9ae4c38e179",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "6e392156469144ac",
+   "cd2a2812b7fe8848",
+   "154441e58c7c3cf5"
+  ]
+ },
+ "ef71c1f9080152e4": {
+  "id": "ef71c1f9080152e4",
+  "pre": [
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "d08df0c117fde30d8581597799f7bf765e1ed80b0cccc0745bcf9c277f24b0ad",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "c4a9c6b7910b0c76",
+   "47fcd45c5f7ed321"
+  ]
+ },
+ "6ec31da0601682a9": {
+  "id": "6ec31da0601682a9",
+  "pre": [
+   "eb4190f36f701e4a",
+   "2ebceaaf101ef7cd"
+  ],
+  "ref": [],
+  "sha256": "98124281bd299fc0cdc8a21e2e22785be1a72888a1266dad1994f53c672b1637",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "c4a9c6b7910b0c76",
+   "2e9a9b3d14bae043",
+   "19ca74a1d834e01a",
+   "629ac4e5eb5d759b",
+   "6b0b62820bb62fc0"
+  ]
+ },
+ "2ebceaaf101ef7cd": {
+  "id": "2ebceaaf101ef7cd",
+  "pre": [
+   "0ddce7c3ae8de08f",
+   "eb4190f36f701e4a"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6 on polynomial-time optimization of bounded rational linear programs after clearing denominators"
+   }
+  ],
+  "sha256": "6aec5bf65b6e2977a4be3a6377edf5a85f5a6b83a196f6b68dd2b0b830f4ce17",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "6ec31da0601682a9",
+   "d800d881987538a7",
+   "de47e8a7c6f94551"
+  ]
+ },
+ "2e9a9b3d14bae043": {
+  "id": "2e9a9b3d14bae043",
+  "pre": [
+   "cd2a2812b7fe8848",
+   "876bbb514c1f2508",
+   "638275a869c50ecf",
+   "6ec31da0601682a9"
+  ],
+  "ref": [],
+  "sha256": "a3ebfc1ca31fe6318b8e1830be22df829ea66b679b3faf959143015a78ffa144",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "6e392156469144ac",
+   "6dbb6386b520ba34"
+  ]
+ },
+ "876bbb514c1f2508": {
+  "id": "876bbb514c1f2508",
+  "pre": [
+   "01d5186b946fc7c1",
+   "0777f73533f2b28e",
+   "0ddce7c3ae8de08f",
+   "da29fcdbaa76190c",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "9ce10dcf1f31ed25cb17c9578fb115ebe9c33001a5faee4acdc2179c3eedc18b",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "2e9a9b3d14bae043",
+   "1b3736de7db0a3cb"
+  ]
+ },
+ "01d5186b946fc7c1": {
+  "id": "01d5186b946fc7c1",
+  "pre": [
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "bb835c740f5a0bad90b27451a4785138eaad968d832323b7f52b1b111f156e48",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "876bbb514c1f2508",
+   "da29fcdbaa76190c",
+   "7225bc7ae9292a07"
+  ]
+ },
+ "da29fcdbaa76190c": {
+  "id": "da29fcdbaa76190c",
+  "pre": [
+   "0777f73533f2b28e",
+   "01d5186b946fc7c1",
+   "638275a869c50ecf",
+   "7225bc7ae9292a07"
+  ],
+  "ref": [],
+  "sha256": "859d4fd56ea0b266c934c7601c0e86745cf300903f64aa3a478cf54bb6b13524",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "876bbb514c1f2508",
+   "f72dd93a272f194e",
+   "1b3736de7db0a3cb",
+   "1cf00577fd7edfb5",
+   "7c39665d389e6797"
+  ]
+ },
+ "7225bc7ae9292a07": {
+  "id": "7225bc7ae9292a07",
+  "pre": [
+   "01d5186b946fc7c1",
+   "ddd5f44c6bf24c49",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "1233a0dd2c128ef7c01bfa60ac8d5c1514bfc6e7dad947b209349c79a18827fc",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "da29fcdbaa76190c"
+  ]
+ },
+ "ddd5f44c6bf24c49": {
+  "id": "ddd5f44c6bf24c49",
+  "pre": [
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "4ffc4bc768f5088ff152fded5a5553d47b0f3362ae6d2f4ba15bad69f269a3c7",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "7225bc7ae9292a07",
+   "3e510d7891a0c6fa",
+   "19ca74a1d834e01a",
+   "6dbb6386b520ba34",
+   "7c85d54d0bf57be1",
+   "bac6c092815c1d95"
+  ]
+ },
+ "68a8f402f8a1c60a": {
+  "id": "68a8f402f8a1c60a",
+  "pre": [
+   "0777f73533f2b28e",
+   "6e392156469144ac",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "27ea2222b903f3c296ef531a97f4231d5335ce133b97d53db3aab4bdfa94968b",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "e6a5dde54af91857"
+  ]
+ },
+ "3e510d7891a0c6fa": {
+  "id": "3e510d7891a0c6fa",
+  "pre": [
+   "05ca9eab03a0d266",
+   "3530a26cb7828676",
+   "19ca74a1d834e01a",
+   "4c8909caf50f01a2",
+   "b8823fefe6594a3d",
+   "7c85d54d0bf57be1",
+   "bac6c092815c1d95",
+   "629ac4e5eb5d759b",
+   "ddd5f44c6bf24c49",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "36c0dc4e6a82d25aceef252dd5d781ea7d49fee6737f9e8faaa1401f75d508f6",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": []
+ },
+ "05ca9eab03a0d266": {
+  "id": "05ca9eab03a0d266",
+  "pre": [
+   "47fcd45c5f7ed321",
+   "3530a26cb7828676",
+   "19ca74a1d834e01a",
+   "3b8fc296b383319f",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "99e58d86df74684e6ab2610196b8c95f1fe823a7447ef0f4dfb9dc023fac786d",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "3e510d7891a0c6fa"
+  ]
+ },
+ "47fcd45c5f7ed321": {
+  "id": "47fcd45c5f7ed321",
+  "pre": [
+   "ef71c1f9080152e4",
+   "cd2a2812b7fe8848"
+  ],
+  "ref": [],
+  "sha256": "b38859093f5d4e0697531866e2706ae8183db865371b06196490053be01ed117",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "05ca9eab03a0d266",
+   "3530a26cb7828676"
+  ]
+ },
+ "3530a26cb7828676": {
+  "id": "3530a26cb7828676",
+  "pre": [
+   "154441e58c7c3cf5",
+   "3b8fc296b383319f",
+   "cd2a2812b7fe8848",
+   "47fcd45c5f7ed321",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "0a94f3d5ef0aa6cdaf0c30aa2448f3a19968cbf68e25ea95e4f1a203a8300244",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "3e510d7891a0c6fa",
+   "05ca9eab03a0d266",
+   "19ca74a1d834e01a"
+  ]
+ },
+ "154441e58c7c3cf5": {
+  "id": "154441e58c7c3cf5",
+  "pre": [
+   "3b8fc296b383319f",
+   "cd2a2812b7fe8848",
+   "c4a9c6b7910b0c76",
+   "06a35352ca3f59b7",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "3a07b6747c1ab591ff953094df12e07d47f89cc8f69be5086ad40ef7c9b62ddb",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "3530a26cb7828676"
+  ]
+ },
+ "3b8fc296b383319f": {
+  "id": "3b8fc296b383319f",
+  "pre": [
+   "cd2a2812b7fe8848",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "d4aa5a3780e2a7d3c537ece42fea9bcc484851fd452f8b975bd6db553d5d1060",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "05ca9eab03a0d266",
+   "3530a26cb7828676",
+   "154441e58c7c3cf5",
+   "06a35352ca3f59b7",
+   "19ca74a1d834e01a",
+   "bac6c092815c1d95",
+   "7a59015ed29ab767"
+  ]
+ },
+ "06a35352ca3f59b7": {
+  "id": "06a35352ca3f59b7",
+  "pre": [
+   "3b8fc296b383319f",
+   "cd2a2812b7fe8848"
+  ],
+  "ref": [],
+  "sha256": "f81207eef3bf4c8491db0ca5baa911880afef9b5926f3a5ece152dedeb7d7c06",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "154441e58c7c3cf5"
+  ]
+ },
+ "19ca74a1d834e01a": {
+  "id": "19ca74a1d834e01a",
+  "pre": [
+   "3530a26cb7828676",
+   "3b8fc296b383319f",
+   "6dbb6386b520ba34",
+   "ddd5f44c6bf24c49",
+   "638275a869c50ecf",
+   "6ec31da0601682a9"
+  ],
+  "ref": [],
+  "sha256": "d0129ab38cc3a014d617b55f091b4d2b606c8ee9e10fc688bb7f3f0285757f5f",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "3e510d7891a0c6fa",
+   "05ca9eab03a0d266"
+  ]
+ },
+ "6dbb6386b520ba34": {
+  "id": "6dbb6386b520ba34",
+  "pre": [
+   "2e9a9b3d14bae043",
+   "f72dd93a272f194e",
+   "ddd5f44c6bf24c49"
+  ],
+  "ref": [],
+  "sha256": "4531daefad96e2688ae2ac3b84512a59b100ac5ea3658ca67bfa25069b73aef9",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "19ca74a1d834e01a",
+   "7c85d54d0bf57be1"
+  ]
+ },
+ "f72dd93a272f194e": {
+  "id": "f72dd93a272f194e",
+  "pre": [
+   "da29fcdbaa76190c",
+   "638275a869c50ecf"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6 (Khachiyan), bounded rational linear programming after rowwise denominator clearing"
+   }
+  ],
+  "sha256": "311c7b9dd4580f3f4cf56d5b07388d313a75cf5900e3f9dee9c6a338ba1d9ed9",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "6dbb6386b520ba34"
+  ]
+ },
+ "4c8909caf50f01a2": {
+  "id": "4c8909caf50f01a2",
+  "pre": [
+   "fabb9a055d225d70",
+   "94f912597cbae3cf",
+   "d28ab1cb108f2666"
+  ],
+  "ref": [],
+  "sha256": "1dec69e7cc3198556efb36356574f5e992ee1f3ac0296a9d4ca8a5f8d95cfa6e",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "3e510d7891a0c6fa",
+   "bac6c092815c1d95",
+   "f2dadb124a27bc1b",
+   "1ee5498fbe28feff",
+   "83085a5567edc0cb"
+  ]
+ },
+ "fabb9a055d225d70": {
+  "id": "fabb9a055d225d70",
+  "pre": [
+   "cd2a2812b7fe8848",
+   "94f912597cbae3cf"
+  ],
+  "ref": [],
+  "sha256": "380d04d34bcb146383329ad0b82a768b9b96934b17b89ad86f867276020ec801",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "4c8909caf50f01a2",
+   "d28ab1cb108f2666",
+   "b8823fefe6594a3d",
+   "7cbbe8125b57e1cd",
+   "7c85d54d0bf57be1",
+   "bac6c092815c1d95",
+   "f2dadb124a27bc1b",
+   "1ee5498fbe28feff",
+   "7a59015ed29ab767",
+   "83085a5567edc0cb"
+  ]
+ },
+ "94f912597cbae3cf": {
+  "id": "94f912597cbae3cf",
+  "pre": [
+   "cd2a2812b7fe8848",
+   "638275a869c50ecf"
+  ],
+  "ref": [
+   {
+    "key": "ER18",
+    "authors": [
+     "David Eppstein",
+     "Bruce Reed"
+    ],
+    "title": "Finding Maximal Sets of Laminar 3-Separators in Planar Graphs in Linear Time",
+    "arxiv": "1810.07825",
+    "year": 2018,
+    "cited_for": "Lemma 3.21, crossing lemma background for the public incidence bound. An explicit sampled-drawing inequality including small edge counts is proved in the proof."
+   }
+  ],
+  "sha256": "5acad231dca538b8fb2832778a4307192118ad013e3a5954d71296d9d70776e9",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "4c8909caf50f01a2",
+   "fabb9a055d225d70",
+   "d28ab1cb108f2666",
+   "b8823fefe6594a3d",
+   "7cbbe8125b57e1cd",
+   "f2dadb124a27bc1b"
+  ]
+ },
+ "d28ab1cb108f2666": {
+  "id": "d28ab1cb108f2666",
+  "pre": [
+   "94f912597cbae3cf",
+   "fabb9a055d225d70",
+   "cd2a2812b7fe8848"
+  ],
+  "ref": [],
+  "sha256": "38d3d5a0ff82b35ddf32324e82750e8c9418d945122b760c17d52787f79f75eb",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "4c8909caf50f01a2",
+   "b8823fefe6594a3d",
+   "7cbbe8125b57e1cd"
+  ]
+ },
+ "b8823fefe6594a3d": {
+  "id": "b8823fefe6594a3d",
+  "pre": [
+   "cd2a2812b7fe8848",
+   "94f912597cbae3cf",
+   "fabb9a055d225d70",
+   "d28ab1cb108f2666",
+   "7cbbe8125b57e1cd",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "fc21802aa0b6714904aef4fafee5f340f166bfe9dbd2b84896d6c8b2cba09fbe",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "3e510d7891a0c6fa",
+   "f2dadb124a27bc1b"
+  ]
+ },
+ "7cbbe8125b57e1cd": {
+  "id": "7cbbe8125b57e1cd",
+  "pre": [
+   "d28ab1cb108f2666",
+   "94f912597cbae3cf",
+   "fabb9a055d225d70",
+   "cd2a2812b7fe8848"
+  ],
+  "ref": [],
+  "sha256": "9acea691c67160f7b9403c7892268cbb21c6b8dda6f2d64f7437cdf3c87a92ed",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "b8823fefe6594a3d",
+   "f2dadb124a27bc1b"
+  ]
+ },
+ "7c85d54d0bf57be1": {
+  "id": "7c85d54d0bf57be1",
+  "pre": [
+   "fabb9a055d225d70",
+   "629ac4e5eb5d759b",
+   "6dbb6386b520ba34",
+   "cd2a2812b7fe8848",
+   "ddd5f44c6bf24c49"
+  ],
+  "ref": [],
+  "sha256": "2b027156a4a5dd4b5170832e710ca418cf09e3f46dd6dbe119a5d9ae93623810",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "3e510d7891a0c6fa",
+   "bac6c092815c1d95"
+  ]
+ },
+ "629ac4e5eb5d759b": {
+  "id": "629ac4e5eb5d759b",
+  "pre": [
+   "6ec31da0601682a9"
+  ],
+  "ref": [],
+  "sha256": "1f56ee2b7692c3c91dec8773fed954d91e55502ea44e736b29e81296d1a3570a",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "3e510d7891a0c6fa",
+   "7c85d54d0bf57be1",
+   "7965aa7530884880",
+   "4960523e6a21d461",
+   "6b0b62820bb62fc0"
+  ]
+ },
+ "bac6c092815c1d95": {
+  "id": "bac6c092815c1d95",
+  "pre": [
+   "fabb9a055d225d70",
+   "f2dadb124a27bc1b",
+   "1ee5498fbe28feff",
+   "3b8fc296b383319f",
+   "7a59015ed29ab767",
+   "4c8909caf50f01a2",
+   "7c85d54d0bf57be1",
+   "ddd5f44c6bf24c49",
+   "638275a869c50ecf",
+   "cd2a2812b7fe8848"
+  ],
+  "ref": [],
+  "sha256": "62d98011535800df8eaa45b4e1a7bdbb27d7fab39d68bef5a4093cc02567afe3",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "3e510d7891a0c6fa"
+  ]
+ },
+ "f2dadb124a27bc1b": {
+  "id": "f2dadb124a27bc1b",
+  "pre": [
+   "4c8909caf50f01a2",
+   "b8823fefe6594a3d",
+   "fabb9a055d225d70",
+   "94f912597cbae3cf",
+   "7cbbe8125b57e1cd",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "378796f5752bd8b207b748961e5bb8d0567f3389519cec45729e81ab11b58a4d",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "bac6c092815c1d95",
+   "1ee5498fbe28feff",
+   "83085a5567edc0cb"
+  ]
+ },
+ "1ee5498fbe28feff": {
+  "id": "1ee5498fbe28feff",
+  "pre": [
+   "4c8909caf50f01a2",
+   "fabb9a055d225d70",
+   "f2dadb124a27bc1b"
+  ],
+  "ref": [],
+  "sha256": "4e5dce8a0d46535e86856ab806716a2837cf74370b61c3c41d1a0b94baf66db5",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "bac6c092815c1d95",
+   "7a59015ed29ab767",
+   "83085a5567edc0cb"
+  ]
+ },
+ "7a59015ed29ab767": {
+  "id": "7a59015ed29ab767",
+  "pre": [
+   "3b8fc296b383319f",
+   "fabb9a055d225d70",
+   "1ee5498fbe28feff",
+   "638275a869c50ecf",
+   "83085a5567edc0cb"
+  ],
+  "ref": [],
+  "sha256": "923ccf9bd6b3ae7b216ff1b8ba7a61d6ef7e842f598500605d17166f0da56075",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "bac6c092815c1d95"
+  ]
+ },
+ "83085a5567edc0cb": {
+  "id": "83085a5567edc0cb",
+  "pre": [
+   "4c8909caf50f01a2",
+   "fabb9a055d225d70",
+   "f2dadb124a27bc1b",
+   "1ee5498fbe28feff",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "ea8f40ab986238fefecae928e28b20dc8e7d7225bed32833c59e7fa5d1c92172",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "7a59015ed29ab767"
+  ]
+ },
+ "f040cacd409161aa": {
+  "id": "f040cacd409161aa",
+  "pre": [
+   "1124f3c22b40ea40",
+   "dd32d60ae80fac1b",
+   "6d41c31174c00fdf"
+  ],
+  "ref": [],
+  "sha256": "6aaadffa771f3f4a80d884b1cd46953afe5e67ae6697cf3c49744e5369c05f6c",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": []
+ },
+ "1124f3c22b40ea40": {
+  "id": "1124f3c22b40ea40",
+  "pre": [
+   "dd32d60ae80fac1b"
+  ],
+  "ref": [],
+  "sha256": "c718a5bddb26ae630a4c8ea0ef94903329129d3679be622ad874b98d56f0aaf7",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "f040cacd409161aa",
+   "6d41c31174c00fdf"
+  ]
+ },
+ "dd32d60ae80fac1b": {
+  "id": "dd32d60ae80fac1b",
+  "pre": [
+   "00ada77ce914396c",
+   "b1f1074ae0964d9b",
+   "ab5cf2317fe991c4",
+   "15071b8ab28f5787"
+  ],
+  "ref": [],
+  "sha256": "2d5cc871a82365e5aff58aecfba1757bae889462d696418a04e26dd938bf2280",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "f040cacd409161aa",
+   "1124f3c22b40ea40",
+   "6d41c31174c00fdf"
+  ]
+ },
+ "00ada77ce914396c": {
+  "id": "00ada77ce914396c",
+  "pre": [
+   "874521ec76e57cce",
+   "76886035074fe326",
+   "1b3736de7db0a3cb",
+   "039907b998abd530",
+   "ad1d5083b02b83b0"
+  ],
+  "ref": [],
+  "sha256": "58e7b62d80d8fb8e9c1c1fc3d433c07e9bb48a6c1c543e1cc0464bc8e1e0e3de",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "dd32d60ae80fac1b",
+   "b1f1074ae0964d9b"
+  ]
+ },
+ "874521ec76e57cce": {
+  "id": "874521ec76e57cce",
+  "pre": [
+   "756c8c56384fe75f",
+   "8747011b7f726449",
+   "15071b8ab28f5787",
+   "76886035074fe326",
+   "1b3736de7db0a3cb",
+   "039907b998abd530",
+   "ad1d5083b02b83b0"
+  ],
+  "ref": [],
+  "sha256": "589526c8be788cb7c02384e191068019a3f9f34039908ccf31a3f9fb06ba01c2",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "00ada77ce914396c"
+  ]
+ },
+ "756c8c56384fe75f": {
+  "id": "756c8c56384fe75f",
+  "pre": [
+   "76886035074fe326",
+   "81bf1825a3e9683b",
+   "19b9462832b127c2"
+  ],
+  "ref": [],
+  "sha256": "8e5d8000852c673f18c477549f26e51a03aa22b2978851cee099cce55c509df1",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "874521ec76e57cce"
+  ]
+ },
+ "76886035074fe326": {
+  "id": "76886035074fe326",
+  "pre": [
+   "81bf1825a3e9683b",
+   "793937b3e1b8a0bf",
+   "1b3736de7db0a3cb",
+   "0ddce7c3ae8de08f",
+   "19b9462832b127c2"
+  ],
+  "ref": [],
+  "sha256": "9f0721c971f14f401ceae3fcbe80fd039c2640af6504fbb48e932d479c2bbb0b",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "00ada77ce914396c",
+   "874521ec76e57cce",
+   "756c8c56384fe75f",
+   "b1f1074ae0964d9b"
+  ]
+ },
+ "81bf1825a3e9683b": {
+  "id": "81bf1825a3e9683b",
+  "pre": [
+   "d74df2d8980db4d1",
+   "19b9462832b127c2"
+  ],
+  "ref": [],
+  "sha256": "fadefee8377fa2ea279c88dc0356beb29de04ee5c43db5b60d253e21b9c4a46c",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "756c8c56384fe75f",
+   "76886035074fe326"
+  ]
+ },
+ "d74df2d8980db4d1": {
+  "id": "d74df2d8980db4d1",
+  "pre": [
+   "36045c89916717dd",
+   "19b9462832b127c2",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "71595f1b0686d15970521b93e11584304b5b411dacd940d119f3f5bb3cd0d4b8",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "81bf1825a3e9683b",
+   "747776ff1ffcdcc5",
+   "7686ef8fc098140c",
+   "1274f03c224436cd",
+   "ad1d5083b02b83b0",
+   "039907b998abd530",
+   "2b13eb7dc5b8bf6e"
+  ]
+ },
+ "36045c89916717dd": {
+  "id": "36045c89916717dd",
+  "pre": [
+   "793937b3e1b8a0bf",
+   "1b3736de7db0a3cb",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "2f9a64d94dbc99ae9eca594934b3cd390d4da95908304a11f5ad914faf6352e7",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "d74df2d8980db4d1"
+  ]
+ },
+ "793937b3e1b8a0bf": {
+  "id": "793937b3e1b8a0bf",
+  "pre": [
+   "7c031a5559aeda75",
+   "e3ba49dead42e4d7",
+   "1b3736de7db0a3cb",
+   "0ddce7c3ae8de08f",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "d78b128149a2e043dcefdf1864398735f06397aa8fd3101841b1b6b4acbe0c13",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "76886035074fe326",
+   "36045c89916717dd",
+   "7686ef8fc098140c"
+  ]
+ },
+ "7c031a5559aeda75": {
+  "id": "7c031a5559aeda75",
+  "pre": [
+   "607003a3baefa838",
+   "0ceedd0459761d85",
+   "f7c58096680db237",
+   "1b3736de7db0a3cb",
+   "0ddce7c3ae8de08f"
+  ],
+  "ref": [],
+  "sha256": "c86101089ce58a4ebb1aef2e22859cb0b847ca03c219a074483ff9b0f838cd2c",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "793937b3e1b8a0bf"
+  ]
+ },
+ "607003a3baefa838": {
+  "id": "607003a3baefa838",
+  "pre": [
+   "0ceedd0459761d85",
+   "fcfe10e09f4487e1",
+   "f7c58096680db237",
+   "a1695f201e04cae3",
+   "0ddce7c3ae8de08f",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "1d0b8a3ce93206aa64964a4ed512197f517ce27fdc2ac492f9949c2be29ee876",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "7c031a5559aeda75"
+  ]
+ },
+ "0ceedd0459761d85": {
+  "id": "0ceedd0459761d85",
+  "pre": [
+   "fcfe10e09f4487e1",
+   "f7c58096680db237",
+   "a1695f201e04cae3",
+   "0ddce7c3ae8de08f"
+  ],
+  "ref": [],
+  "sha256": "b6b7ed4e15fef8eaf9eb157eec9cafe377e99ba0daf54281e0b83c4df0530ce8",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "7c031a5559aeda75",
+   "607003a3baefa838"
+  ]
+ },
+ "fcfe10e09f4487e1": {
+  "id": "fcfe10e09f4487e1",
+  "pre": [
+   "f7c58096680db237",
+   "a1695f201e04cae3",
+   "0ddce7c3ae8de08f"
+  ],
+  "ref": [],
+  "sha256": "1cb8111006ed3a8cc1e81eab659384ecf671b2a8b97149e3513425d48d3cdb8a",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "607003a3baefa838",
+   "0ceedd0459761d85"
+  ]
+ },
+ "f7c58096680db237": {
+  "id": "f7c58096680db237",
+  "pre": [
+   "a1695f201e04cae3",
+   "0ddce7c3ae8de08f"
+  ],
+  "ref": [],
+  "sha256": "989335786eae0dcd2bc0abd2bc0ebe05211eba828df91aed6e9c2038829e7b05",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "7c031a5559aeda75",
+   "607003a3baefa838",
+   "0ceedd0459761d85",
+   "fcfe10e09f4487e1"
+  ]
+ },
+ "a1695f201e04cae3": {
+  "id": "a1695f201e04cae3",
+  "pre": [
+   "418ad5c77dd80d56",
+   "1b3736de7db0a3cb",
+   "0ddce7c3ae8de08f",
+   "69536163280b0714"
+  ],
+  "ref": [],
+  "sha256": "3eb3c0f24cbb9851d76fa86678b936871c30e54b011db7dac723a1fc18ee8589",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "607003a3baefa838",
+   "0ceedd0459761d85",
+   "fcfe10e09f4487e1",
+   "f7c58096680db237"
+  ]
+ },
+ "418ad5c77dd80d56": {
+  "id": "418ad5c77dd80d56",
+  "pre": [
+   "1b3736de7db0a3cb",
+   "84c387002475bb9f",
+   "0ddce7c3ae8de08f",
+   "b27d681cc97aae09",
+   "08336405892a11ab",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "26b6c182571ea67905e807127993330f3441e808a914510119d4a1a51d086221",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "a1695f201e04cae3"
+  ]
+ },
+ "1b3736de7db0a3cb": {
+  "id": "1b3736de7db0a3cb",
+  "pre": [
+   "5fc9faac40d9eabc",
+   "0ddce7c3ae8de08f",
+   "876bbb514c1f2508",
+   "da29fcdbaa76190c",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "bbbd1167d9e9250badb94dd3d18271403530298c8eefe8d6ae23b20ea0739b38",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "00ada77ce914396c",
+   "874521ec76e57cce",
+   "76886035074fe326",
+   "36045c89916717dd",
+   "793937b3e1b8a0bf",
+   "7c031a5559aeda75",
+   "a1695f201e04cae3",
+   "418ad5c77dd80d56",
+   "5ab60f4c97f48dd4",
+   "1cf00577fd7edfb5",
+   "7c39665d389e6797",
+   "c69c57e5853800fc",
+   "40eef09208b08de8",
+   "b1f1074ae0964d9b"
+  ]
+ },
+ "5fc9faac40d9eabc": {
+  "id": "5fc9faac40d9eabc",
+  "pre": [
+   "0ddce7c3ae8de08f",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "88901836e688edabdc489f27d1e575a0dd82130c289c026fe050bd95bed05ae8",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "1b3736de7db0a3cb"
+  ]
+ },
+ "84c387002475bb9f": {
+  "id": "84c387002475bb9f",
+  "pre": [
+   "5c21d56a7cd00a1d",
+   "1461d200a0fc3899"
+  ],
+  "ref": [],
+  "sha256": "75f3de377c75b161ff04704bd9dd940e41c4f7ef7b2d693a9934a349778b3b3c",
+  "author": "max4",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "418ad5c77dd80d56"
+  ]
+ },
+ "5c21d56a7cd00a1d": {
+  "id": "5c21d56a7cd00a1d",
+  "pre": [
+   "eab07fdd36bfb930"
+  ],
+  "ref": [],
+  "sha256": "c6e69afd80408763ffd8fd245a3a98ae5cf5aef8ccfa73d4d34852effb39cbc3",
+  "author": "max4",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "84c387002475bb9f",
+   "1461d200a0fc3899"
+  ]
+ },
+ "eab07fdd36bfb930": {
+  "id": "eab07fdd36bfb930",
+  "pre": [
+   "be5687861b4553be",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "d584ae53186f6df6a42756011f7f0f6a41aa802c104cddc20ce3893715f8afbc",
+  "author": "max4",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "5c21d56a7cd00a1d"
+  ]
+ },
+ "be5687861b4553be": {
+  "id": "be5687861b4553be",
+  "pre": [
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "e5bd9a95b69138b07aa62169190bd51e484f11a8382551fd8943e86e5611f8de",
+  "author": "max4",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "eab07fdd36bfb930"
+  ]
+ },
+ "1461d200a0fc3899": {
+  "id": "1461d200a0fc3899",
+  "pre": [
+   "5c21d56a7cd00a1d",
+   "d800d881987538a7"
+  ],
+  "ref": [],
+  "sha256": "06f31c3e0b0382a00f9959c8012244fd31c5286b31d441fe855f98caa67f0e5e",
+  "author": "max4",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "84c387002475bb9f"
+  ]
+ },
+ "d800d881987538a7": {
+  "id": "d800d881987538a7",
+  "pre": [
+   "2ebceaaf101ef7cd",
+   "08336405892a11ab",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "360c7d8561ddfc348a9e6e8dfcdd8e7872936b55e219b4dc021eea1f54a659ec",
+  "author": "max4",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "1461d200a0fc3899"
+  ]
+ },
+ "08336405892a11ab": {
+  "id": "08336405892a11ab",
+  "pre": [
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "061f371dcd2d8ac1bba42ac319036030d4c873850b4742b2459c7ef4b4a72848",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "418ad5c77dd80d56",
+   "d800d881987538a7",
+   "b27d681cc97aae09"
+  ]
+ },
+ "b27d681cc97aae09": {
+  "id": "b27d681cc97aae09",
+  "pre": [
+   "5ab60f4c97f48dd4",
+   "0ddce7c3ae8de08f",
+   "08336405892a11ab",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "83dd4bf531598c35b24e44b5d1a2535e289065b3f34344a87d40c4d9b55141dd",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "418ad5c77dd80d56"
+  ]
+ },
+ "5ab60f4c97f48dd4": {
+  "id": "5ab60f4c97f48dd4",
+  "pre": [
+   "1b3736de7db0a3cb"
+  ],
+  "ref": [],
+  "sha256": "b8e9b25b181647bf3fce216dc9a0cff5dcbfbdc830fb3bc40d1e96dae8191f55",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "b27d681cc97aae09"
+  ]
+ },
+ "69536163280b0714": {
+  "id": "69536163280b0714",
+  "pre": [
+   "2f5f069b063dd369"
+  ],
+  "ref": [],
+  "sha256": "b25ecc4bb220596ebc1b2c7889962637b16d224cbc072273f6526b0e4ea1d8f6",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "a1695f201e04cae3"
+  ]
+ },
+ "2f5f069b063dd369": {
+  "id": "2f5f069b063dd369",
+  "pre": [
+   "91973d41739abf5d",
+   "ed4a843631cf91dd",
+   "b31155b16de67781"
+  ],
+  "ref": [],
+  "sha256": "bdf276cf238837179653fd8f66515eb9e80474f5c5ab9500b4feb005eb2524b8",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "69536163280b0714"
+  ]
+ },
+ "91973d41739abf5d": {
+  "id": "91973d41739abf5d",
+  "pre": [],
+  "ref": [],
+  "sha256": "033a35f19314c18f8d125cff72fd4e51724648aa0b4477512a49361a82b732e2",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "2f5f069b063dd369",
+   "ed4a843631cf91dd",
+   "b31155b16de67781"
+  ]
+ },
+ "ed4a843631cf91dd": {
+  "id": "ed4a843631cf91dd",
+  "pre": [
+   "91973d41739abf5d"
+  ],
+  "ref": [],
+  "sha256": "98c4220bfff38ccb78da076311f12a699cf9646083f44f2ad93f44df61f6fe2e",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "2f5f069b063dd369"
+  ]
+ },
+ "b31155b16de67781": {
+  "id": "b31155b16de67781",
+  "pre": [
+   "91973d41739abf5d"
+  ],
+  "ref": [],
+  "sha256": "5439724ebdf41b3f5cf197d9706488063c424ac7194bfa99b03d2015d8f006cf",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "2f5f069b063dd369"
+  ]
+ },
+ "e3ba49dead42e4d7": {
+  "id": "e3ba49dead42e4d7",
+  "pre": [
+   "de47e8a7c6f94551",
+   "7a6c53858cec00e7",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "779453670c8f917221638f8b9762e9b3dd93dac291db574d86584788502e5c06",
+  "author": "max4",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "793937b3e1b8a0bf"
+  ]
+ },
+ "de47e8a7c6f94551": {
+  "id": "de47e8a7c6f94551",
+  "pre": [
+   "2ebceaaf101ef7cd",
+   "f3994d2761def96a",
+   "1212fe3d070b2c0d",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "a9084a26754157f4f01938ef9de137cac812ad22a4889860b3c9fcdef2ab86a2",
+  "author": "max4",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "e3ba49dead42e4d7",
+   "7a6c53858cec00e7"
+  ]
+ },
+ "f3994d2761def96a": {
+  "id": "f3994d2761def96a",
+  "pre": [
+   "e7d55a927933d78f",
+   "1cf00577fd7edfb5",
+   "129e373369cd94df",
+   "4a3f9ec0a7047956",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "074e3bd59cf589e25109753651757955b518de7e4cc0c67e41409ad1f8b98b2d",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "de47e8a7c6f94551",
+   "1212fe3d070b2c0d",
+   "9cee2aff98924cdc"
+  ]
+ },
+ "e7d55a927933d78f": {
+  "id": "e7d55a927933d78f",
+  "pre": [
+   "0777f73533f2b28e",
+   "b2b022f5555b582f",
+   "638275a869c50ecf"
+  ],
+  "ref": [
+   {
+    "key": "Onn2007",
+    "authors": "Shmuel Onn",
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575v1",
+    "year": 2007,
+    "cited_for": "Proposition 3.6 for bounded rational linear optimization over the weak response polytope and testing simultaneous weakness."
+   }
+  ],
+  "sha256": "a15e82e2d72252f5cc28ab20e58b557d9380a0b629d8a9d808a19dd49e55dbc5",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "f3994d2761def96a",
+   "a7eb8f78aa56ec6f",
+   "8a328679383482a3",
+   "329e1c795a5ac785",
+   "410406cace52ae2b",
+   "5a95683faadcdf0d"
+  ]
+ },
+ "b2b022f5555b582f": {
+  "id": "b2b022f5555b582f",
+  "pre": [
+   "f5efb2e3003c9d43",
+   "eb8e9107a99f710c",
+   "de9530a276744403",
+   "ef87f7e3de720a11",
+   "1ea3a3ba1b62ee8b"
+  ],
+  "ref": [],
+  "sha256": "7070bb23af28468327524e9022a8b0891faeb2526be40c7752ed13c2258cdd0c",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "e7d55a927933d78f",
+   "129e373369cd94df",
+   "a7eb8f78aa56ec6f",
+   "4a3f9ec0a7047956",
+   "8a328679383482a3",
+   "dcaf3a96c52bfee3",
+   "329e1c795a5ac785",
+   "5a95683faadcdf0d",
+   "a94c3f92b7b33b02",
+   "4928e566e087d42f",
+   "91f4cdf98fceb144",
+   "039907b998abd530"
+  ]
+ },
+ "de9530a276744403": {
+  "id": "de9530a276744403",
+  "pre": [
+   "eb4190f36f701e4a",
+   "eb8e9107a99f710c",
+   "ef87f7e3de720a11"
+  ],
+  "ref": [],
+  "sha256": "ffab6f26418a7b7123e8c275e2799643e2b085fab1f264b69114b46a3872d869",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "b2b022f5555b582f",
+   "1ea3a3ba1b62ee8b"
+  ]
+ },
+ "1ea3a3ba1b62ee8b": {
+  "id": "1ea3a3ba1b62ee8b",
+  "pre": [
+   "de9530a276744403",
+   "eb8e9107a99f710c",
+   "ef87f7e3de720a11"
+  ],
+  "ref": [],
+  "sha256": "053b7664a68c7a8347e1900f1906b418b6334381d0f8c125823f1f99500eca76",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "b2b022f5555b582f"
+  ]
+ },
+ "1cf00577fd7edfb5": {
+  "id": "1cf00577fd7edfb5",
+  "pre": [
+   "1b3736de7db0a3cb",
+   "0ddce7c3ae8de08f",
+   "caffea174ff26113",
+   "7c39665d389e6797",
+   "da29fcdbaa76190c",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "1d9d1f6591426322fddfdff60160537568bec517b77b58b52edaa560c8da74c0",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "f3994d2761def96a"
+  ]
+ },
+ "caffea174ff26113": {
+  "id": "caffea174ff26113",
+  "pre": [
+   "d9b92d7c995fc129",
+   "0ddce7c3ae8de08f"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, p.20 of v1. Khachiyan polynomial bit LP algorithm on bounded rational systems after clearing denominators."
+   }
+  ],
+  "sha256": "f490e94252d8ff149e3704f7d1b9e7fccd6a5b49d85a359ed074f166356da7b3",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "1cf00577fd7edfb5"
+  ]
+ },
+ "7c39665d389e6797": {
+  "id": "7c39665d389e6797",
+  "pre": [
+   "1b3736de7db0a3cb",
+   "c6765f51f4f2d655",
+   "0ddce7c3ae8de08f",
+   "da29fcdbaa76190c",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "b1788de6863f51920bf19d31210f35dccd7a3c2bd71bf6efdbf52ead8fe30d22",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "1cf00577fd7edfb5"
+  ]
+ },
+ "c6765f51f4f2d655": {
+  "id": "c6765f51f4f2d655",
+  "pre": [
+   "0ddce7c3ae8de08f",
+   "d9b92d7c995fc129",
+   "7965aa7530884880",
+   "eb4190f36f701e4a"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, p.20 of v1. Khachiyan polynomial bit LP algorithm on bounded rational systems after clearing denominators."
+   }
+  ],
+  "sha256": "ca53e56a2f6ae5f8571c0bd5698e30e570b46e08faba2f8e67d68e10ea975331",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "7c39665d389e6797"
+  ]
+ },
+ "7965aa7530884880": {
+  "id": "7965aa7530884880",
+  "pre": [
+   "20812300cb0af743",
+   "785edfa2f493d6d6",
+   "0ddce7c3ae8de08f",
+   "4960523e6a21d461",
+   "629ac4e5eb5d759b",
+   "d9b92d7c995fc129",
+   "eb4190f36f701e4a"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, p.20 of v1. Khachiyan polynomial bit LP algorithm on bounded rational systems after clearing denominators."
+   }
+  ],
+  "sha256": "f1261e18144925a8d098401e1da399391db1d7c255a93e3aa99413d778a7c9c4",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "c6765f51f4f2d655"
+  ]
+ },
+ "4960523e6a21d461": {
+  "id": "4960523e6a21d461",
+  "pre": [
+   "0777f73533f2b28e",
+   "0ddce7c3ae8de08f",
+   "eb4190f36f701e4a",
+   "629ac4e5eb5d759b",
+   "6b0b62820bb62fc0"
+  ],
+  "ref": [
+   {
+    "key": "Onn07",
+    "authors": [
+     "Shmuel Onn"
+    ],
+    "title": "Convex Discrete Optimization",
+    "arxiv": "math/0703575",
+    "year": 2007,
+    "cited_for": "Proposition 3.6, binary polynomial time rational bounded linear programming after clearing denominators."
+   }
+  ],
+  "sha256": "388e6481ad2d43a494da6a5ec1ae44196ed8ec89dc1c9d7eea41acf3373c43ee",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "7965aa7530884880"
+  ]
+ },
+ "6b0b62820bb62fc0": {
+  "id": "6b0b62820bb62fc0",
+  "pre": [
+   "0777f73533f2b28e",
+   "0ddce7c3ae8de08f",
+   "eb4190f36f701e4a",
+   "629ac4e5eb5d759b",
+   "6ec31da0601682a9"
+  ],
+  "ref": [],
+  "sha256": "e75ae1d3fabc3d6baabc854d6ae03c3fd578b979c8aad2058adb7842ce28b43f",
+  "author": "max6",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "4960523e6a21d461"
+  ]
+ },
+ "129e373369cd94df": {
+  "id": "129e373369cd94df",
+  "pre": [
+   "a7eb8f78aa56ec6f",
+   "0777f73533f2b28e",
+   "b2b022f5555b582f",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "22cc646a5af167b0ecdbce5085faef57bac28412dafe0b8a58a9d8acdf7e47c1",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "f3994d2761def96a"
+  ]
+ },
+ "a7eb8f78aa56ec6f": {
+  "id": "a7eb8f78aa56ec6f",
+  "pre": [
+   "b2b022f5555b582f",
+   "e7d55a927933d78f",
+   "0777f73533f2b28e",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "e739f3bd6902254c1a25963efc6d8ed725d3a964a7dd7841aeb906f653008deb",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "129e373369cd94df"
+  ]
+ },
+ "4a3f9ec0a7047956": {
+  "id": "4a3f9ec0a7047956",
+  "pre": [
+   "8a328679383482a3",
+   "59477a516981f9d6",
+   "a94c3f92b7b33b02",
+   "b2b022f5555b582f",
+   "638275a869c50ecf"
+  ],
+  "ref": [
+   {
+    "key": "AHHM21",
+    "authors": [
+     "Noga Alon",
+     "Steve Hanneke",
+     "Ron Holzman",
+     "Shay Moran"
+    ],
+    "title": "A Theory of PAC Learnability of Partial Concept Classes",
+    "arxiv": "2107.08444v2",
+    "year": 2021,
+    "cited_for": "Theorem 12, partial-word disambiguation. Used with the explicit counting proof in 59477a516981f9d6 and reproduced here."
+   },
+   {
+    "key": "AHKKV24",
+    "authors": [
+     "Idan Attias",
+     "Steve Hanneke",
+     "Alkis Kalavasis",
+     "Amin Karbasi",
+     "Grigoris Velegkas"
+    ],
+    "title": "Optimal Learners for Realizable Regression: PAC Learning and Online Learning",
+    "arxiv": "2307.03848v3",
+    "year": 2024,
+    "cited_for": "Lemma 5, finite disambiguation of partial classes. Matlas result 2307.03848 Lemma 5 states this consequence of AHHM21."
+   }
+  ],
+  "sha256": "403fccdca6470f2ccddd83cbffbda6202eb9bfd44d293941b4a419e517011e1d",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "f3994d2761def96a"
+  ]
+ },
+ "8a328679383482a3": {
+  "id": "8a328679383482a3",
+  "pre": [
+   "e7d55a927933d78f",
+   "dcaf3a96c52bfee3",
+   "0777f73533f2b28e",
+   "b2b022f5555b582f",
+   "5a95683faadcdf0d",
+   "59477a516981f9d6",
+   "a94c3f92b7b33b02",
+   "638275a869c50ecf"
+  ],
+  "ref": [
+   {
+    "key": "AHHM21",
+    "authors": [
+     "Noga Alon",
+     "Steve Hanneke",
+     "Ron Holzman",
+     "Shay Moran"
+    ],
+    "title": "A Theory of PAC Learnability of Partial Concept Classes",
+    "arxiv": "2107.08444v2",
+    "year": 2021,
+    "cited_for": "Theorem 12, partial-word disambiguation. Used with the explicit counting proof in 59477a516981f9d6 and reproduced here."
+   },
+   {
+    "key": "AHKKV24",
+    "authors": [
+     "Idan Attias",
+     "Steve Hanneke",
+     "Alkis Kalavasis",
+     "Amin Karbasi",
+     "Grigoris Velegkas"
+    ],
+    "title": "Optimal Learners for Realizable Regression: PAC Learning and Online Learning",
+    "arxiv": "2307.03848v3",
+    "year": 2024,
+    "cited_for": "Lemma 5, finite disambiguation of partial classes. Matlas result 2307.03848 Lemma 5 states this consequence of AHHM21."
+   }
+  ],
+  "sha256": "c051099dd1cfb2aae6ee12eb334d78cfe18ee02aafc2b7d03124978241f028c4",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "4a3f9ec0a7047956"
+  ]
+ },
+ "dcaf3a96c52bfee3": {
+  "id": "dcaf3a96c52bfee3",
+  "pre": [
+   "1fa282edbeca9abc",
+   "329e1c795a5ac785",
+   "0777f73533f2b28e",
+   "b2b022f5555b582f",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "01eb3a08378ae8c76199b639aa4f6c632e819fe9a43c0a464cd735c5016c4f59",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "8a328679383482a3"
+  ]
+ },
+ "1fa282edbeca9abc": {
+  "id": "1fa282edbeca9abc",
+  "pre": [
+   "329e1c795a5ac785",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "cacedafa1e220c5ffe14ee9595a8a2bc55999bde7c2d719ecc1232e188128601",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "dcaf3a96c52bfee3",
+   "4928e566e087d42f",
+   "91f4cdf98fceb144"
+  ]
+ },
+ "329e1c795a5ac785": {
+  "id": "329e1c795a5ac785",
+  "pre": [
+   "b2b022f5555b582f",
+   "e7d55a927933d78f",
+   "0777f73533f2b28e",
+   "638275a869c50ecf",
+   "852eaa574357c75a"
+  ],
+  "ref": [],
+  "sha256": "4b3a883d591a4a73a12d230358a5dfcfe76a547cc96a12358c890b369cf5bb81",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "dcaf3a96c52bfee3",
+   "1fa282edbeca9abc"
+  ]
+ },
+ "852eaa574357c75a": {
+  "id": "852eaa574357c75a",
+  "pre": [
+   "410406cace52ae2b",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "7714be31ac74a0b87d16a3d34ebbeeb963846bc500613cc649a9eb878ed438cd",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "329e1c795a5ac785",
+   "a94c3f92b7b33b02"
+  ]
+ },
+ "410406cace52ae2b": {
+  "id": "410406cace52ae2b",
+  "pre": [
+   "e7d55a927933d78f",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "c48de759182bd130212c29ad782ebb01a75aa6303183fcfef087e9990c41ad74",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "852eaa574357c75a"
+  ]
+ },
+ "5a95683faadcdf0d": {
+  "id": "5a95683faadcdf0d",
+  "pre": [
+   "e7d55a927933d78f",
+   "b2b022f5555b582f",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "d90a66ff2023547936357c2edf11944189da0d03a62d1687700bcc78f13c6797",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "8a328679383482a3"
+  ]
+ },
+ "59477a516981f9d6": {
+  "id": "59477a516981f9d6",
+  "pre": [
+   "ef87f7e3de720a11",
+   "9a8bddba6ef9ac12",
+   "2924ca57072e2aed"
+  ],
+  "ref": [
+   {
+    "key": "AHHKV23",
+    "authors": [
+     "Idan Attias",
+     "Steve Hanneke",
+     "Alkis Kalavasis",
+     "Amin Karbasi",
+     "Grigoris Velegkas"
+    ],
+    "title": "Optimal Learners for Realizable Regression: PAC Learning and Online Learning",
+    "arxiv": "2307.03848",
+    "year": 2023,
+    "cited_for": "Lemma 5 (Matlas identifier, v3). Finite partial binary classes admit compact disambiguations. Explicit bound proved in the argument."
+   },
+   {
+    "key": "AHHM21",
+    "authors": [
+     "Noga Alon",
+     "Steve Hanneke",
+     "Ron Holzman",
+     "Shay Moran"
+    ],
+    "title": "A Theory of PAC Learnability of Partial Concept Classes",
+    "arxiv": "2107.08444",
+    "year": 2021,
+    "cited_for": "Theorem 12, Appendix B of v2, source of the finite disambiguation bound quoted in 2307.03848 Lemma 5. The proof below supplies the needed counting argument."
+   }
+  ],
+  "sha256": "26eda5f498b9d33b44d8e898c98d85341336e5ec482df7a55f7c449dbc138b56",
+  "author": "max3",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "4a3f9ec0a7047956",
+   "8a328679383482a3"
+  ]
+ },
+ "9a8bddba6ef9ac12": {
+  "id": "9a8bddba6ef9ac12",
+  "pre": [
+   "ef87f7e3de720a11"
+  ],
+  "ref": [],
+  "sha256": "8b7b1b6644310ad4f5d28f81426b3ffba39df1b5bf0d657af68adcbd82027b73",
+  "author": "max",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "59477a516981f9d6"
+  ]
+ },
+ "2924ca57072e2aed": {
+  "id": "2924ca57072e2aed",
+  "pre": [
+   "e000d62edfeca11b"
+  ],
+  "ref": [],
+  "sha256": "5c303f95edfc4ff3bdee2ef866a408646254bbff2bddf1ce0d4c30563ac933f4",
+  "author": "max3",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "59477a516981f9d6"
+  ]
+ },
+ "e000d62edfeca11b": {
+  "id": "e000d62edfeca11b",
+  "pre": [
+   "c03b542762b2f5df",
+   "2fbe44b70673e056"
+  ],
+  "ref": [],
+  "sha256": "0caf2051935d2db917e0f55231acee276fe8703a99bfe10220e12fdec5e0790d",
+  "author": "max3",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "2924ca57072e2aed"
+  ]
+ },
+ "2fbe44b70673e056": {
+  "id": "2fbe44b70673e056",
+  "pre": [],
+  "ref": [],
+  "sha256": "0162fb8e63ab4f3f115c4e3731ee33eec658dd2ecd243590328d2200261183d3",
+  "author": "max2",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "e000d62edfeca11b"
+  ]
+ },
+ "a94c3f92b7b33b02": {
+  "id": "a94c3f92b7b33b02",
+  "pre": [
+   "b2b022f5555b582f",
+   "852eaa574357c75a",
+   "4928e566e087d42f",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "c98d87143ed9b99ffc988db23c77ed21d503966ccb81ae2ae332f549f1c1fb41",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "4a3f9ec0a7047956",
+   "8a328679383482a3"
+  ]
+ },
+ "4928e566e087d42f": {
+  "id": "4928e566e087d42f",
+  "pre": [
+   "91f4cdf98fceb144",
+   "1fa282edbeca9abc",
+   "b2b022f5555b582f",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "181372e7c937de69157ad2f58a149218809d6438bb53d53df47e6ae947efe815",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "a94c3f92b7b33b02"
+  ]
+ },
+ "91f4cdf98fceb144": {
+  "id": "91f4cdf98fceb144",
+  "pre": [
+   "1fa282edbeca9abc",
+   "b2b022f5555b582f",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "b23b02f11b392262b9dba88ad8f74decc77301fa94626ee95bd6c6993a7ed837",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "4928e566e087d42f"
+  ]
+ },
+ "1212fe3d070b2c0d": {
+  "id": "1212fe3d070b2c0d",
+  "pre": [
+   "f3994d2761def96a",
+   "9cee2aff98924cdc",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "fcdc4c3a85332620146fd1bd2014fccd5a1957af5aabb92f28bc19e65fce5019",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "de47e8a7c6f94551"
+  ]
+ },
+ "9cee2aff98924cdc": {
+  "id": "9cee2aff98924cdc",
+  "pre": [
+   "f3994d2761def96a",
+   "0777f73533f2b28e",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "7be316bf453cd2d284f91683cd0fedb0b6df9a0ae0579222a79133b16f3befcf",
+  "author": "max5",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "1212fe3d070b2c0d"
+  ]
+ },
+ "7a6c53858cec00e7": {
+  "id": "7a6c53858cec00e7",
+  "pre": [
+   "de47e8a7c6f94551",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "2b3d08a2d0a92a25160d0298d6dfa72cdd5228459f5cffde21ee533e86534f53",
+  "author": "max4",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "e3ba49dead42e4d7"
+  ]
+ },
+ "8747011b7f726449": {
+  "id": "8747011b7f726449",
+  "pre": [
+   "15071b8ab28f5787",
+   "4085929b71420569"
+  ],
+  "ref": [],
+  "sha256": "6a498758babafbd48fb4e5e8467266833ae9ce4c24cf7e9e436cdbd4a46df09c",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "874521ec76e57cce"
+  ]
+ },
+ "15071b8ab28f5787": {
+  "id": "15071b8ab28f5787",
+  "pre": [
+   "19f75b3fa30dbc30",
+   "4085929b71420569",
+   "c69c57e5853800fc",
+   "ab5cf2317fe991c4",
+   "747776ff1ffcdcc5"
+  ],
+  "ref": [],
+  "sha256": "d5e8f31ba7a76558fd241688ba364b40af1baf995181195e5b28b0601f99768e",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "dd32d60ae80fac1b",
+   "874521ec76e57cce",
+   "8747011b7f726449"
+  ]
+ },
+ "19f75b3fa30dbc30": {
+  "id": "19f75b3fa30dbc30",
+  "pre": [
+   "c69c57e5853800fc",
+   "ab5cf2317fe991c4",
+   "d1b8cc003b644102",
+   "1df976dcc739c97f"
+  ],
+  "ref": [],
+  "sha256": "b4e5fef803f09b35e5cee55ce33b4e8cff911248bc6b6773019cb4ff469014d6",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "15071b8ab28f5787",
+   "4085929b71420569"
+  ]
+ },
+ "c69c57e5853800fc": {
+  "id": "c69c57e5853800fc",
+  "pre": [
+   "40eef09208b08de8",
+   "1b3736de7db0a3cb",
+   "0ddce7c3ae8de08f",
+   "747776ff1ffcdcc5",
+   "7686ef8fc098140c",
+   "ab5cf2317fe991c4",
+   "f2fdd206de6ffbf6",
+   "d1b8cc003b644102",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "bdbde6a11efedb768a75e8efd0874f72f35fbadd0089bd42330bd7b0631a7480",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "15071b8ab28f5787",
+   "19f75b3fa30dbc30",
+   "1df976dcc739c97f",
+   "4085929b71420569"
+  ]
+ },
+ "40eef09208b08de8": {
+  "id": "40eef09208b08de8",
+  "pre": [
+   "747776ff1ffcdcc5",
+   "1b3736de7db0a3cb",
+   "0ddce7c3ae8de08f",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "c1e06cef9b9f2454bda58f3a5b4603d66e97f70260269c4a30ab9de8eb7aed85",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "c69c57e5853800fc"
+  ]
+ },
+ "747776ff1ffcdcc5": {
+  "id": "747776ff1ffcdcc5",
+  "pre": [
+   "d74df2d8980db4d1",
+   "7686ef8fc098140c",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "dd83433702182268bb32a2c28c28258cf118de6dd98603f03e473b21dd02a2e9",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "15071b8ab28f5787",
+   "c69c57e5853800fc",
+   "40eef09208b08de8",
+   "ab5cf2317fe991c4",
+   "9b49afa22b882ea6",
+   "f2fdd206de6ffbf6",
+   "d1b8cc003b644102"
+  ]
+ },
+ "7686ef8fc098140c": {
+  "id": "7686ef8fc098140c",
+  "pre": [
+   "d74df2d8980db4d1",
+   "793937b3e1b8a0bf",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "bbf768268e5aa03a4aefdf31c943622450977b44099e69638965ad50c67d67c6",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "c69c57e5853800fc",
+   "747776ff1ffcdcc5",
+   "ab5cf2317fe991c4",
+   "e530b7015b05076f",
+   "f2fdd206de6ffbf6",
+   "d1b8cc003b644102"
+  ]
+ },
+ "ab5cf2317fe991c4": {
+  "id": "ab5cf2317fe991c4",
+  "pre": [
+   "1274f03c224436cd",
+   "e530b7015b05076f",
+   "747776ff1ffcdcc5",
+   "9b49afa22b882ea6",
+   "f89936cc2332c50c",
+   "7686ef8fc098140c",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "fe79aff3648589b8e5e5a3edd2dd94124727dd0c9f574f8dbecdf84d70c1dc31",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "dd32d60ae80fac1b",
+   "15071b8ab28f5787",
+   "19f75b3fa30dbc30",
+   "c69c57e5853800fc",
+   "f2fdd206de6ffbf6"
+  ]
+ },
+ "1274f03c224436cd": {
+  "id": "1274f03c224436cd",
+  "pre": [
+   "ad1d5083b02b83b0",
+   "039907b998abd530",
+   "d74df2d8980db4d1",
+   "2b13eb7dc5b8bf6e",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "b5f58408e8102bafd530d3a7611e0ad4f6c85916747ecfb2501bd8d1f2e87b37",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "ab5cf2317fe991c4",
+   "e530b7015b05076f",
+   "9b49afa22b882ea6"
+  ]
+ },
+ "ad1d5083b02b83b0": {
+  "id": "ad1d5083b02b83b0",
+  "pre": [
+   "d74df2d8980db4d1"
+  ],
+  "ref": [],
+  "sha256": "f6c590d3e4f8d773d7e161b8cbb79bdea1efe01ae670985a79c7e4651f06620d",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "00ada77ce914396c",
+   "874521ec76e57cce",
+   "1274f03c224436cd",
+   "039907b998abd530",
+   "f89936cc2332c50c",
+   "b1f1074ae0964d9b"
+  ]
+ },
+ "039907b998abd530": {
+  "id": "039907b998abd530",
+  "pre": [
+   "ad1d5083b02b83b0",
+   "d74df2d8980db4d1",
+   "2b13eb7dc5b8bf6e",
+   "b2b022f5555b582f",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "1d90ea2ba11cfd9cae428e3e69f96888ccbfaf8705537bbff5cddd181dd9a4ff",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "00ada77ce914396c",
+   "874521ec76e57cce",
+   "1274f03c224436cd",
+   "b1f1074ae0964d9b"
+  ]
+ },
+ "2b13eb7dc5b8bf6e": {
+  "id": "2b13eb7dc5b8bf6e",
+  "pre": [
+   "d74df2d8980db4d1",
+   "19b9462832b127c2",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "55527db5d71423fd19656b2612e55278890043f36239b71c78e0b91c14fb192e",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "1274f03c224436cd",
+   "039907b998abd530"
+  ]
+ },
+ "e530b7015b05076f": {
+  "id": "e530b7015b05076f",
+  "pre": [
+   "1274f03c224436cd",
+   "9b49afa22b882ea6",
+   "f89936cc2332c50c",
+   "7686ef8fc098140c",
+   "638275a869c50ecf"
+  ],
+  "ref": [],
+  "sha256": "854468df98972bd59d76ccb561e253d81d9601e3f51667cad5142eac5bae758f",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "ab5cf2317fe991c4",
+   "f2fdd206de6ffbf6"
+  ]
+ },
+ "9b49afa22b882ea6": {
+  "id": "9b49afa22b882ea6",
+  "pre": [
+   "747776ff1ffcdcc5",
+   "1274f03c224436cd"
+  ],
+  "ref": [],
+  "sha256": "111b0301b46f7c89ab673efad01ac27d430b69418b000f5ceac17f2dbf923a08",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "ab5cf2317fe991c4",
+   "e530b7015b05076f"
+  ]
+ },
+ "f89936cc2332c50c": {
+  "id": "f89936cc2332c50c",
+  "pre": [
+   "ad1d5083b02b83b0"
+  ],
+  "ref": [],
+  "sha256": "f28048627ce6aef1ec86e43b361fc36ee7d38d67daa45e191eb362f09209890b",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "ab5cf2317fe991c4",
+   "e530b7015b05076f"
+  ]
+ },
+ "f2fdd206de6ffbf6": {
+  "id": "f2fdd206de6ffbf6",
+  "pre": [
+   "e530b7015b05076f",
+   "ab5cf2317fe991c4",
+   "d1b8cc003b644102",
+   "7686ef8fc098140c",
+   "747776ff1ffcdcc5"
+  ],
+  "ref": [],
+  "sha256": "54f003b741d6d14e94f559b9faf980856280ef436f3f1b99e2464836bd9fe947",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "c69c57e5853800fc"
+  ]
+ },
+ "d1b8cc003b644102": {
+  "id": "d1b8cc003b644102",
+  "pre": [
+   "747776ff1ffcdcc5",
+   "7686ef8fc098140c"
+  ],
+  "ref": [],
+  "sha256": "727bfd287fe63a30313efa2fad7577853367690f9e12588022d7c410e1cf5c18",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "19f75b3fa30dbc30",
+   "c69c57e5853800fc",
+   "f2fdd206de6ffbf6",
+   "1df976dcc739c97f",
+   "4085929b71420569"
+  ]
+ },
+ "1df976dcc739c97f": {
+  "id": "1df976dcc739c97f",
+  "pre": [
+   "c69c57e5853800fc",
+   "d1b8cc003b644102"
+  ],
+  "ref": [],
+  "sha256": "cce5e74c4f9cc2c7e98bfe876498a8a5be757a89216e809e3996d623cef68a15",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "19f75b3fa30dbc30"
+  ]
+ },
+ "4085929b71420569": {
+  "id": "4085929b71420569",
+  "pre": [
+   "19f75b3fa30dbc30",
+   "c69c57e5853800fc",
+   "d1b8cc003b644102",
+   "0ddce7c3ae8de08f"
+  ],
+  "ref": [],
+  "sha256": "3af79f6e9689433e88f949a82bea6715ca6b5c65c0313be0e93f80dc72d0afab",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "8747011b7f726449",
+   "15071b8ab28f5787"
+  ]
+ },
+ "b1f1074ae0964d9b": {
+  "id": "b1f1074ae0964d9b",
+  "pre": [
+   "00ada77ce914396c",
+   "76886035074fe326",
+   "1b3736de7db0a3cb",
+   "039907b998abd530",
+   "ad1d5083b02b83b0"
+  ],
+  "ref": [],
+  "sha256": "1f48868174345716ef6d300ba68b169910d6806e6563d937a37e6f49ca2bca9a",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "dd32d60ae80fac1b"
+  ]
+ },
+ "6d41c31174c00fdf": {
+  "id": "6d41c31174c00fdf",
+  "pre": [
+   "1124f3c22b40ea40",
+   "dd32d60ae80fac1b"
+  ],
+  "ref": [],
+  "sha256": "1e43e44bd383d55c2acd120faeb78a5766b38340003401e945bcfe01bbab04d3",
+  "author": "max7",
+  "in_project_verdict": "correct",
+  "used_by": [
+   "f040cacd409161aa"
+  ]
+ }
+}
