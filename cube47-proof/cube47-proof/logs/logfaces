@@ -1,0 +1,66 @@
+2000 t 5.42516 c 693173 nodes 161618 pairs 1093 blocked 3 unk 0
+2250 t 5.49589 c 701436 nodes 163448 pairs 1185 blocked 3 unk 0
+3750 t 6.01636 c 752156 nodes 177601 pairs 1641 blocked 3 unk 0
+4000 t 6.11265 c 758824 nodes 179537 pairs 1830 blocked 3 unk 0
+4250 t 6.21006 c 764598 nodes 181588 pairs 2006 blocked 3 unk 0
+4500 t 6.25352 c 767156 nodes 182555 pairs 2052 blocked 3 unk 0
+4750 t 6.25812 c 767290 nodes 182598 pairs 2072 blocked 3 unk 0
+5000 t 6.26665 c 767507 nodes 182652 pairs 2100 blocked 3 unk 0
+6000 t 6.27637 c 767942 nodes 182805 pairs 2147 blocked 3 unk 0
+6250 t 6.32238 c 774313 nodes 184403 pairs 2175 blocked 3 unk 0
+6500 t 6.33094 c 774706 nodes 184519 pairs 2190 blocked 3 unk 0
+6750 t 6.34401 c 775384 nodes 184725 pairs 2218 blocked 3 unk 0
+7000 t 6.34657 c 775389 nodes 184725 pairs 2223 blocked 3 unk 0
+7250 t 6.35005 c 775407 nodes 184725 pairs 2241 blocked 3 unk 0
+7500 t 6.35789 c 775858 nodes 184828 pairs 2247 blocked 3 unk 0
+8000 t 6.36289 c 776044 nodes 184885 pairs 2248 blocked 3 unk 0
+8250 t 6.36829 c 776187 nodes 184919 pairs 2254 blocked 3 unk 0
+8500 t 6.37067 c 776189 nodes 184919 pairs 2256 blocked 3 unk 0
+8750 t 6.37326 c 776189 nodes 184919 pairs 2256 blocked 3 unk 0
+9000 t 6.37557 c 776189 nodes 184919 pairs 2256 blocked 3 unk 0
+17 : 5290 residual 0
+9152 t 6.37692 c 776189 nodes 184919 pairs 2256 blocked 3 unk 0
+750 t 31.4252 c 1793310 nodes 512035 pairs 81158 blocked 7 unk 6
+1500 t 70.1963 c 4992910 nodes 1339329 pairs 131886 blocked 20 unk 14
+1750 t 76.9025 c 5395651 nodes 1429982 pairs 221727 blocked 20 unk 14
+3000 t 82.5202 c 5695850 nodes 1499276 pairs 294634 blocked 20 unk 14
+3250 t 87.153 c 5910998 nodes 1547479 pairs 365521 blocked 20 unk 14
+3500 t 87.7381 c 5940232 nodes 1552806 pairs 375944 blocked 20 unk 14
+5250 t 88.2435 c 5965289 nodes 1556713 pairs 387975 blocked 20 unk 14
+5500 t 88.6347 c 5990211 nodes 1562755 pairs 392821 blocked 20 unk 14
+5750 t 88.9812 c 6004878 nodes 1563140 pairs 406386 blocked 20 unk 14
+7750 t 88.9876 c 6005115 nodes 1563140 pairs 406623 blocked 20 unk 14
+16 : 2301 residual 14
+9152 t 88.9935 c 6005345 nodes 1563140 pairs 406853 blocked 20 unk 14
+16 : 1 residual 0
+9152 t 6.97867 c 471348 nodes 120537 pairs 2549 blocked 0 unk 0
+16 : 1 residual 0
+9152 t 1.52183 c 57655 nodes 15191 pairs 2651 blocked 0 unk 0
+16 : 1 residual 0
+9152 t 1.43799 c 58659 nodes 15563 pairs 2651 blocked 0 unk 0
+16 : 1 residual 0
+9152 t 0.751193 c 54965 nodes 13172 pairs 840 blocked 0 unk 0
+16 : 1 residual 0
+9152 t 0.722907 c 54093 nodes 12869 pairs 840 blocked 0 unk 0
+16 : 1 residual 0
+9152 t 1.43266 c 115996 nodes 31196 pairs 590 blocked 0 unk 0
+16 : 1 residual 0
+9152 t 3.48051 c 343268 nodes 86239 pairs 814 blocked 0 unk 0
+16 : 1 residual 0
+9152 t 2.5423 c 245060 nodes 60015 pairs 796 blocked 0 unk 0
+16 : 1 residual 0
+9152 t 2.61024 c 242491 nodes 58982 pairs 796 blocked 0 unk 0
+16 : 1 residual 1
+9152 t 2.24219 c 246605 nodes 56249 pairs 414 blocked 2 unk 1
+16 : 1 residual 0
+9152 t 3.25076 c 331451 nodes 77115 pairs 736 blocked 0 unk 0
+16 : 1 residual 0
+9152 t 1.87939 c 199205 nodes 51440 pairs 645 blocked 0 unk 0
+16 : 1 residual 1
+9152 t 2.63555 c 232997 nodes 58160 pairs 1922 blocked 1 unk 1
+16 : 1 residual 0
+9152 t 2.53272 c 233700 nodes 57330 pairs 659 blocked 0 unk 0
+16 : 1 residual 0
+9152 t 2.45754 c 235021 nodes 57728 pairs 794 blocked 0 unk 0
+16 : 1 residual 0
+9152 t 2.03714 c 225303 nodes 57496 pairs 657 blocked 0 unk 0

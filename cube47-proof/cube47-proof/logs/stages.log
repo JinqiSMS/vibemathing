@@ -1,0 +1,16 @@
+lg8.0:Done 54492 failed 4571 calls 18411748 nodes 5009398 t 236.346
+lg8.1:Done 54498 failed 4551 calls 18763030 nodes 5096785 t 242.617
+lg8.2:Done 54484 failed 4468 calls 18564615 nodes 5049038 t 238.695
+lg8.3:Done 54484 failed 4522 calls 18307118 nodes 4997163 t 238.279
+lg8.4:Done 54486 failed 4531 calls 18178237 nodes 4952774 t 234.169
+lg8.5:Done 13063 failed 11713 calls 9769168 nodes 2384923 t 89.8264
+sm9.0:Done 5660 failed 157 calls 2177845 nodes 780867 t 40.6566
+sm9.1:Done 5661 failed 156 calls 2182684 nodes 778096 t 40.878
+sm9.2:Done 5661 failed 138 calls 2239038 nodes 793966 t 41.9176
+sm9.3:Done 5661 failed 158 calls 2120855 nodes 762376 t 40.0527
+lg9.big:Done 11713 failed 7056 calls 11090783 nodes 3237408 t 140.561
+bg10.0:Done 1764 failed 319 calls 7474410 nodes 2054076 t 100.836
+bg10.1:Done 1764 failed 312 calls 7630081 nodes 2065086 t 104.218
+bg10.2:Done 1764 failed 318 calls 7671171 nodes 2106671 t 105.131
+bg10.3:Done 1764 failed 308 calls 8715344 nodes 2344349 t 112.35
+sm10:Done 609 failed 3 calls 633001 nodes 209153 t 14.0842

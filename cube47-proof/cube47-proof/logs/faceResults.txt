@@ -1,0 +1,1 @@
+No tiling found with minimum face weight 16 or 17. Smaller weights are outside this test.
